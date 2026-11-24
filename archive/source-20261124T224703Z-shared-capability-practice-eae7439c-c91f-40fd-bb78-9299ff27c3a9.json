@@ -1,0 +1,18 @@
+{
+  "source_revision": "c7d874248e95ff674d007a03b8fcb50b66ca634d",
+  "reason": "Preserve complete Engineering Practices before issue #15.",
+  "packages": [
+    "skills/software-engineering/engineering-practices"
+  ],
+  "archive": "archive/source-20261124T224703Z-shared-capability-practice-eae7439c-c91f-40fd-bb78-9299ff27c3a9.zip",
+  "files": {
+    "skills/software-engineering/engineering-practices/agents/openai.yaml": "005b58ca1ada7b17114e7fea11ed4f5c4d0d184c9e691a5d9def8e182711fd0f",
+    "skills/software-engineering/engineering-practices/assets/icon-small.png": "332a9c480f3c038daf0cd6f50b17a234cf8c51017b5ad1de9abacdcefb1cc771",
+    "skills/software-engineering/engineering-practices/assets/icon-small.svg": "cff8fc3c4bc6cdab51c030ff85e99e918aa61a9f35efaa205dc2393e9123c838",
+    "skills/software-engineering/engineering-practices/assets/icon.png": "91eb445b79cfaa0ac59ae78f4e4ee002bae22bdaf46791c0ddbb7ee429532dfc",
+    "skills/software-engineering/engineering-practices/assets/icon.svg": "cff8fc3c4bc6cdab51c030ff85e99e918aa61a9f35efaa205dc2393e9123c838",
+    "skills/software-engineering/engineering-practices/LICENSE": "e2235bcb24d6412720b28fd444492cba8750cb4ca746a5f9befe6585d89a9933",
+    "skills/software-engineering/engineering-practices/NOTICE.md": "63773810c076e65ca537a9b8e2c2f5b93a2c60a20f96844c3274dd91005f7b4b",
+    "skills/software-engineering/engineering-practices/SKILL.md": "ea6f521ee965eba6830e0ffc66497782da5503e2e73bcc534457813357b1f6e6"
+  }
+}
