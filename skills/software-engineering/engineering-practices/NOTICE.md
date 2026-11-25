@@ -54,6 +54,11 @@ implementations or a recommendation of that MCP version. The user's reference
 informed the separation of architecture/source navigation from local code reasons.
 Source inspection does not establish that a skill caused that repository's quality.
 
+The shared capability practice synthesizes boundary separation from
+[Ports and Adapters](https://alistair.cockburn.us/hexagonal-architecture/) and
+read/write distinctions from [CQRS](https://martinfowler.com/bliki/CQRS.html).
+The name and catalog example are local guidance.
+
 These links record inspected influences, not a mandatory live reading list or
 current technology catalogue. State of the Art owns fresh discovery and evidence.
 The ten initial practices are original synthesis; the actual choice must be

@@ -128,6 +128,32 @@ revise a practice only when it supplies useful decision guidance. Structure, dom
 source explanations and test design have their own methods; this one does not
 restate them.
 
+### Share a capability at the boundary its consumers have in common
+
+When multiple products deliberately expose the same capability, compare the
+actual contracts before extracting. Include outputs, errors, defaults,
+authority, side effects and work limits. This practice is called **shared
+capability core with domain variants** here.
+
+- Share the complete capability and its optional registration when the
+  contracts match. A template should compose it from a maintained dependency.
+- When the mechanics match but business scope differs, share the core and give
+  each consumer a small typed adapter, with an explicit name for a public
+  variant. Keep behavior, schemas and documentation together at their owner.
+- When authority, effects or lifecycle differ, keep the operations distinct
+  and share proven primitives. An extension that forces unrelated consumers
+  through another product's lifecycle has crossed the boundary.
+
+For example, a general catalog and a policy editor can share a table lookup.
+The editor restricts the allowed tables before counting and pagination, so its
+total and cursor describe precisely the visible editor catalog. A workflow
+activation and a record update can both consume schema-validation helpers while
+retaining different effect and approval contracts.
+
+Verify two actual consumer compositions, including a restrictive scope or
+failure. Track extraction and adoption at their owners. Measure the common
+path and domain variants separately before claiming an optimization.
+
 ## Find the relevant decision dimensions
 
 Start with required behavior and guarantees, not a technology or pattern catalogue.
