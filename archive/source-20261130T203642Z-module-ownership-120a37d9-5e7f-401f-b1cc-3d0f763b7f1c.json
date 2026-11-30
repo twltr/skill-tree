@@ -1,0 +1,31 @@
+{
+  "source_revision": "2c188458e7f67638c9cc350c9a80f33cd327f37d",
+  "reason": "Preserve complete packages before the module ownership preflight revision.",
+  "packages": [
+    "skills/software-engineering/software-engineering",
+    "skills/software-engineering/vertical-slices"
+  ],
+  "archive": "archive/source-20261130T203642Z-module-ownership-120a37d9-5e7f-401f-b1cc-3d0f763b7f1c.zip",
+  "files": {
+    "skills/software-engineering/software-engineering/LICENSE": "e2235bcb24d6412720b28fd444492cba8750cb4ca746a5f9befe6585d89a9933",
+    "skills/software-engineering/software-engineering/NOTICE.md": "d724ef8e97503f0f8abffc3ea2297c47e24de76af5295ecde3d9db7f4877f1d3",
+    "skills/software-engineering/software-engineering/SKILL.md": "c6f5646af80016893eff0044d52f402532970b2b452924cd476fb9a9bc2bc541",
+    "skills/software-engineering/software-engineering/agents/openai.yaml": "bcee07575d7f3039d3553976d6806e0e7aff747ae75868d56489f533e92b4b8f",
+    "skills/software-engineering/software-engineering/assets/icon-small.png": "25a12b4d7ea3b786347c5b2cda681091d61175fb853164a7b3e8108ed52a8be0",
+    "skills/software-engineering/software-engineering/assets/icon-small.svg": "c235b152ebec25251915f1c5f8f69165f53ea75808f91be6201425e21a5081b0",
+    "skills/software-engineering/software-engineering/assets/icon.png": "04ece9e3fdc462fba8c438fc556ef9e3d7ace073e25282061bd84628c5771914",
+    "skills/software-engineering/software-engineering/assets/icon.svg": "c235b152ebec25251915f1c5f8f69165f53ea75808f91be6201425e21a5081b0",
+    "skills/software-engineering/software-engineering/trigger-evals/holdout-review.json": "a39ca09ba3e2e1cc66720a75c87e026af813846b0d09c66dd366ebf9dd4a1490",
+    "skills/software-engineering/software-engineering/trigger-evals/holdout.json": "92609a21eb2570e324f99ddc528e485b0549d99c01bbd81d523e63a622ac0bc3",
+    "skills/software-engineering/software-engineering/trigger-evals/train-review.json": "e5971fe197f7d54ecb3b4a0238f3d34b199b57807c0c0f4b55eda75564d77472",
+    "skills/software-engineering/software-engineering/trigger-evals/train.json": "ee44579f3b74c0c01ca791143cd99ed1316b47c0f7009d47c42accab231b256a",
+    "skills/software-engineering/vertical-slices/LICENSE": "e2235bcb24d6412720b28fd444492cba8750cb4ca746a5f9befe6585d89a9933",
+    "skills/software-engineering/vertical-slices/NOTICE.md": "d1b4293317a4019a62b428c824aa12b22cf751b80c95a3cb2cd34f86df14db4c",
+    "skills/software-engineering/vertical-slices/SKILL.md": "f35291c5740cc3fe2df25be8686358da86c6ce00bcaadcb37f26e391c838d2d4",
+    "skills/software-engineering/vertical-slices/agents/openai.yaml": "38eacb889e498848a5277f63d5e8c4ab2489763baa0af43a8352301d01d92594",
+    "skills/software-engineering/vertical-slices/assets/icon-small.png": "5d078d57837aa34950432a69a126fce35ee00be9801db58885f9eaa29a925a72",
+    "skills/software-engineering/vertical-slices/assets/icon-small.svg": "246501f0abce0aa52ddaefcb522ab6cf760e09b4f721a34b518ca11d9a237952",
+    "skills/software-engineering/vertical-slices/assets/icon.png": "fa7d1060e07fa98eefa9dfc09fdfc651a6a5db02f8408ebe3cd07c0ceb0efc89",
+    "skills/software-engineering/vertical-slices/assets/icon.svg": "246501f0abce0aa52ddaefcb522ab6cf760e09b4f721a34b518ca11d9a237952"
+  }
+}
