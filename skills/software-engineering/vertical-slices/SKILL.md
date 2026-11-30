@@ -101,6 +101,28 @@ Give each responsibility and maintained truth one canonical owner. Several
 inputs are fine; independent writers or competing implementations of the same
 responsibility drift. Similar code alone does not mean the same responsibility.
 
+### Module ownership preflight
+
+Before the first edit that adds or crosses an independently changing
+responsibility, trace one real entry point through composition, feature
+behavior and its state, then to the transport or adapter. Read the
+repository's layout rules and one existing neighboring capability. Name the
+owner of each responsibility the change will touch and the dependency
+direction between them.
+
+On a UI surface, the host owns placement and composition. Give independently
+changing feature UI and its lifecycle a discoverable home. Keep reusable
+controls with their shared owner once multiple features use the same behavior.
+Keep platform ports and their vendor implementations distinguishable.
+On a service, put business capabilities under their owning module and identify
+the composition, transport, and shared machinery that they use.
+
+If a work item would grow a generic host to own feature state, extend a flat
+directory that already mixes independent lifecycles, or add a dependency
+against the repository's direction, choose the intended boundary first and
+fit the edit to it. Verify the resulting entry point and imports. For an edit
+inside one established owner, this preflight is a quick source check.
+
 **One name, one job.** Separate meanings need honest names even while their
 values agree:
 

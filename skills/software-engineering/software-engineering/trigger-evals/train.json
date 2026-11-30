@@ -9,6 +9,7 @@
  {"query": "rename the Customer model to Account everywhere in the django app, including the db migration and admin", "should_trigger": true},
  {"query": "update the README and docs/architecture.md for the new event bus we added in packages/events last week", "should_trigger": true},
  {"query": "schnell: im Header ist der Logout-Button kaputt, beim Klick passiert nix, fix das bitte", "should_trigger": true},
+ {"query": "Add a background activity panel to our Angular chat. The workspace component already owns composer, model, and login state. Inspect the module owners and wire the panel into the existing app.", "should_trigger": true},
  {"query": "what's the difference between a mutex and a semaphore? explain with an everyday analogy", "should_trigger": false},
  {"query": "write a short linkedin post announcing that our public API v2 is live, upbeat but not cringe", "should_trigger": false},
  {"query": "design a minimal svg logo for my coffee startup called Bitter Bean, two colors max", "should_trigger": false},

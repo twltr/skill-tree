@@ -224,6 +224,9 @@ Codex. Install a routing skill together with the children it lists in
 (`policy.allow_implicit_invocation: false`); for Claude Code, set
 `disable-model-invocation: true` in the frontmatter of the installed copy.
 Tools, MCP servers and accounts a skill mentions are not installed by copying it.
+In Codex Desktop, type `$` in the composer to select a skill by name, for
+example `$grilling-with-agents`. Its explicit-only policy controls automatic
+selection. [Codex skill invocation](https://learn.chatgpt.com/docs/reference/slash-commands#use-a-slash-command)
 
 ## License
 

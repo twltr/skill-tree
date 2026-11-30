@@ -78,6 +78,11 @@ Read each method completely before claiming it was applied. If one is
 unavailable, say which, and keep its intent through your own direct check
 rather than skipping the concern.
 
+For implementation across independently changing responsibilities, complete
+the module ownership preflight in Vertical Slices before the first edit.
+This includes changes introduced as a small extension to an existing host
+when the extension adds its own UI, state, lifecycle or vendor seam.
+
 Scaling applies to what you do with the methods, not to whether you read them.
 A one-line fix still gets its reason comment where the mechanism is not
 obvious, but no plan, no new module and no research.

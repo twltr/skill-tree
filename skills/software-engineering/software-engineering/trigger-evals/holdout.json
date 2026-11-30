@@ -7,6 +7,7 @@
  {"query": "write unit tests for src/utils/money.ts, especially the rounding edge cases", "should_trigger": true},
  {"query": "docs are stale after the auth rewrite, fix docs/auth.md and the setup section in the README", "should_trigger": true},
  {"query": "bump next from 14 to 15 and fix whatever breaks", "should_trigger": true},
+ {"query": "Put a second administration capability behind this MCP server. Find the registration, domain state and native provider adapter owners before adding it.", "should_trigger": true},
  {"query": "what's a good name for a product that helps freelancers track invoices?", "should_trigger": false},
  {"query": "explain the CAP theorem like I'm a junior dev, no code needed", "should_trigger": false},
  {"query": "translate this into French: Our office will be closed on Friday for maintenance.", "should_trigger": false},
