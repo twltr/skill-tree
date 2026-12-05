@@ -19,7 +19,7 @@ Judgment is a project-owned core method listed under
 
 | Skill | Purpose and provenance |
 |---|---|
-| <img src="skills/core/editorial-svg-diagrams/assets/icon.svg" width="28" height="28" alt=""> [`editorial-svg-diagrams`](skills/core/editorial-svg-diagrams/SKILL.md) | **Core.** Own work (authorship confirmed 2026-11-10, MIT), reviewed from the owner's 2026-10-23 `skill.zip`, with the three accepted test figures. Owns visual-first transparent SVGs, explicit theme variants, exports and visual review. [Provenance and review changes](skills/core/editorial-svg-diagrams/NOTICE.md); [current import hashes](skills/core/editorial-svg-diagrams/source-manifest-20261023.json). Implicit invocation enabled. |
+| <img src="skills/core/diagram-design/assets/icon.svg" width="28" height="28" alt=""> [`diagram-design`](skills/core/diagram-design/SKILL.md) | **Core.** Explanatory diagrams for documents and standalone use. Adapted from Cathryn Lavery’s Diagram Design 2.6 (MIT) with the original Editorial SVG Diagrams method and benchmarks (MIT). [Provenance](skills/core/diagram-design/NOTICE.md). Implicit invocation enabled. |
 | <img src="skills/core/minmax-tokens/assets/icon.svg" width="28" height="28" alt=""> [`minmax-tokens`](skills/core/minmax-tokens/SKILL.md) | **Core.** Repository-owned method for reducing unnecessary context and tool output without weakening verification. |
 | <img src="skills/core/puppeteer/assets/icon.svg" width="28" height="28" alt=""> [`puppeteer`](skills/core/puppeteer/SKILL.md) | **Core.** Repository-owned delegation method for bounded tasks, shared-resource ownership and verified integration. |
 | <img src="skills/core/skill-issue/assets/icon.svg" width="28" height="28" alt=""> [`skill-issue`](skills/core/skill-issue/SKILL.md) | **Core.** Repository-owned skill authoring, evaluation and review method, rebased on 2026-11-10 on Anthropic's Skill Creator: create–test–improve loop, progressive disclosure, triggering and description tuning, `evals/` cases, plus local router and composition rules and a `scripts/skill_graph.py` dependency audit. Earlier Matt Pocock and OpenAI influences remain; [sources and adaptation](skills/core/skill-issue/NOTICE.md) record the snapshots. All three source licenses are preserved. |
@@ -69,7 +69,7 @@ loaded through it, Road to Glory or Engineering Review, or called by name. See t
 
 Design is a domain: only the `design` skill fires by itself and selects the
 method by what is being made or judged. Explanatory figures belong to the core
-skill Editorial SVG Diagrams; building the interface in code is software
+skill Diagram Design; building the interface in code is software
 engineering work.
 
 | Skill | Purpose and provenance |
@@ -105,7 +105,7 @@ question the lead, Wizard scripts the steps only you can perform.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/writing-family.dark.svg">
-  <img src="figures/writing-family.svg" width="860" alt="Good Writing routes to one of four explicit-only specialists; all require the core skill Unslop and may use the core skill Editorial SVG Diagrams; no specialist names its caller.">
+  <img src="figures/writing-family.svg" width="860" alt="Good Writing routes to one of four explicit-only specialists; all require the core skill Unslop and may use the core skill Diagram Design; no specialist names its caller.">
 </picture>
 
 Good Writing is the only implicit entry: it prepares material through Writing
@@ -121,7 +121,7 @@ software engineering work.
 | Grey dashed | Conditional: used only when the situation needs it, for example no source handoff yet or a figure that explains better |
 
 Tinted nodes are implicitly invocable — Good Writing as the domain, Unslop and
-Editorial SVG Diagrams as core skills; white nodes are explicit-only. The
+Diagram Design as core skills; white nodes are explicit-only. The
 editable sources are [`figures/writing-family.svg`](figures/writing-family.svg)
 and its dark variant; the dependency counts come from
 `skills/core/skill-issue/scripts/skill_graph.py`.
@@ -159,7 +159,7 @@ Good Writing uses Writing Fragments for source preparation, scaled to the task.
 Direct specialists reuse an existing handoff or prepare one without restarting
 the router. Missing supporting methods have bounded, honest fallbacks.
 Good Writing and every specialist use Unslop when available even when used directly, and
-can call Editorial SVG Diagrams. Unslop and Editorial SVG Diagrams remain automatic.
+can call Diagram Design. Unslop and Diagram Design remain automatic.
 Descriptions explain the task and intended outcome; `agents/openai.yaml` owns
 the native invocation policy. Writing Fragments remains explicit-only. Policy
 configuration does not prove an actual model invocation. Engineering Practices
@@ -201,11 +201,9 @@ headings. Good Writing invokes its final wording check after the finished
 artifact is assembled. Language rules remain owned by Unslop; routing and
 invocation metadata are unchanged.
 
-On 2026-10-21, `editorial-svg-diagrams` replaced the external `diagram-design`
-snapshot. The previous skill and its native overlay are retired; writing routes
-now use the included replacement. Its source SVGs stay editable, while PNG and
-PDF are verified exports. The imported archive and replaced local trees are
-preserved outside active skill roots for recovery.
+Diagram Design is the core owner for explanatory figures. The former Editorial SVG
+Diagrams package was consolidated into it. The prior packages are preserved in
+[archive](archive); the active package records both sources in its notice.
 
 The writing skills preserve supported Cloud-normalized metadata. Their complete
 packages reuse the original shared pencil icon for compact and large displays.

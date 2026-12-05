@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title">
-  <title id="title">Editorial SVG Diagrams: a branching flowchart</title>
-  <path d="M32 22V32M15 40V32H49V40" fill="none" stroke="#F3F2EE" stroke-width="5.5"/>
-  <path d="M32 22V32M15 40V32H49V40" fill="none" stroke="#26364A" stroke-width="3"/>
-  <rect x="21" y="8" width="22" height="15" rx="3" fill="#26364A" stroke="#F3F2EE" stroke-width="1.5"/>
-  <rect x="5" y="40" width="20" height="15" rx="3" fill="#318F95" stroke="#F3F2EE" stroke-width="1.5"/>
-  <rect x="39" y="40" width="20" height="15" rx="3" fill="#B58D3C" stroke="#F3F2EE" stroke-width="1.5"/>
-</svg>

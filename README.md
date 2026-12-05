@@ -44,7 +44,7 @@ pull in half the collection.
 
 | Type | What it is | Selected | Loads | In this profile |
 |---|---|---|---|---|
-| **Core** | Standalone method on the agent's surface, useful in any context | Implicitly | Nothing | Unslop, Editorial SVG Diagrams, MinMax Tokens, Puppeteer, Skill Issue, Workspace Management |
+| **Core** | Standalone method on the agent's surface, useful in any context | Implicitly | Nothing | Unslop, Diagram Design, MinMax Tokens, Puppeteer, Skill Issue, Workspace Management |
 | **Domain** | Root of a tree; establishes the context and routes | Implicitly | Its children | Good Writing, Software Engineering, Design |
 | **Parent** | Inner node that applies its children together | Through its parent | Its children | Engineering Review over its lenses; Design Review over critique and accessibility |
 | **Flow** | Runs steps left to right, with roles, inside a tree | Through its domain | Its step skills | Road to Glory |
@@ -118,7 +118,7 @@ step switches the lead to the documenter role.
 customer email announcing it." The README is documentation maintained with
 code, so the agent enters Software Engineering in the documenter role; the email
 goes through Good Writing to Customer Writing. Neither tree calls into the
-other. Both may use the core skills Unslop and Editorial SVG Diagrams, which the
+other. Both may use the core skills Unslop and Diagram Design, which the
 agent applies from the middle.
 
 **A shared child.** The implementer and the reviewer both need Marshmallow
@@ -169,7 +169,7 @@ The type system and the two existing domains are in place:
   Without the plugin it loaded on 20 of 20 design requests and 12 of 12 unseen
   ones, with no false positives, against 12 of 20 for the previous implicit
   skills; the evidence is in [its notice](skills/design/design/NOTICE.md).
-  Editorial SVG Diagrams is core.
+  Diagram Design is core.
 - **Writing and Software Engineering** share no edges: code-owned documentation
   and source comments belong to Software Engineering.
 
@@ -188,7 +188,7 @@ reached:
 
 - **`core/`** holds skills that fire by themselves on the first level and shape
   behavior throughout a session. A core skill may serve several domains — Unslop
-  is about prose and Editorial SVG Diagrams about figures, yet both apply in any
+  is about prose and Diagram Design about figures, yet both apply in any
   context, so neither waits below a domain.
 - **`writing/`, `software-engineering/`, `design/`** each hold one tree. Only the
   domain's routing skill fires by itself; everything else in the folder is
@@ -254,7 +254,7 @@ changed:
 | Engineering Review | Theo Browne | MIT |
 | Road to Glory, Marshmallow Tests, Vertical Slices | Own work with adapted techniques from Matt Pocock | MIT (both notices) |
 
-Editorial SVG Diagrams, Good Writing and Commercial Writing came from the
-owner's own exports without a license file; the owner confirmed authorship on
-2026-11-10, so they are original work under MIT. [SKILLS.md](SKILLS.md) records
+Good Writing and Commercial Writing are original work under MIT. Diagram Design
+combines Cathryn Lavery’s MIT-licensed method with the repository’s original
+Editorial SVG Diagrams method, also under MIT. [SKILLS.md](SKILLS.md) records
 the provenance of every skill.

@@ -38,7 +38,7 @@ of "Go".
 | Feedback on a design, or an accessibility audit | `design-review` |
 
 Choose by the result, not the file type: an SVG logo is `svg-design`, an SVG
-that explains a system is a diagram for Editorial SVG Diagrams. A request with
+that explains a system is a diagram for Diagram Design. A request with
 several parts loads one method per part.
 
 ## Load and hand over

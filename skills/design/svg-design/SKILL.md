@@ -1,6 +1,6 @@
 ---
 name: svg-design
-description: Design and refine SVG logos, icons, brand assets and visual graphics for websites and user interfaces. Use for visual identity, icon systems, decorative or animated web artwork and vector refinement. Explanatory diagrams belong to Editorial SVG Diagrams; full page layouts belong to Frontend Design.
+description: Design and refine SVG logos, icons, brand assets and visual graphics for websites and user interfaces. Use for visual identity, icon systems, decorative or animated web artwork and vector refinement. Explanatory diagrams belong to Diagram Design; full page layouts belong to Frontend Design.
 metadata:
   skill-type: leaf
   skill-tree: design
@@ -18,7 +18,7 @@ minimal SVG markup. Every element and attribute should earn its place.
 This skill owns logos, icon sets, brand assets and decorative or expressive web
 graphics. Choose by purpose: a landing page's logo and decorative hero artwork
 belong here; a diagram explaining how its product works belongs to
-`editorial-svg-diagrams`. Page composition and interface layout belong to
+`diagram-design`. Page composition and interface layout belong to
 `frontend-design`.
 
 ## A small logo decision
@@ -193,7 +193,7 @@ When creating logos (not icons), follow this process:
   back to whoever asked for the graphic, with the graphic's role and size
   constraints, and follow the established typography, colors and visual
   hierarchy or the project's existing design system meanwhile.
-- If `editorial-svg-diagrams` is available, use it for figures that explain
+- If `diagram-design` is available, use it for figures that explain
   concepts, relationships, processes or systems. Otherwise, keep this skill's
   output focused on brand and interface graphics, and explain the unavailable
   diagram capability if the requested outcome depends on it.

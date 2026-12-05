@@ -1,0 +1,11 @@
+interface:
+  display_name: "Diagram Design"
+  short_description: "Core: Explain systems and ideas with clear diagrams"
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon.png"
+policy:
+  products:
+  - chatgpt
+  - codex
+  - atlas
+  allow_implicit_invocation: true

@@ -141,14 +141,14 @@ Check how the destination renders math before choosing the syntax. Markdown
 defines none; hosts such as GitHub and GitLab add `$…$` and `math` blocks, many
 viewers show the raw source. Where nothing renders, use single-line notation in
 a code block as above. When the terms need labelling or the layout cannot be
-written on one line, ask Editorial SVG Diagrams for a formula figure, which also
+written on one line, ask Diagram Design for a formula figure, which also
 knows the per-destination details. Keep the formula as searchable text beside
 any figure, and inspect the rendered page.
 
 ## 5. Let figures replace the explanation they carry
 
 For a model, process, state change or relationship, consider the visual form before
-drafting paragraphs. Use Editorial SVG Diagrams when available with the verified
+drafting paragraphs. Use Diagram Design when available with the verified
 model, reader's question and destination. Let it own drawing, editable source,
 exports and visual checks. Use a state diagram for state changes, a sequence for
 interactions, or another form that makes the point visible. Exact lookup may need
@@ -161,7 +161,7 @@ directly linked. Use a structured list or table where appropriate, not a duplica
 essay. Keep literal commands, identifiers and source citations searchable outside
 the image; do not rely on SVG metadata alone.
 
-If Editorial SVG Diagrams is unavailable, use a faithful available representation and
+If Diagram Design is unavailable, use a faithful available representation and
 report the missing method; a required figure remains open. Preserve verified
 meaning and supported output formats when revising an existing figure.
 

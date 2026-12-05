@@ -311,7 +311,7 @@ are runtime/domain roles, not copies of coding-agent operating instructions.
 
 ## 6. Replace prose with verified visual explanations
 
-Use Editorial SVG Diagrams, if available, for architecture, dependency, lifecycle,
+Use Diagram Design, if available, for architecture, dependency, lifecycle,
 state, sequence and branching explanations. Give it the reader's question, verified
 entities/relations, essential conditions and intended embedding size. It owns SVG
 construction, light/dark variants, exports and visual checks; do not duplicate its
@@ -371,7 +371,7 @@ Check the destination's math rendering before choosing syntax: Markdown defines
 none, GitHub and GitLab add `$…$` and `math` blocks, many viewers and package
 pages show raw source. Single-line notation in a code block, as above, reads
 everywhere and stays searchable. When the terms need labelling or the layout
-needs more than one line, ask Editorial SVG Diagrams for a formula figure, with
+needs more than one line, ask Diagram Design for a formula figure, with
 the formula kept as text beside it.
 
 ## 8. Verify the reading paths and maintain the result

@@ -127,7 +127,7 @@ reviewer role:
 - **Test evidence:** whether the evidence distinguishes the relevant failures.
 - **Documentation:** README, agent instructions and durable docs against their
   distinct owners; usable entrypoints, concise explanation and accurate primary
-  visuals, with **Editorial SVG Diagrams** for explanatory figures.
+  visuals, with **Diagram Design** for explanatory figures.
 - **Complete replacement:** whether an agreed replacement reached its consumers,
   or a purported completion leaves the retired owner active.
 

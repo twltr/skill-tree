@@ -312,7 +312,7 @@ The main agent reconciles the findings and assigns the documentation update to
 the documenter role.
 
 The documenter makes the update with that role's methods, including **Unslop**
-when available for the assembled wording. Use **Editorial SVG Diagrams**
+when available for the assembled wording. Use **Diagram Design**
 when available to make relationships and flows visible and replace the paragraphs
 the figure makes unnecessary. Keep README purpose and quick start concise, link deeper durable
 knowledge and preserve essential reasons and conditions. No transient progress

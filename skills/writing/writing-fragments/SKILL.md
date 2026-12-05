@@ -82,8 +82,7 @@ do not establish.
    sentence. Suggest an explanatory visual only when relationships, sequence,
    comparisons or quantities become easier to understand as a figure. State the
    idea a figure would show and whether the destination benefits from it; do not
-   draw it here. If a figure is useful, the caller can route it to Editorial SVG
-   Diagrams.
+   draw it here. If a figure is useful, the caller can route it to Diagram Design.
 6. **Return a compact handoff.** Include the purpose and likely writing method;
    the selected points with source locators and necessary qualifiers; important
    gaps or counterevidence; and a figure suggestion or a brief reason prose is

@@ -103,7 +103,7 @@ metadata; this workflow deliberately loads it when writing is routed through Goo
 Writing.
 
 Make the structure easy to see with the destination's supported formatting.
-Across all routes, use `editorial-svg-diagrams` when available and a visual
+Across all routes, use `diagram-design` when available and a visual
 explains relationships or behavior better. Pass the verified model, audience and
 output needs; it owns diagram sources, design, export and visual checks. A short
 reply needs no diagram. If it is unavailable, use a clear list, table or prose and
