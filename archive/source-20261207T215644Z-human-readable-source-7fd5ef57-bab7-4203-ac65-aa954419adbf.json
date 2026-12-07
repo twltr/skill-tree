@@ -1,0 +1,18 @@
+{
+  "source_revision": "7b5ca94b9562eb4c691f3363318fbf09ba1613eb",
+  "reason": "Preserve the complete engineering practices package before documenting human-readable source.",
+  "packages": [
+    "skills/software-engineering/engineering-practices"
+  ],
+  "archive": "archive/source-20261207T215644Z-human-readable-source-7fd5ef57-bab7-4203-ac65-aa954419adbf.zip",
+  "files": {
+    "skills/software-engineering/engineering-practices/agents/openai.yaml": "005b58ca1ada7b17114e7fea11ed4f5c4d0d184c9e691a5d9def8e182711fd0f",
+    "skills/software-engineering/engineering-practices/assets/icon-small.png": "332a9c480f3c038daf0cd6f50b17a234cf8c51017b5ad1de9abacdcefb1cc771",
+    "skills/software-engineering/engineering-practices/assets/icon-small.svg": "cff8fc3c4bc6cdab51c030ff85e99e918aa61a9f35efaa205dc2393e9123c838",
+    "skills/software-engineering/engineering-practices/assets/icon.png": "91eb445b79cfaa0ac59ae78f4e4ee002bae22bdaf46791c0ddbb7ee429532dfc",
+    "skills/software-engineering/engineering-practices/assets/icon.svg": "cff8fc3c4bc6cdab51c030ff85e99e918aa61a9f35efaa205dc2393e9123c838",
+    "skills/software-engineering/engineering-practices/LICENSE": "e2235bcb24d6412720b28fd444492cba8750cb4ca746a5f9befe6585d89a9933",
+    "skills/software-engineering/engineering-practices/NOTICE.md": "f5b56de4ece4063a4e2e709312f6799cdfc3cebde0146c00c83b42f2faf76136",
+    "skills/software-engineering/engineering-practices/SKILL.md": "2948d905eecc5af27a96dd23e0f677f06c39a17b5b8e87f5fcc28e5cf3a8e2a7"
+  }
+}
