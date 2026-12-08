@@ -1,0 +1,9 @@
+{
+  "file_count": 7,
+  "archive_sha256": "0068de423a8d612b149fa1ae860067eb57a4672abcd4792430fd5b704b9bd81e",
+  "packages": [
+    "skills/writing/workspace-writing"
+  ],
+  "source_revision": "474f457931431570b7c9a931a3732a7cd6825cc2",
+  "reason": "Rename Workspace Writing to Knowledge Base Writing and add the page patterns of a shared knowledge base"
+}
