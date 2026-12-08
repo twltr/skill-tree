@@ -1,0 +1,9 @@
+{
+  "source_revision": "80b645a50ef4fe476b35ee2bf10857f9ecaf8fca",
+  "reason": "Before tightening type selection and structural routing guidance",
+  "packages": [
+    "skills/core/diagram-design"
+  ],
+  "file_count": 333,
+  "archive_sha256": "17510499c74d789a64187361337807e0daa6b2c91da76e354e9a7a2c13b09e4d"
+}
