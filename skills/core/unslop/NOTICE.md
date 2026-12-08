@@ -1,6 +1,6 @@
 # Sources and licenses
 
-This is a maintained adaptation, revised on 2026-11-04. It combines selected
+This is a maintained adaptation, revised on 2026-12-08. It combines selected
 writing guidance rather than concatenating the upstream skills. The exact
 reviewed revisions and source hashes are in [sources.json](sources.json).
 
@@ -52,3 +52,9 @@ claim are replaced by a precise prose trigger and implicit invocation enabled.
 Good Writing and its four specialists require this method, including during
 direct use. That instruction is not a technical guarantee that every runtime
 loads it; installation, discovery and actual use require separate evidence.
+
+The 2026-12-08 revision restores a scan-friendly set of concrete Pstack
+patterns and independently authored examples, including decorative em dashes,
+connector punctuation, boilerplate, puffery and artificial contrasts.
+Quotation and syntax fidelity still take precedence. It also distinguishes
+brief activity labels from prose.

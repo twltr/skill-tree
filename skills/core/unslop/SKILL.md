@@ -38,26 +38,25 @@ approval condition.
   identifiers, data and link targets during a prose edit unless their change
   is part of the task. Do not silently rewrite quotations.
 
-## Make each sentence useful
+## Fix recognizable patterns
 
-- State the concrete point early. Prefer familiar words, precise verbs and
-  named actors. Use active voice when the actor is known and relevant; do not
-  invent an actor to avoid the passive.
-- Prefer short, complete sentences with articles and verbs. Split a dense
-  sentence when that makes its conditions easier to follow. Keep related words
-  together and use one main topic per paragraph. Vary length where it helps.
-- Remove ceremonial openings, filler, empty praise and claims of significance
-  without evidence. Replace vague authority with the actual supported source
-  or remove the unsupported claim.
-- Replace inflated wording with what happened or what the reader should do.
-  In English, replace “leverage” with “use” and remove “it is important to note”.
-  In both languages, replace abstract nominal phrasing with concrete verbs.
-  Edit by meaning, not a blacklist.
-- Remove staged contrasts, metaphorical closers and repetitive transitions
-  when they add no information. Keep a contrast that
-  explains a real difference or corrects a relevant misconception.
-- Keep one term for one concept. Do not cycle through synonyms merely for
-  variety. Explain unfamiliar terms when the reader needs them.
+Scan the finished text for these patterns. Apply the smallest edit that keeps
+the intended tone and all the relevant facts.
+
+| Pattern | Edit | Example |
+|---|---|---|
+| Ceremonial openings and chatbot sign-offs | Start with the requested answer. Cut applause and offers that add no decision or action. | “Great question! The export is ready.” → “The export is ready.” |
+| Inflated verbs and abstract metaphors | Name the person, operation or mechanism in plain words. | “Leverage the migration framework” → “Run the migration.” |
+| Puffery and vague importance | Give the measurable result or name the supported source. Drop unsupported praise. | “The powerful cache transforms performance.” → “The cache spared 18 repeated lookups.” |
+| Repeated hedges | Keep the degree of uncertainty and the condition. | “It could potentially possibly ship Friday” → “It may ship Friday.” |
+| Staged contrasts | State the actual rule, fact or consequence. Keep a contrast when it resolves a real ambiguity. | “It's not about logging everything. It's about accountability.” → “Record who approved each change.” |
+| Em dashes and punctuation used as connectors | Replace decorative em dashes with a period, comma or a direct rewrite. Keep punctuation in quoted material and exact syntax. | “The export ran — the archive has 42 records.” → “The archive has 42 records.” |
+| Repeated bold labels and decorative formatting | Use descriptive headings or one clear sentence. Reserve bold for actual scan targets. | “**Performance:** Performance improved.” → “The query now takes 80 ms.” |
+| Generic endings | Give the concrete outcome, open decision or date. End when the reader has the answer. | “The future looks bright.” → “The pilot starts Monday.” |
+
+Give each paragraph one main subject. Prefer precise verbs and named actors,
+using active voice when the actor is known and useful. Use one term for one
+concept. Split sentences when this makes conditions easier to follow.
 
 ## Name the subject without a slogan
 
@@ -108,6 +107,14 @@ Do not repeat a table or diagram in the surrounding prose. Explain the reason,
 exception or consequence it cannot convey alone. Keep emphasis selective so
 the important point stands out. Follow the destination's language, punctuation
 and quotation conventions, including appropriate greetings and sign-offs.
+
+## Write labels as actions
+
+Use a short, capitalized action phrase for an activity label or task title.
+Put the action or its subject first. Drop a leading article only when the
+phrase stays grammatical and recognizable. For example, “Show the role
+assignments” and “Check the department hierarchy” work at a glance. Use
+normal articles and complete sentences in explanatory prose.
 
 ## Stop before clarity becomes shorthand
 
