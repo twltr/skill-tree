@@ -68,7 +68,7 @@ in your own final check and report that Unslop was not applied.
 |---|---|
 | Customer or business-partner correspondence | `customer-writing` |
 | Offer, sales copy, pitch or commercial decision | `commercial-writing` |
-| Shared working notes in Obsidian vaults or OpenAI ChatGPT Pages and Spaces | `workspace-writing` |
+| Shared knowledge base or working notes in an Obsidian vault or OpenAI ChatGPT Pages and Spaces | `knowledge-base-writing` |
 | Technical manual, product guide or reference maintained from specifications or other non-repository sources | `technical-writing` |
 | Ordinary reply, quick wording fix or other prose | `unslop` and the reader's brief; no further route required |
 

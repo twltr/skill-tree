@@ -1,0 +1,13 @@
+interface:
+  display_name: Knowledge Base Writing
+  short_description: "Leaf: Write and maintain a shared knowledge base"
+  default_prompt: Use $knowledge-base-writing to write or tidy these pages of our
+    shared knowledge base.
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon.png"
+policy:
+  allow_implicit_invocation: false
+  products:
+  - chatgpt
+  - codex
+  - atlas

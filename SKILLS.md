@@ -37,7 +37,7 @@ loaded by it. See the [writing family map](#writing-family-map).
 | <img src="skills/writing/customer-writing/assets/icon.svg" width="28" height="28" alt=""> [`customer-writing`](skills/writing/customer-writing/SKILL.md) | **Leaf.** Repository-owned method for external correspondence with customers and business partners. |
 | <img src="skills/writing/good-writing/assets/icon.svg" width="28" height="28" alt=""> [`good-writing`](skills/writing/good-writing/SKILL.md) | **Domain.** Own work from the owner's 2026-09-23 export (MIT). Short common entry selecting the relevant writing specialist. |
 | <img src="skills/writing/technical-writing/assets/icon.svg" width="28" height="28" alt=""> [`technical-writing`](skills/writing/technical-writing/SKILL.md) | **Leaf.** Standalone technical manuals, procedures and reference from verified specifications and source material, without assuming a codebase. [Scope and lineage](skills/writing/technical-writing/NOTICE.md). |
-| <img src="skills/writing/workspace-writing/assets/icon.svg" width="28" height="28" alt=""> [`workspace-writing`](skills/writing/workspace-writing/SKILL.md) | **Leaf.** Repository-owned method for shared working knowledge in Obsidian vaults and OpenAI ChatGPT Pages and Spaces, organized by related topics and maintained in place. |
+| <img src="skills/writing/knowledge-base-writing/assets/icon.svg" width="28" height="28" alt=""> [`knowledge-base-writing`](skills/writing/knowledge-base-writing/SKILL.md) | **Leaf.** Repository-owned method for a shared knowledge base in an Obsidian vault or OpenAI ChatGPT Pages and Spaces: entry, overview and subject pages, spec-like tables, figures, generated blocks, maintained in place. Formerly `workspace-writing`. |
 | <img src="skills/writing/writing-fragments/assets/icon.svg" width="28" height="28" alt=""> [`writing-fragments`](skills/writing/writing-fragments/SKILL.md) | **Leaf.** Locally rewritten source scouting and selection method before writing: keeps evidence, context, uncertainty and figure candidates in a compact handoff. Originated in the same export adapting [Matt Pocock's Writing Fragments](https://github.com/mattpocock/skills/blob/main/skills/in-progress/writing-fragments/SKILL.md); its MIT license and attribution are preserved. Native implicit invocation remains disabled; Good Writing loads the method deliberately. |
 
 ## Software Engineering
@@ -144,6 +144,10 @@ Commercial Director. Customer Writing and Workspace Writing own the former
 business and Spaces references. The former names and references are retired
 from the maintained source; historical export records keep their original names.
 
+The 2026-12-08 revision renames Workspace Writing to `knowledge-base-writing`.
+It now covers Obsidian vaults as well as ChatGPT Pages and Spaces and adds the
+page patterns of a shared knowledge base; the previous package is archived.
+
 The 2026-11-05 revision moves repository documentation to
 `engineering-documentation`: README, repository AGENTS.md, code-owned SDK docs
 and the ordered system book stay in one method with distinct responsibilities.
@@ -165,7 +169,7 @@ the native invocation policy. Writing Fragments remains explicit-only. Policy
 configuration does not prove an actual model invocation. Engineering Practices
 and Golden Comments can call Engineering Documentation directly with their
 existing evidence; a repository update need not wait for a separate writing request.
-Workspace Writing emphasizes hierarchical topic grouping. Engineering Documentation
+Knowledge Base Writing emphasizes hierarchical topic grouping and comparable tables. Engineering Documentation
 and Technical Writing prefer longer cohesive chapters organized from the larger
 subject to its parts, using sections and anchors before creating more files.
 Substantial independently useful guides can form topic folders; length or a new
