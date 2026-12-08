@@ -1,0 +1,9 @@
+{
+  "file_count": 11,
+  "archive_sha256": "b3565d495feda447d7803e74735d5188a7478e5ee9d2068b62092158e47d04bb",
+  "packages": [
+    "skills/core/unslop"
+  ],
+  "source_revision": "b1278822f6fd568415965daa7edd9102d5ec2a62",
+  "reason": "Restore concrete editorial rules and make the Unslop instructions easier to review"
+}
