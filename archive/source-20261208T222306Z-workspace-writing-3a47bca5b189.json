@@ -1,0 +1,9 @@
+{
+  "file_count": 7,
+  "archive_sha256": "39592a68d459d97fc84de14daad2768be461592e84bc12f59c779fa8978564e5",
+  "packages": [
+    "skills/writing/workspace-writing"
+  ],
+  "source_revision": "3a47bca5b1891886013a0d951bcfe657c20f2abf",
+  "reason": "Extend Workspace Writing from ChatGPT Pages and Spaces to Obsidian vaults"
+}
