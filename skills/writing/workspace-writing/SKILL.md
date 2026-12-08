@@ -1,6 +1,6 @@
 ---
 name: workspace-writing
-description: "Write or reconcile shared working notes and knowledge in OpenAI ChatGPT Pages and Spaces. Group related topics into useful hierarchies, keep current decisions and next actions visible, and link to established owners. Native Page operations belong to the host's Pages skills."
+description: "Write or reconcile shared working notes and knowledge in Obsidian vaults and in OpenAI ChatGPT Pages and Spaces. Group related topics into useful hierarchies, keep current decisions and next actions visible, follow the surface's conventions, and link to established owners. Native Page operations belong to the host's Pages skills."
 metadata:
   skill-type: leaf
   skill-tree: writing
@@ -12,8 +12,9 @@ metadata:
 
 Use this method only when the user asks for it or a routing skill selects it.
 
-Treat **OpenAI ChatGPT Pages and Spaces** as a shared working and knowledge
-surface for the person and agent. Help them find what matters and what comes
+Treat a shared notes surface, such as an **Obsidian vault** or **OpenAI ChatGPT
+Pages and Spaces**, as a working and knowledge surface for the person, their team
+and agents. Below, "Space" means either: a ChatGPT Space or an Obsidian vault. Help them find what matters and what comes
 next. This skill owns content and organization, not host-local Workspace folders
 or repository bindings. Use the brief you were given or the direct request.
 
@@ -21,7 +22,8 @@ Before writing or revising, check the target Space and the surrounding system or
 workspace context available to this task for applicable instructions, conventions
 and templates. Use supplied context and the host's available read/search tools;
 start with the Space's entry or guidance Pages, template references and the target
-content. Read relevant guidance before choosing the structure, terminology or
+content. In an Obsidian vault, read its entry note and any agent instructions at the
+vault root, such as `AGENTS.md`, before the target note. Read relevant guidance before choosing the structure, terminology or
 required fields. This keeps the writing consistent with how that Space is run.
 
 Apply those rules within the task's authorization and the host's instruction
@@ -116,10 +118,42 @@ editable sources, export and visual checks. Keep large diagrams in linked
 detail. If unavailable, disclose that limit and use a readable list, table or
 prose; an explicitly requested diagram remains open.
 
+## Write for Obsidian
+
+Obsidian vaults are Markdown folders that people read in the Obsidian app, often
+synchronized through a shared drive. Its rendering sets these conventions, unless
+the vault's own guidance says otherwise:
+
+- **No title heading.** Obsidian shows the file name as the note's title. A
+  leading `# Heading` that repeats or rephrases it appears twice. Open with a
+  sentence saying what the note is for, then use `##` sections. A name that
+  needs a better title is renamed, not repeated as H1.
+- **Metadata as properties.** Put tags, status and provenance in YAML front
+  matter. `%% comments %%` show as grey text in live preview, so keep them for
+  markers a tool needs, not for notes to the reader.
+- **Links by name.** Link notes as `[[Note]]`, sections as `[[Note#Heading]]`,
+  and embed images or diagrams as `![[file.svg]]`. Keep file names unique in the
+  vault so name links stay unambiguous. Inside a table, escape an alias pipe:
+  `[[Note\|Label]]`.
+- **Tables and lists by shape.** Use a table when entries share attributes,
+  with short cells and no paragraphs inside them. Use a list for anything else.
+  Use `> [!note]` callouts sparingly for a condition the reader must not miss.
+- **Moves keep links only inside Obsidian.** An agent moving or renaming files on
+  disk bypasses Obsidian's link updates. Check for path links first, then update
+  references outside the vault, such as workspace maps.
+- **Synchronized vaults.** Read a note right before changing it, write UTF-8 with
+  LF line endings, and merge sync conflict copies instead of silently deleting
+  one side.
+
+Vault agent instructions follow the usual pattern: one canonical `AGENTS.md` at
+the vault root, with `CLAUDE.md`, `GEMINI.md` or similar files that only point to
+it. Create or change them only within an authorized organization task.
+
 ## Save only the requested result
 
 Use the applicable host-managed Pages writing, maintenance or organization
-skill for authorized native operations and verification. A chat draft or open
+skill for authorized native operations and verification. In an Obsidian vault,
+write the Markdown files directly, within the task's authorization. A chat draft or open
 Page alone is not a write request. Before saving, check topic ownership,
 links, conditions and protected manual content. Read back the affected content
 to establish what was saved; report any unsupported operation precisely.

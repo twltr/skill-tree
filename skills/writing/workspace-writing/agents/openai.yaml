@@ -1,6 +1,6 @@
 interface:
   display_name: Workspace Writing
-  short_description: "Leaf: Organize shared knowledge in ChatGPT Pages and Spaces"
+  short_description: "Leaf: Organize shared knowledge in Obsidian and ChatGPT Spaces"
   default_prompt: Use $workspace-writing to organize and write these shared working
     notes.
   icon_small: "./assets/icon-small.png"
