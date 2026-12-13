@@ -1,0 +1,9 @@
+{
+  "file_count": 8,
+  "archive_sha256": "f8bae4ac95159bf9b7686f8a9b514112b3a50e2bd7cfbf062b86d5bd19503ebf",
+  "packages": [
+    "skills/software-engineering/marshmallow-tests"
+  ],
+  "source_revision": "70c20072ee27f3fe78b4ecdd7fd1bd98c7abfd08",
+  "reason": "Preserve Marshmallow Tests before revising mutation testing and the test code budget"
+}
