@@ -1,0 +1,10 @@
+{
+  "file_count": 20,
+  "archive_sha256": "b0d794b64ca0af53b5e459f70b430fb94879fcf401949acd96cc7b24d9935dff",
+  "packages": [
+    "skills/software-engineering/marshmallow-tests",
+    "skills/software-engineering/software-engineering"
+  ],
+  "source_revision": "7d1022906198c67af0c664b6296cae8f88659da2",
+  "reason": "Preserve both complete packages before revising test reduction guidance and its routing conditions"
+}
