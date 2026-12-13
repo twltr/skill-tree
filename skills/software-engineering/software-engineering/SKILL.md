@@ -28,19 +28,23 @@ The role is **implementer**: the task changes behavior in a known place. Load
 the implementer pack, scaled to a small change. Engineering Practices picks the
 mechanism (an idempotency key on the payment intent, not a disabled button
 alone). Vertical Slices keeps the guard inside the payment capability instead of
-the click handler. Golden Comments leaves one comment at the guard saying why
-the key exists and what breaks without it. The result is a small diff, a
-regression test, and a reason a later maintainer can find — no roadmap, no
-delegation, no ceremony.
+the click handler. Golden Comments records the reason for the guard.
+Marshmallow Tests checks whether existing coverage catches a duplicate
+charge. Strengthen that case or add a reproducer if the defect escapes.
 
 ## Choose the role
 
 | You are… | Typical request | Load always | Load when the situation needs it |
 |---|---|---|---|
-| **Implementer** — including every delegated worker | Build, fix, debug, refactor, migrate | `engineering-practices`, `golden-comments`, `vertical-slices` | `domain-modeling` when names or lifecycle are ambiguous; `all-or-nothing` when a change supersedes an existing owner; `marshmallow-tests` when choosing test boundaries or adding tests; `state-of-the-art` for a consequential current-practice question |
+| **Implementer** — including every delegated worker | Build, fix, debug, refactor, migrate | `engineering-practices`, `golden-comments`, `vertical-slices` | `domain-modeling` when names or lifecycle are ambiguous; `all-or-nothing` when a change supersedes an existing owner; `marshmallow-tests` when designing, adding, replacing or reducing tests; `state-of-the-art` for a consequential current-practice question |
 | **Orchestrator** — the lead of substantial work | A feature across capabilities, a cross-system investigation, work that needs resumable state | `road-to-glory` | `puppeteer` to delegate; for ownership, concept or technology decisions, take the implementer role |
-| **Reviewer** | Review a diff, PR or finished package | `engineering-review` | The methods whose criteria apply to the change (`engineering-practices`, `golden-comments`, `vertical-slices`, `domain-modeling`, `marshmallow-tests`, `all-or-nothing`, `engineering-documentation`); Engineering Review adds its lenses itself |
+| **Reviewer** | Review a diff, PR, finished package or test suite | `engineering-review` | The methods whose criteria apply to the change (`engineering-practices`, `golden-comments`, `vertical-slices`, `domain-modeling`, `marshmallow-tests`, `all-or-nothing`, `engineering-documentation`); Engineering Review adds its lenses itself |
 | **Documenter** | README, agent instructions, architecture or SDK docs maintained with code | `engineering-documentation` | — |
+
+For a test audit or a request to cut test volume, load `marshmallow-tests`
+before selecting cases. Pass the behavior at risk, the requested scope and
+any size target. Report which checks can go and which failures would still
+be caught. Merely running the existing suite needs no test redesign.
 
 Pick the role from what you will do next, not from the size of the repository.
 A one-line request can need an orchestrator when it crosses capabilities or

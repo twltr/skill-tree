@@ -2,6 +2,6 @@ interface:
   icon_large: "./assets/icon.png"
   icon_small: "./assets/icon-small.png"
   display_name: "Marshmallow Tests"
-  short_description: "Leaf: Prove meaningful behavior with coherent test units"
+  short_description: "Leaf: Keep meaningful tests and cut redundant checks"
 policy:
   allow_implicit_invocation: false

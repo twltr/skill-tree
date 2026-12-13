@@ -1,6 +1,6 @@
 ---
 name: marshmallow-tests
-description: Design tests around coherent units, invariants and precise failure addresses. Use when choosing test boundaries, adding cases or regression guards, or improving a suite; merely running existing checks does not need this method.
+description: Choose the smallest tests that expose meaningful failures. Use for test design, regression coverage, suite reviews, excessive test code, pruning redundant cases and replacing brittle checks with behavior or boundary tests. Routine execution of existing checks needs no redesign.
 metadata:
   skill-type: leaf
   skill-tree: software-engineering
@@ -8,191 +8,142 @@ metadata:
 
 # Marshmallow Tests
 
-**Leaf skill** in Software Engineering; reached through its domain or by name.
+**Leaf skill** in Software Engineering. Use directly or through its domain.
 
-Prove invariants, contracts and final-state behavior with the smallest suite that
-can honestly do so. A suite is not worth its count. Its structure must let a
-maintainer understand the protected behavior and locate the failure without
-reconstructing a hundred scattered checks.
+**What could break for someone if we removed this check?** Name a plausible
+failure and the decision that causes it. The same burden of proof applies to
+old tests and proposed additions.
 
-Derive the units, vocabulary and evidence from the actual system.
-Use focused diagnosis and test-first feedback where they help establish the
-behavior; neither replaces understanding the unit and its invariants.
+| Finding | Action |
+|---|---|
+| No lasting requirement, credible failure or useful diagnosis | **Delete** the check without a replacement. Skip it when designing new tests. |
+| Another check exposes the same defect just as clearly | **Keep one.** Prefer the cheapest reliable observation. Remove redundant setup and unused fixtures too. |
+| Many examples trace one rule | **Replace** them with a property, a worked example and only the boundaries that matter. |
+| A check freezes a private detail | **Move** it to an observable outcome when that outcome matters. Otherwise delete it. |
+| A different decision, interaction or known regression can still fail unnoticed | **Keep** the smallest case that exposes it. Name the failure. |
 
-## One invariant with discriminating evidence
+In an authorized cleanup, act on the findings. Remove the whole redundant group,
+even when it accounts for half the suite.
+For an audit, report the cuts and their consequences and leave the code untouched.
 
-Illustrative test contract, not executable project code:
+**Review trigger.** When test code exceeds one third of the production code
+it covers, inspect the largest groups first. Compare like scopes, count test
+helpers and identify generated material separately. Explain exceptions by
+risk. A ratio alone cannot tell you which test to cut.
 
-```text
-Given an unpaid invoice for 100 and a payment event P for 30,
-when P is delivered twice,
-then the ledger records one P and the remaining balance is 70.
+## 1. Find the rule behind the examples
 
-Two ledger entries identify duplicate storage.
-A balance of 40 identifies duplicate application.
-```
+### A list of letters
 
-These checks describe one meaningful payment flow. A concurrent-delivery or
-restart case earns a wider test only if the isolated flow cannot expose that
-failure. Derive the real unit, numbers and outcomes from the system's contract.
+Suppose a control advances through a fixed ordered alphabet and stops at Z.
+There are 25 tests for adjacent pairs. What does the product promise?
 
-## Cut top-down, starting with the system
+| Actual promise | Smallest useful evidence | What it catches |
+|---|---|---|
+| Advance by a requested distance | From A advance 11 to L, then 12 to X. Try to pass Z. | Wrong offset, lost position, incorrect end behavior |
+| The exact order of a supplied 26-letter list matters | Compare the whole sequence once with an independent reference. Report the first mismatch. | A swapped M and N that both jumps miss |
+| The control only delegates to a standard library | Exercise the user's result where the app supplies its own rule. Drop the library tutorial. | An incorrect argument or a missing update |
 
-First understand the affected system: components, interactions, critical paths,
-external interfaces and data flow. Only then ask what must be separated inside
-a component so its behavior can be understood and tested coherently. A small
-component may need no subdivision. Separation made without the picture above it
-is a guess.
+These are alternative contracts. Choose the one the system actually exposes.
+Do not invent a jump operation to test a single-step control.
 
-Find the logical parts, which parts belong together and where invariants and
-contracts cluster. The unit is often a **capsule** that receives, decides, changes
-state and emits, but derive the capsule from the actual system. An actor may be
-the unit in a work-dispatch runtime; authorization, capture and refund in a payment
-system; scene state, pass ordering and resource lifetime in a renderer; a stage
-in an ingest pipeline. Do not import another system's unit names blindly.
+### Contrast across themes
 
-To derive a unit, start with a behavior and ask upward: who does it, in what
-role, why does it happen, which larger lifecycle contains it and what else can
-happen in that lifecycle? That coherent cycle is the unit; the starting behavior
-is one case within it. A function, class, message kind or folder is not
-necessarily an independently meaningful test unit.
+Suppose normal text must reach a project minimum of 4.5 against its rendered
+background. A test requiring white text in dark mode rejects a readable cream
+and can accept white on pale grey.
 
-## Two questions determine the necessary test levels
+1. Check the effective foreground and background for each distinct rule,
+   including any opacity or overlay that changes the result.
+2. If the project implements the threshold, try 4.49 and 4.50. Catch rounding
+   and an accidental strict comparison. Use an independent reference value.
+3. Drop repeated screen checks for an inherited token. Keep a screen case
+   when a local layer changes the result. If every token pair is independently
+   authored, check all pairs with one rule that identifies the failing pair.
 
-1. **If this fails, is it enough?** Does the failure identify the logical unit and
-   tell me which invariant or decision broke inside it? When it does, adding
-   another address for the same fact does not improve the evidence.
-2. **Is the isolated view enough?** Can this view expose the ordering, contention,
-   persistence, protocol or hand-off behavior that matters, or does that fact
-   exist only when participants interact?
+Exact colors deserve their own assertion only when the exact value is a
+product requirement. A source search cannot establish rendered contrast.
 
-The second question earns the next level: unit, between units, component,
-component-to-component, business case through an application or between
-applications. Name the participants and the additional fact a higher level proves.
-A wider test is useful when the narrower view structurally cannot show the behavior,
-not merely because more levels look thorough.
+### Repeated values on the same side of a cutoff
 
-Use isolation and controlled doubles when they let cases drive the real decisions.
-Do not impose universal mocking or ban entire categories of component or end-to-end
-tests. For a replaceable external counterpart, weigh whether its stable contract
-is enough and simulate inbound messages where appropriate. Binding a cross-application
-suite to a volatile neighbor needs a clear benefit; a stated decision not to add
-that tier can be sound.
+Two copies of the same 30 examples above a threshold still leave the edge
+untested. Remove the duplicate copy **and** replace the original sweep.
+For a benefit starting at 500 cents, try 499 and 500. Add a larger amount
+only if it can expose a different calculation error. State the final cases
+explicitly so a reader can tell what was actually removed.
 
-## One logical address, meaningful cases inside
+## 2. Choose the smallest useful test
 
-Keep the cases for a logical unit together in one file, or a coherent named
-package when several independently understandable units justify it. No numbered
-chunks or per-function files to satisfy a line limit. The file is the coarse
-address; the case name and failure message give the fine address within it.
-Do not create a new file for every small distinction.
+Start with the user outcome. Trace who receives the input, makes a decision,
+changes state and emits the result. That lifecycle defines the unit. A function
+or file boundary alone gives little evidence about what to test.
 
-The test runner collects independent cases. Never build a parent test that calls
-child tests, or hide distinct flows behind an if/switch dispatcher to reduce
-function count. That creates a second test language, misleading fixtures and a
-shared hotspot for unrelated cases.
+1. **Find the failure.** Check the contract, reported defects and existing
+   coverage. Resolve unclear requirements before treating them as expected results.
+2. **Pick the level.** Can the cheapest test both expose and locate the defect?
+   Go wider for facts that require real participants, such as a restart,
+   simultaneous requests, persistence, rendering or a protocol handoff.
+3. **Choose inputs.** Group inputs that reach the same decision. Use one
+   representative per meaningful class. At a cutoff, check the last rejected
+   and first accepted value. Add interior points only for a distinct risk.
+4. **Choose the expected result independently.** Use a worked example,
+   an external reference or a property. Copying production logic makes the
+   same mistake pass twice.
 
-Parameter rows are data. Use one matrix only when every row runs the same
-arrange/act/assert body with different inputs and expected values. If rows select
-different setup, calls or assertions, use separate named cases in the same unit.
-A semantic parameter ID does not excuse branching on that ID.
+**Example with an invoice.** Deliver the same payment of 30 twice against a
+balance of 100. One ledger entry and a balance of 70 distinguish duplicate
+storage from duplicate application. Keep a restart case if an in-memory
+deduplication key would pass both checks and fail after reopening.
 
-A case is a whole meaningful flow, with checks where decisions matter. For
-example: the named entry exists, lookup returns the expected record, the work
-item is created and the recipient holds it. Each failing condition must explain
-what was expected and where. One fat test that cannot locate its failure is no
-better than many microscopic checks without context.
+## 3. Cut an existing suite
 
-Give the unit's file a compact explanation of what it covers, why those behaviors
-belong together and where they are specified. Each case's expected result needs
-a discoverable reason: a clear case name, assertion and referenced contract can
-supply it. Add prose when the rationale is not evident there, especially for
-non-obvious boundaries; do not narrate the test code or repeat an obvious assertion.
+Start with the biggest repeated setups, source searches, snapshots and
+example matrices. Read a representative group before estimating savings.
+A thousand generated examples may cost five lines to maintain.
 
-## Make the evidence discriminate
+| Question | Decision |
+|---|---|
+| Would a harmless rename, reordering or styling change break this? | Remove the implementation constraint unless it is itself a contract. |
+| Would a missing permission check, wrong recipient or lost write still pass? | Keep the case for that decision. Sample interchangeable values only within it. |
+| Is the only evidence a string in a source file? | Exercise behavior. Keep static checks for genuine static rules, such as forbidden imports. |
+| Is every item independently maintained or legally required? | A compact whole-set check may be cheaper and safer than sampling. |
+| Is this a temporary migration, diagnostic or obsolete fixture? | Retire it when its job ends. Keep the comparison until its replacement has been verified. |
 
-Derive expected results independently from a requirement, a worked example or
-known behavior. Do not compute the expected answer by copying the implementation.
-A missing requirement is a question to resolve before encoding an oracle.
+Give each removed group one reason. Either name the surviving evidence or
+explain why the old check needs no permanent coverage. Where uncertainty
+remains, try breaking the promise in an isolated copy. If the smaller suite
+misses a meaningful defect, restore the distinction.
 
-Invariants are explicit targets. State them at the capability they govern and
-prove them at the relevant decision point. For a data invariant, establish the
-meaningful precondition and check before and after the manipulation that could
-break it. For a behavioral branch, represent both outcomes with cases or a genuine
-declarative matrix. A passing final-state check alone can conceal that the fixture
-never exercised the claimed distinction.
+## 4. Keep failures easy to locate
 
-Check a critical contract **inside a test of the unit's real behavior**, naming
-the contract when it fails rather than letting a mismatch surface several layers
-later. Avoid an isolated farm of schema-shape assertions when the behavioral case
-can exercise the same seam and prove its use. A focused contract case is legitimate
-when it reveals an independently relevant failure.
+- Group cases by behavior. Use the case name and failure message to identify
+  the decision, input, expected result and actual result. Document only the
+  rationale a reader cannot infer. Prefer stable product terms to ticket IDs.
+- Use a parameter table when setup, action and checks are identical. A row
+  that selects a different workflow belongs in a separate named case. Let the
+  runner collect cases independently.
+- Share repeated neutral setup at its nearest common owner. Keep business
+  expectations with the case. Avoid helpers that hide branches or assertions.
+- Model unavailable, empty and missing states separately when behavior differs.
+  Control clocks and ordering. Exercise the real decision behind a test double.
+- Check the precondition when a false starting state could make the test pass.
+  For a regression, reproduce the bug before fixing it and verify the repair.
+  State any limit on running the same test against the earlier code.
 
-Test our system in its vocabulary. "I am authenticated; what does our component
-do?" treats authentication as the premise rather than retesting the vendor.
-Keep adapter and protocol tests identifiable beside their adapter so readers
-can see which assumptions belong to one neighbor and which survive replacing it.
+## 5. Show what changed
 
-Inspect relevant shipped defects for missing guards. For a regression, reproduce
-the failure against the unfixed behavior, then show the guard passing after the
-repair. A guard green before the fix never demonstrated the defect. If a changed
-structure prevents the new guard from running on the old code, show a direct
-reproduction and state that limit.
+Run the affected cases and the necessary combined checks. For significant cuts,
+compare the old and new suites against the same plausible failures. Include a
+harmless change that should now pass. Report untested risks explicitly.
 
-Question every double: can it represent the distinction under test? An empty-list
-stub, a status the system never emits or a permissive default can pin the defect
-green by making two paths indistinguishable. Model missing, unavailable and empty
-separately when the real contract does. Control clocks, ordering and contention
-instead of relying on sleeps or accidental test order.
+| Report | Include |
+|---|---|
+| Protection | Behavior retained, redundant checks removed, meaningful failures still detected |
+| Maintenance | Before and after lines including fixtures, with generated cases counted separately |
+| Cost | Comparable measured timings if performance matters, with scope and environment |
+| Limits | Checks that could not run, remaining uncertainty and why a requested target was missed |
 
-## Share construction without sharing expected business truth
+Fewer test names, compressed formatting and moving cases into fixtures alone
+do not establish a saving. A passing run establishes only what it exercised.
 
-Shared setup belongs at its narrowest common owner. When another case needs the
-same neutral client, session, store, transport, clock or application harness,
-reuse one helper or fixture rather than rebuilding it. Keep it beside local cases
-or in explicit package support when genuinely shared across files.
-
-A fixture executes setup; it does not own capability policy, expected business
-truth or assertions. Do not centralize one-use setup speculatively. Split a large
-file only when its logical units have independent purposes, failure modes or
-setup, not because its line count feels uncomfortable.
-
-## Improve an existing suite without losing its oracle
-
-For each check, ask what failure its absence would hide. Count protected rules
-rather than sampled scenarios or assertions. If several cases only compensate
-for scattered enforcement, consider whether enforcement belongs at the real
-boundary before cutting their evidence. A test deletion follows understanding
-of the behavior; it is not a quota.
-
-Delete redundant or implementation-coupled checks only after identifying the
-surviving test that protects the requirement, or the requirement deliberately
-retired with its implementation. Never delete the suite another active refactoring
-needs as its oracle.
-
-Temporary migration scaffolding and transient development states do not justify
-permanent test farms. A shipped defect protecting durable behavior can still
-deserve a regression guard. A grep for a string is not proof that a callable
-contract works: exercise the real surface and report the expected and actual
-identifiers when that is the relevant behavior. Text searches can inspect prose
-or stale references as one-off authoring checks; they are not runtime evidence.
-
-Use current semantic names, not roadmap IDs, waves or meeting labels, in files,
-cases, fixtures and parameter IDs. Test provenance is the invariant and its
-canonical descriptive specification. References run TEST → DOC; a documentation
-chapter does not need a duplicate list of every test. History may point to tests,
-while tests should remain understandable when the old work item is forgotten.
-
-## Run the feedback loop and deliver
-
-When developing test-first, work in small cycles: a failing behavioral case,
-the smallest correct implementation, then improvements that preserve the oracle.
-Do not write a speculative inventory of tests for a guessed implementation.
-An already agreed requirement does not need fresh human approval for every case.
-
-Run the affected cases and the necessary combined checks. Deliver the unit cuts,
-protected behavior, actual evidence and limits. A strategy-only assignment ends
-with the proposed units and checks; it does not modify production code. For a
-suite edit, report which surviving evidence justified any deletion.
-
-Supplementary TDD and diagnosis methods are credited in [NOTICE.md](NOTICE.md).
+Source attribution and adapted methods are in [NOTICE.md](NOTICE.md).
