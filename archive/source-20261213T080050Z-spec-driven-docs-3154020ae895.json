@@ -1,0 +1,9 @@
+{
+  "file_count": 10,
+  "archive_sha256": "32c2c913668c1a9a19b0facbaf805e9a31da72e4bb6eec1bddb195f32f48972e",
+  "packages": [
+    "skills/software-engineering/engineering-documentation"
+  ],
+  "source_revision": "3154020ae8958ec21a4df679158f9eb3cf389551",
+  "reason": "Preserve Engineering Documentation before revising specifications, operational procedures and size guidance"
+}
