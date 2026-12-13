@@ -1,0 +1,14 @@
+{
+  "file_count": 51,
+  "archive_sha256": "b3e29511becc74de0f7e4951f09c2c4586e3dd694d115807a8167c2f007f85a8",
+  "packages": [
+    "skills/software-engineering/road-to-glory",
+    "skills/software-engineering/engineering-review",
+    "skills/software-engineering/engineering-practices",
+    "skills/software-engineering/software-engineering",
+    "skills/software-engineering/golden-comments",
+    "skills/software-engineering/domain-modeling"
+  ],
+  "source_revision": "6a9974d1fd8ccdab38c6bad8439b76d2fd6163cb",
+  "reason": "Preserve engineering workflow packages before connecting them to numbered specifications and user decisions"
+}
