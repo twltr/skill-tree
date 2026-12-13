@@ -1,6 +1,6 @@
 ---
 name: software-engineering
-description: Entry point for all software engineering work in a code repository; use it before acting. Covers building, fixing, debugging and refactoring code; reviewing a diff, branch or PR; diagnosing failing tests, builds or CI; planning a multi-step change; and updating a README or architecture doc to match the code — including quick asks like "fix this quickly", "review my branch" or "why does the build fail", even when no method is named. Picks your role (implementer, reviewer, orchestrator, documenter) and loads that role's method pack. Not for explaining programming concepts without a codebase, or for non-software engineering.
+description: Entry point for all software engineering work in a code repository; use it before acting. Covers building, fixing, debugging and refactoring code; reviewing a diff, branch or PR; diagnosing failing tests, builds or CI; planning a multi-step change; and updating requirements, a feature spec, README or architecture doc to match the code — including quick asks like "fix this quickly", "review my branch" or "why does the build fail", even when no method is named. Picks your role (implementer, reviewer, orchestrator, documenter) and loads that role's method pack. Not for explaining programming concepts without a codebase, or for non-software engineering.
 metadata:
   skill-type: domain
   skill-tree: software-engineering
@@ -39,9 +39,15 @@ charge. Strengthen that case or add a reproducer if the defect escapes.
 | **Implementer** — including every delegated worker | Build, fix, debug, refactor, migrate | `engineering-practices`, `golden-comments`, `vertical-slices` | `domain-modeling` when names or lifecycle are ambiguous; `all-or-nothing` when a change supersedes an existing owner; `marshmallow-tests` when designing, adding, replacing or reducing tests; `state-of-the-art` for a consequential current-practice question |
 | **Orchestrator** — the lead of substantial work | A feature across capabilities, a cross-system investigation, work that needs resumable state | `road-to-glory` | `puppeteer` to delegate; for ownership, concept or technology decisions, take the implementer role |
 | **Reviewer** | Review a diff, PR, finished package or test suite | `engineering-review` | The methods whose criteria apply to the change (`engineering-practices`, `golden-comments`, `vertical-slices`, `domain-modeling`, `marshmallow-tests`, `all-or-nothing`, `engineering-documentation`); Engineering Review adds its lenses itself |
-| **Documenter** | README, agent instructions, architecture or SDK docs maintained with code | `engineering-documentation` | — |
+| **Documenter** | Spec-driven development, numbered specs, README, agent instructions, architecture or SDK docs maintained with code | `engineering-documentation` | — |
 
-For a test audit or a request to cut test volume, load `marshmallow-tests`
+When a feature or accepted requirement changes, load `engineering-documentation`
+before planning the change. Find the affected spec, fill any missing decision
+from evidence and reconcile its acceptance example when verifying the change.
+Treat unconfirmed behavior as an observation. Small edits with unchanged
+behavior need no new spec.
+
+For mutation testing, a test audit or a request to cut test volume, load `marshmallow-tests`
 before selecting cases. Pass the behavior at risk, the requested scope and
 any size target. Report which checks can go and which failures would still
 be caught. Merely running the existing suite needs no test redesign.

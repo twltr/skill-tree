@@ -1,8 +1,8 @@
 interface:
   display_name: Engineering Documentation
-  short_description: "Leaf: Explain software and keep README and docs current"
+  short_description: "Leaf: Maintain lean specs, README and architecture docs"
   default_prompt: Use $engineering-documentation to explain and maintain this
-    repository's README, agent instructions and documentation for humans and agents.
+    repository's specs, README, architecture and agent instructions.
   icon_small: "./assets/icon-small.png"
   icon_large: "./assets/icon.png"
 policy:

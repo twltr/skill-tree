@@ -1,6 +1,6 @@
 ---
 name: marshmallow-tests
-description: Choose the smallest tests that expose meaningful failures. Use for test design, regression coverage, suite reviews, excessive test code, pruning redundant cases and replacing brittle checks with behavior or boundary tests. Routine execution of existing checks needs no redesign.
+description: Choose the smallest tests that expose meaningful failures. Use for test design, regression coverage, mutation testing, suite reviews, excessive test code, pruning redundant cases and replacing brittle checks with behavior or boundary tests. Routine execution of existing checks needs no redesign.
 metadata:
   skill-type: leaf
   skill-tree: software-engineering
@@ -26,12 +26,77 @@ In an authorized cleanup, act on the findings. Remove the whole redundant group,
 even when it accounts for half the suite.
 For an audit, report the cuts and their consequences and leave the code untouched.
 
-**Review trigger.** When test code exceeds one third of the production code
-it covers, inspect the largest groups first. Compare like scopes, count test
-helpers and identify generated material separately. Explain exceptions by
-risk. A ratio alone cannot tell you which test to cut.
+## 1. Set the maintenance budget
 
-## 1. Find the rule behind the examples
+**Aim for 30% tests. Treat 40% as the ceiling.** This is a local maintenance
+policy. Review waste at any size. Never add tests to fill a quota.
+
+| Count the same scope before and after | Include |
+|---|---|
+| P | Maintained production lines |
+| T | Maintained tests, test helpers, doubles and hand-written fixtures |
+| Test share | `100 × T / (P + T)`. With 60,000 production and 40,000 test lines the share is 40%. |
+
+Use physical lines and one counting method. Exclude generated output, vendor
+code and documentation from both sides. Identify ambiguous files and separate
+generated case counts. Above 40%, actively cut the largest low-value groups.
+Report any remaining excess and the specific failure each exception protects.
+At fixed P, 40% permits at most `floor(2 × P / 3)` test lines. Use the
+difference to estimate the review scope. Never sacrifice a unique critical
+check for a percentage.
+
+## 2. Use mutation testing to challenge the suite
+
+**Change production logic deliberately and run the unchanged tests.**
+A passing positive and negative example alone tell you little about a cutoff.
+
+```ts
+function isAdult(age: number) {
+  return age >= 18
+}
+```
+
+Assume age is given in whole years. Both 17 → false and 19 → true still pass
+if someone mistakenly changes `>=` to `>`. Which input exposes that mistake?
+
+| Temporary change | Test that catches it | Decision |
+|---|---|---|
+| `age > 18` | **18 → true** | Include the first accepted age. |
+| `age >= 17` | **17 → false** | Include the last rejected age. |
+| `age === 18` | **19 → true** | Keep an older age if acceptance above the limit could break. |
+| `age > 17` | None for whole years | Equivalent under the contract. Do not invent a fractional age. |
+
+Start with 17 and 18. Keep 19 when the equality mistake matters. A hundred
+older ages would still miss the strict comparison at 18.
+
+1. **Start green.** Pick the smallest suite covering a risky decision. Use
+   the project's mutation runner or change one expression in a disposable copy.
+   Keep external services, real writes and paid operations out of the run.
+2. **Introduce one plausible fault.** Move a boundary, bypass consent, drop a
+   write or replay a payment. Rerun the same tests. Restore the original
+   between trials. Keep the fault list and commands reproducible.
+3. **Inspect failures.** A relevant failed assertion kills the mutant. Check
+   the reason. Record build errors, runner crashes and timeouts separately.
+   A rename or other harmless control should pass.
+4. **Investigate survivors.** Was the line reached? Did the input distinguish
+   the results? Did the assertion observe the effect? Confirm equivalent or
+   unreachable cases against the domain. Flag uncertainty. For real gaps,
+   improve an existing input or assertion before adding a case.
+5. **Compare before and after pruning.** Replay the same meaningful faults
+   and harmless controls on both suites. Restore lost protection or explain
+   the retired requirement. Run the clean suite again. Report selected faults
+   caught out of those tried, survivors and false alarms separately.
+
+For a requested demonstration, run the comparison when feasible, even for
+a tiny standalone example. Distinguish an illustrative run from product
+evidence. Label any unexecuted predictions explicitly.
+
+A matching set of detected mutations suggests duplication. Check differences
+in risk, failure diagnosis and integration before deleting. Protect loss of
+data, denied access, billing, duplicate delivery, simultaneous actions and
+recovery after restart. A sampled result covers only the faults tried.
+
+## 3. Find the rule behind the examples
 
 ### A list of letters
 
@@ -64,15 +129,7 @@ and can accept white on pale grey.
 Exact colors deserve their own assertion only when the exact value is a
 product requirement. A source search cannot establish rendered contrast.
 
-### Repeated values on the same side of a cutoff
-
-Two copies of the same 30 examples above a threshold still leave the edge
-untested. Remove the duplicate copy **and** replace the original sweep.
-For a benefit starting at 500 cents, try 499 and 500. Add a larger amount
-only if it can expose a different calculation error. State the final cases
-explicitly so a reader can tell what was actually removed.
-
-## 2. Choose the smallest useful test
+## 4. Choose the smallest useful test
 
 Start with the user outcome. Trace who receives the input, makes a decision,
 changes state and emits the result. That lifecycle defines the unit. A function
@@ -95,9 +152,10 @@ balance of 100. One ledger entry and a balance of 70 distinguish duplicate
 storage from duplicate application. Keep a restart case if an in-memory
 deduplication key would pass both checks and fail after reopening.
 
-## 3. Cut an existing suite
+## 5. Cut an existing suite
 
-Start with the biggest repeated setups, source searches, snapshots and
+Rank groups by the consequence and likelihood of the failure only they catch,
+then by upkeep, runtime and false alarms. Start with repeated setup, source searches and
 example matrices. Read a representative group before estimating savings.
 A thousand generated examples may cost five lines to maintain.
 
@@ -109,12 +167,12 @@ A thousand generated examples may cost five lines to maintain.
 | Is every item independently maintained or legally required? | A compact whole-set check may be cheaper and safer than sampling. |
 | Is this a temporary migration, diagnostic or obsolete fixture? | Retire it when its job ends. Keep the comparison until its replacement has been verified. |
 
-Give each removed group one reason. Either name the surviving evidence or
-explain why the old check needs no permanent coverage. Where uncertainty
-remains, try breaking the promise in an isolated copy. If the smaller suite
-misses a meaningful defect, restore the distinction.
+State the final retained cases explicitly, including the fate of the last
+copy of a redundant matrix. Give each removed group one reason. Name the
+surviving evidence or explain why the check can go without replacement.
+Restore protection if the smaller suite misses a meaningful defect.
 
-## 4. Keep failures easy to locate
+## 6. Keep failures easy to locate
 
 - Group cases by behavior. Use the case name and failure message to identify
   the decision, input, expected result and actual result. Document only the
@@ -130,7 +188,7 @@ misses a meaningful defect, restore the distinction.
   For a regression, reproduce the bug before fixing it and verify the repair.
   State any limit on running the same test against the earlier code.
 
-## 5. Show what changed
+## 7. Show what changed
 
 Run the affected cases and the necessary combined checks. For significant cuts,
 compare the old and new suites against the same plausible failures. Include a

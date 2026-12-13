@@ -98,6 +98,13 @@ establish the affected behavior. Finding one defect does not finish the review.
 Distinguish a regression introduced here from an existing issue; a broader
 assessment may address existing problems, but label them as such.
 
+For a behavior change, check that the spec reflects the latest accepted
+decision and has a useful acceptance example. Flag missing rules and
+distinguish unconfirmed observations from decisions. For important
+boundaries, assess whether relevant mutants would be caught by the tests
+under the existing review policy.
+Keep this check proportional to the risk and report gaps as verification limits.
+
 ## Review the result and its explanation
 
 Substantial work is reviewed in two phases: first the implementation, then,

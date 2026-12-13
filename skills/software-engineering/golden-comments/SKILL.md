@@ -182,13 +182,11 @@ the bridge's removal condition.
 
 ## Keep one owner per explanation
 
-Detailed construction and decision reasons live beside their implementation.
-Repository documentation owns the overall architecture, pattern navigation,
-cross-module contracts and operating procedures. Link between them instead of
-copying: a short orientation in both places helps, two independently maintained
-accounts of the same rule drift apart. When a change affects a repository
-explanation, update it or report the verified change and its source anchors to
-the lead.
+Keep detailed construction choices and their consequences beside the code.
+Link required behavior and quality limits to the owning spec. Architecture
+docs explain relationships and patterns. The README points to operating
+procedures. If an explanation changes, update its owner or report the
+verified change and its source locations to the lead.
 
 When behavior changes, revise the nearby explanation in the same work.
 Consolidate corrections into one coherent comment rather than stacking defensive

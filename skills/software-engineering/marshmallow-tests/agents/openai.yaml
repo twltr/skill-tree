@@ -2,6 +2,6 @@ interface:
   icon_large: "./assets/icon.png"
   icon_small: "./assets/icon-small.png"
   display_name: "Marshmallow Tests"
-  short_description: "Leaf: Keep meaningful tests and cut redundant checks"
+  short_description: "Leaf: Use mutation testing to guide safe test cuts"
 policy:
   allow_implicit_invocation: false

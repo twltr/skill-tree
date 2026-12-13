@@ -51,3 +51,18 @@ relationships be stated in notation where that is more exact. Section 7 is
 newly authored for that; its identifiers, values and paths are fictional.
 Destination math rendering is owned by Editorial SVG Diagrams' embedding
 reference. No fresh model trials of the revised method were run.
+
+## Lean specs and operating documentation · 2026-12-13
+
+| Source | What informs this method |
+|---|---|
+| [GitHub Spec Kit template](https://github.com/github/spec-kit/blob/main/templates/spec-template.md) | An independently valuable user journey and its acceptance scenarios. |
+| [Kiro specs](https://kiro.dev/docs/specs/) | Separate the requirement from design and implementation work. |
+| [OpenSpec concepts](https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md) | Keep a current behavioral contract and reconcile changes against it. |
+| [arc42 minimum](https://faq.arc42.org/questions/B-4/) and [overview](https://faq.arc42.org/questions/C-1-1/) | Select architecture detail by risk and audience. Start an overview with a few central cases and qualities. |
+| [DORA on documentation quality](https://dora.dev/capabilities/documentation-quality/) | Evaluate whether people can find, trust and use the guidance. |
+
+The numbered Markdown convention, 300-word aim, 500-word review signal
+and optional trend per 1,000 production lines are local choices. These
+sources provide no universal ratio. The method uses existing files and
+checks. It requires no generator, new CLI or multi-file process per change.

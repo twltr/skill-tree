@@ -75,6 +75,11 @@ one owner for each definition; link from consumers. A compact glossary is useful
 when the project lacks a suitable owner and the terms merit it, but GLOSSARY.md,
 CONTEXT.md and a new documentation tree are not mandatory conventions.
 
+Keep settled domain terms and lifecycle rules with the owning feature spec
+when applicable. Fill gaps from accepted decisions and existing evidence.
+Distinguish observations and open questions. Link authoritative contracts
+and flag conflicts before treating observed behavior as a domain rule.
+
 A useful definition states the concept and its distinctions in a few sentences.
 Record misleading synonyms where they prevent a recurring mistake. Keep ordinary
 language/runtime vocabulary out of a domain glossary. Implementation plans, research

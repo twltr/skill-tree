@@ -21,6 +21,12 @@ maintainer. Keep detailed local reasons beside code and cross-system architectur
 applied-pattern references and operating guidance with their documentation owner.
 Use precise links so those explanations complement each other.
 
+For behavior changes, find the affected spec and update the settled rule,
+its reason and its quality constraints. Backfill gaps from decisions, contracts,
+code and tests. Label unconfirmed observations, conflicts and open questions.
+Keep shared guarantees in one place. Link existing schemas and decision records.
+Use the repository's documentation method for format and placement.
+
 The purpose is to guide future implementation after its original conversation is
 lost. A named pattern connects local code to a recognizable model; its participants,
 relationships and rationale tell the next maintainer how to extend that model and

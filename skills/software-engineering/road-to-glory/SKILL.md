@@ -1,6 +1,6 @@
 ---
 name: road-to-glory
-description: Plan and maintain substantial Engineering work through roadmaps, executable plans, delegated work and verified completion. Coordinate remote issues and pull requests when available; keep small, clear tasks lightweight.
+description: Plan substantial engineering work from living feature specs and roadmaps through implementation and verification. Coordinate remote issues and pull requests when available; keep small, clear tasks lightweight.
 metadata:
   skill-type: flow
   skill-tree: software-engineering
@@ -115,6 +115,22 @@ plan directory, or `plans/<descriptive-item-name>.md` when none exists. Keep one
 plan per roadmap item and track it in local Git even without a remote. Do not put
 the plan in an ignored temporary directory. Without Git, keep the same explicit
 plan owner without pretending it is versioned.
+
+**`specs/` owns durable behavior decisions.** Keep one concise Markdown spec per
+feature or substantial topic, with a stable number and matching ID such as
+`specs/012-recovery.md` and `SPEC-012`. Put functional behavior and its local
+nonfunctional conditions together. Record cross-cutting requirements once and
+link them. Separate binding decisions and their reasons from observations and
+open questions. Link existing machine contracts and ADRs instead of copying
+them. Follow Engineering Documentation for format, examples and thresholds.
+
+When a relevant spec is missing or incomplete, derive and complete it from the
+behavior, tests, contracts and user decisions available for the assigned work.
+Keep conflicts visible, and do not turn an observed bug into an accepted rule.
+Update the same spec when the work settles a new decision. Plans link to specs
+and track execution. `docs/` explains system relationships, technical features,
+patterns and rationale. Specs preserve durable decisions through cleanup. Do
+not delete them with a finished plan or temporary work.
 
 **.tmp/ owns intermediate artifacts.** Keep disposable research, exploratory
 scripts, screenshots and other working aids there, normally ignored by Git.
@@ -306,8 +322,9 @@ corrected implementation. Passing this phase does not finish the PR.
 
 Once the implementation is accepted, give its reviewed revision, behavior and
 changes to bounded documentation scouts through **Puppeteer**, when available.
-They inspect the affected README, repository agent instructions, setup instructions, contracts, diagrams and
-explanations, returning stale or missing material with exact locations and reasons.
+They reconcile the affected specs and acceptance examples with the decisions
+made during implementation. Check the README, agent instructions, setup,
+contracts, diagrams and explanations. Report gaps with locations and reasons.
 The main agent reconciles the findings and assigns the documentation update to
 the documenter role.
 
