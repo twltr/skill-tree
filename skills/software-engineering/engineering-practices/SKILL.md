@@ -134,6 +134,34 @@ revise a practice only when it supplies useful decision guidance. Structure, dom
 source explanations and test design have their own methods; this one does not
 restate them.
 
+### Structure for change and handover
+
+Start from what the next maintainer has to understand, run and change. Give
+related responsibilities a clear home. Keep stable behavior and guarantees at
+the public interface or in the feature specification. Put deployment values,
+instance identifiers and implementation decisions with the configuration or
+component that owns them. Link to that source when detail is needed. A catalog
+specification can explain who approves a request and what approval provisions
+while the target catalog owns its products and domain names. [Information hiding](https://doi.org/10.1145/361598.361623)
+
+Make the main path easy to find. Start with purpose, entry points, decisive
+steps and expected outcomes. Keep detailed mappings, exceptions and diagnostics
+where they answer a specific question. In source, use domain names, explicit
+imports and idiomatic functions, classes or modules with a definite responsibility.
+Use comments for assumptions, invariants and reasons. A minified bundle is
+reproducible from the maintained source. [Progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/)
+
+Design enough structure to satisfy the current requirement and operate it
+reliably. Add a boundary when it contains a change, clarifies a contract or lets
+someone verify a step. Revisit the design when real usage exposes friction.
+For a data job, document inputs, outputs, side effects and safe retries. If
+outputs share identifiers, make the handoff explicit and reproducible.
+[Evolutionary design](https://martinfowler.com/articles/designDead.html)
+
+Review the result by tracing one ordinary case and one relevant failure from
+the entry point. Check where each input comes from, what crosses a boundary,
+what can safely be repeated and where a maintainer would change one rule.
+
 ### Share a capability at the boundary its consumers have in common
 
 When multiple products deliberately expose the same capability, compare the
