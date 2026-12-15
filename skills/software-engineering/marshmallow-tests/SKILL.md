@@ -47,8 +47,10 @@ check for a percentage.
 
 ## 2. Use mutation testing to challenge the suite
 
-**Change production logic deliberately and run the unchanged tests.**
-A passing positive and negative example alone tell you little about a cutoff.
+Use mutation testing for critical, isolatable rules when a small test set can
+distinguish meaningful alternative behavior. Skip it for styling, untouched
+third-party code, or rules whose only test starts the full stack. A passing
+positive and negative example alone tell you little about a cutoff.
 
 ```ts
 function isAdult(age: number) {
@@ -95,6 +97,27 @@ A matching set of detected mutations suggests duplication. Check differences
 in risk, failure diagnosis and integration before deleting. Protect loss of
 data, denied access, billing, duplicate delivery, simultaneous actions and
 recovery after restart. A sampled result covers only the faults tried.
+
+### Build a small mutation rig
+
+Start from an unchanged, green baseline in an isolated copy. Select one changed
+function or narrow source range and only tests that reach its decision. Prefer
+the tool's per-test coverage mapping over rerunning the whole suite for every
+variant. Stop a variant after a relevant assertion fails; a kill only proves
+that assertion distinguishes that variant. Keep production files untouched and
+record the tool, scope, selected tests and input revision.
+
+| Stack | Narrow mutation and test selection | Cost and limits |
+|---|---|---|
+| Python / pytest | Configure `source_paths` and `pytest_add_cli_args_test_selection`, then run `mutmut run "my_module.my_function*"`. On Python 3.12+, mutmut can use statement execution to select tests that reached the mutated line. | Windows starts a new Python process per mutant, so a narrow function and test set matter. See [mutmut configuration and selection](https://mutmut.readthedocs.io/en/latest/). |
+| Angular / TypeScript | With the Karma runner, scope `mutate` to a file range such as `src/rule.ts:12-24` and use `coverageAnalysis: "perTest"` to run only covering tests. | StrykerJS incremental mode with Karma tracks test names, not assertion edits under an unchanged name; force the affected mutations after changing such a test. Dependency, environment and other non-code inputs are not detected by incremental reuse. See [Angular setup](https://stryker-mutator.io/docs/stryker-js/guides/angular/), [mutation scope and coverage](https://stryker-mutator.io/docs/stryker-js/configuration/), and [incremental limits](https://stryker-mutator.io/docs/stryker-js/incremental/). |
+| C# / .NET | Scope `mutate` to the changed source file and use `test-case-filter` for the relevant test class or method. `coverage-analysis: "perTest"` selects covering tests; `perTestInIsolation` costs more startup but gives more accurate coverage for some mutants. | The VSTest runner can combine mutants that have disjoint test sets in one run. Disable mixing or isolate the case when mixed changes could interfere. Compile errors and constant-value limits are reported separately from killed mutants. See [Stryker.NET configuration](https://stryker-mutator.io/docs/stryker-net/configuration/) and [mutant schemata](https://stryker-mutator.io/docs/stryker-net/technical-reference/mutant-schemata/). |
+
+Do not treat incremental mutation results as complete when their dependency,
+toolchain, test behavior or environment inputs changed. Rerun the affected scope
+and label any reused result with the inputs that still match. No universal
+mutation score is required; report the selected decision, tried variants,
+survivors and limitations.
 
 ## 3. Find the rule behind the examples
 

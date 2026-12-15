@@ -341,6 +341,15 @@ Return this same scope with any research or challenge question, so later
 research or a council does not restart topic discovery. A small settled question
 stays direct.
 
+### Bundle regression checks by shared inputs
+
+Name the behavior claim, affected consumers and cheapest likely failing check.
+Add a focused counterexample at the change; test dependent consumers together
+once their contract settles. Before operational evidence, build one candidate per
+changed artifact and support line, then reuse it for agreed cases. Key evidence
+by relevant inputs and claim, separate different test roles, and invalidate only
+results that depend on changed inputs. See [the workflow](references/regression-test-bundling.md).
+
 Do not default a substantial new non-browser system to JavaScript, TypeScript or
 an accumulation of MJS scripts because they are convenient to generate. Establish
 a positive technical and organizational case and compare suitable alternatives.
