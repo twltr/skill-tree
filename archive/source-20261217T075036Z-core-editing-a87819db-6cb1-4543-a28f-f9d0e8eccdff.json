@@ -1,0 +1,103 @@
+{
+  "file_count": 18,
+  "archive_sha256": "2615b1f8a8d19f769d4f2c7bf0df28bf8e0e6729c4e9daffa0b896bd3d1fac4b",
+  "packages": [
+    "skills/core/unslop",
+    "skills/core/minmax-tokens"
+  ],
+  "source_revision": "b6972851b87f5926721bb4dfe14a29d6ab3784eb",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Preserve Unslop and MinMax Tokens before restoring individual editing rules and adding worked examples.",
+  "files": [
+    {
+      "path": "skills/core/minmax-tokens/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/core/minmax-tokens/SKILL.md",
+      "size_bytes": 3804,
+      "sha256": "344416c9406c087818fabf284aeace703b12c5107ac544440cbe209e1eac64d8"
+    },
+    {
+      "path": "skills/core/minmax-tokens/agents/openai.yaml",
+      "size_bytes": 341,
+      "sha256": "e32d06e783ea4bbb7cf5483aa4076e9d2c48406eb659ac8f8f554723b00b3550"
+    },
+    {
+      "path": "skills/core/minmax-tokens/assets/icon-small.png",
+      "size_bytes": 5202,
+      "sha256": "5e87579b11139f32fa831e921e96068469dc1db0f22e31a60077b099efb7b184"
+    },
+    {
+      "path": "skills/core/minmax-tokens/assets/icon-small.svg",
+      "size_bytes": 1390,
+      "sha256": "8faba06b44785a27ed650bd0a522c19d5528d89a48117c2351eeb7efe2ecfb4e"
+    },
+    {
+      "path": "skills/core/minmax-tokens/assets/icon.png",
+      "size_bytes": 10918,
+      "sha256": "c07a41afe25f3f3019bec428da5d408c62c1552b66f8dcfec141bf605159d938"
+    },
+    {
+      "path": "skills/core/minmax-tokens/assets/icon.svg",
+      "size_bytes": 1581,
+      "sha256": "5ae8711d0172a406f85aa75f235ca8232c42adb8597b2d18a9a9eda5db381896"
+    },
+    {
+      "path": "skills/core/unslop/LICENSE",
+      "size_bytes": 1067,
+      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e"
+    },
+    {
+      "path": "skills/core/unslop/NOTICE.md",
+      "size_bytes": 4436,
+      "sha256": "a881ed630f9d22a5aa5bbc63c5344b1f4ac7ef7a9613cffa64108323d3708cfd"
+    },
+    {
+      "path": "skills/core/unslop/SKILL.md",
+      "size_bytes": 8601,
+      "sha256": "761930380b54f82ae1eb5cfe3166cfbfa3d41667db8d4c54d71803ed46992e70"
+    },
+    {
+      "path": "skills/core/unslop/agents/openai.yaml",
+      "size_bytes": 374,
+      "sha256": "50b70860d3bc2de19ed699803e8d92e87465801bb8192fea84e6dcbca954e3f4"
+    },
+    {
+      "path": "skills/core/unslop/assets/icon-small.png",
+      "size_bytes": 2858,
+      "sha256": "ff06ab8042607ff54b0131b73c7f163cb50e7549a72ba747344c5e88d83731fd"
+    },
+    {
+      "path": "skills/core/unslop/assets/icon-small.svg",
+      "size_bytes": 1210,
+      "sha256": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee"
+    },
+    {
+      "path": "skills/core/unslop/assets/icon.png",
+      "size_bytes": 5704,
+      "sha256": "c427ae1ffd762fa4b69a3234fed9750720cac1432968b4a8bc9e970955387f34"
+    },
+    {
+      "path": "skills/core/unslop/assets/icon.svg",
+      "size_bytes": 1210,
+      "sha256": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee"
+    },
+    {
+      "path": "skills/core/unslop/licenses/Humanizer-MIT.txt",
+      "size_bytes": 1066,
+      "sha256": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96"
+    },
+    {
+      "path": "skills/core/unslop/licenses/Writing-clearly-and-concisely-MIT.txt",
+      "size_bytes": 1072,
+      "sha256": "4b4447da5344f8b2d3a8a19ba8366d1ac7a24d9ab4690bd04576dc772ddf8321"
+    },
+    {
+      "path": "skills/core/unslop/sources.json",
+      "size_bytes": 1595,
+      "sha256": "f5b2d7015a70eac96f66728630ef7b43f710d35fc66e5342c25102e322adfeb6"
+    }
+  ]
+}
