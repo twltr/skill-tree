@@ -68,7 +68,6 @@ in your own final check and report that Unslop was not applied.
 |---|---|
 | Customer or business-partner correspondence | `customer-writing` |
 | Offer, sales copy, pitch or commercial decision | `commercial-writing` |
-| Shared knowledge base or working notes in an Obsidian vault or OpenAI ChatGPT Pages and Spaces | `knowledge-base-writing` |
 | Technical manual, product guide or reference maintained from specifications or other non-repository sources | `technical-writing` |
 | Ordinary reply, quick wording fix or other prose | `unslop` and the reader's brief; no further route required |
 
@@ -82,9 +81,8 @@ An explicit choice wins. Route by the text's job, not its source: a product pitc
 based on code is commercial writing. For mixed tasks, select the needed methods
 here and apply each only to its relevant part.
 
-Good Writing is the default automatic router for writing work across the four
-specialists. They disable implicit invocation and remain usable by explicit user
-choice, this router, or a scoped deliberate call from another authorized workflow.
+The three specialists are explicit-only. Users can select them directly,
+and this router or an authorized workflow can load them for a specific task.
 Technical Writing is directly callable for manuals. Automatic selection and deliberate workflow
 composition are different routes. Resolve the selected name through the host's installed-skill
 lookup and read its complete `SKILL.md` before applying it. In a filesystem runtime,

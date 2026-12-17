@@ -2,7 +2,7 @@
 
 Good Writing is the owner's own work (MIT, see [LICENSE](LICENSE)), first
 imported from his 2026-09-23 writing export and since reduced to a short router
-over four specialists; [SKILLS.md](../../../SKILLS.md) records its history.
+over three specialists. [SKILLS.md](../../../SKILLS.md) records its history.
 
 ## Trigger evidence
 
