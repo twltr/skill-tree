@@ -1,0 +1,113 @@
+{
+  "file_count": 20,
+  "archive_sha256": "03a3297d44fed13faa8465ca4af22acfbf32807f35a2e637e32447242ae002e1",
+  "packages": [
+    "skills/software-engineering/marshmallow-tests",
+    "skills/software-engineering/software-engineering"
+  ],
+  "source_revision": "0e7d884fc8a0c934b94479b23e8d83e611ec0cbe",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Preserve the complete test method and its router before separating mutation testing from test design and pruning.",
+  "files": [
+    {
+      "path": "skills/software-engineering/marshmallow-tests/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/NOTICE.md",
+      "size_bytes": 2636,
+      "sha256": "d3c98ebb3fc6a480029a7118a0775877969c819ea063e29ee89eed452cdf4d06"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/SKILL.md",
+      "size_bytes": 14591,
+      "sha256": "20f7644e2bf6dbc084bb49216159fff832b5c74878491603eeb9269278a11d44"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/agents/openai.yaml",
+      "size_bytes": 238,
+      "sha256": "8e4f21950d9a9b2725e552fed4cf262b477da6ce6cd3be8c76e438466121410d"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/assets/icon-small.png",
+      "size_bytes": 5779,
+      "sha256": "1ac06cae5ad9c5da854e2f22b183a015f111f9ec47f56075ec13218b0ba842de"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/assets/icon-small.svg",
+      "size_bytes": 3274,
+      "sha256": "00aec9f67d475a6f880124d3ac26e7f563418533aa9c9abd99459eb7d6c97d65"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/assets/icon.png",
+      "size_bytes": 13168,
+      "sha256": "e31ca63d7be440306626864f0863d410e65febce4f7fafda278507596992deea"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/assets/icon.svg",
+      "size_bytes": 3523,
+      "sha256": "36bede38e487f0bcb21d46559b6edebcc11470a9e5b6c8f6421f9b31bc1c3659"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/NOTICE.md",
+      "size_bytes": 2706,
+      "sha256": "c7e472a2bc25f9535f2be148d2e90760ede2cc516cd1b5a65792d6643544efef"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/SKILL.md",
+      "size_bytes": 7203,
+      "sha256": "bd5a21453a5179b195b4b02838d8e2d75ea0735790f4460fa724bec41d6b5987"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/agents/openai.yaml",
+      "size_bytes": 245,
+      "sha256": "f787da60b282b885c76bd6777cf17587442a3f0b63c3a7e3ec55b4ae609cb3d0"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon-small.png",
+      "size_bytes": 5451,
+      "sha256": "25a12b4d7ea3b786347c5b2cda681091d61175fb853164a7b3e8108ed52a8be0"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon-small.svg",
+      "size_bytes": 1366,
+      "sha256": "82d7dbdd43c1229f31f2c5ca8809aaccb4b275041c6253a9b6b8c00d3107fad4"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon.png",
+      "size_bytes": 11252,
+      "sha256": "04ece9e3fdc462fba8c438fc556ef9e3d7ace073e25282061bd84628c5771914"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon.svg",
+      "size_bytes": 1366,
+      "sha256": "82d7dbdd43c1229f31f2c5ca8809aaccb4b275041c6253a9b6b8c00d3107fad4"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/holdout-review.json",
+      "size_bytes": 945,
+      "sha256": "131df8a5e7cb14a0fbae2b1dad35b2d8ac5cdf101ddc3cab17694be85ba60f91"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/holdout.json",
+      "size_bytes": 1531,
+      "sha256": "9b55dc43e0fa87ccc3bf9b0925fab229756b90fdcb95641bf8bf2cca7122dcce"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/train-review.json",
+      "size_bytes": 801,
+      "sha256": "21c9517252523212e4ff392e9430fba214de341fd52ed739571d92358bdb3098"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/train.json",
+      "size_bytes": 2944,
+      "sha256": "fad9c939ce853128ce75f1b4509353c05d1e5453ead3a197f915d409d3312688"
+    }
+  ]
+}
