@@ -144,10 +144,10 @@ row and record one compact, coherent entry describing what changed and why it
 matters. Do not accumulate the raw sequence of internal deliberation.
 
 **Pending evidence and blockers stay with the affected work.** Record them in the
-active plan and reflect a blocking state on its roadmap item. Do not create a
-separate VERIFICATION.md or a parallel acceptance board. Preserve genuinely
-owner-only actions, unavailable access and explicit human preference decisions
-with their exact prerequisite and next action. Distinguish implemented behavior
+active plan and reflect a blocking state on its roadmap item. Keep the
+checks with the work they verify. Avoid a separate checklist or sign-off
+file. Record missing access, permissions and explicitly requested human
+decisions with their exact prerequisite and next action. Distinguish implemented behavior
 from evidence still missing; neither a screenshot nor a personal preference
 question substitutes for a check the agent can perform.
 
@@ -294,15 +294,16 @@ does not replace rendered or behavioral evidence. If an independent agent or the
 needed visual capability or rendered access is unavailable, identify that specific open verification instead
 of claiming the review happened or sending routine agent checks to the user.
 
-Escalate only the part that actually needs a human, such as access the agent cannot
-obtain or a personal preference not determined by the brief. State the exact action
-or decision needed. Keep implementation completion, checked behavior and any
-outstanding human condition distinct in the active work record.
+Run the checks yourself and arrange independent agent review automatically.
+Include human review or acceptance only when the user explicitly requests it.
+Missing credentials or authorization can block a specific action. Record that
+dependency with the work and continue every available check. An agent review
+cannot authorize a deployment, a business transaction or an external release.
 
 ## Review in two phases
 
-Independent acceptance runs in the reviewer role; the domain loads its pack for
-whoever takes it. The main agent may review implementation by others when
+An independent agent takes the reviewer role for each applicable phase.
+The domain loads its pack. The main agent may review implementation by others when
 qualified and able to inspect it; otherwise it assigns a suitable reviewer. If it
 authored the work, another agent must review it. Author checks never count as
 independent approval. If the reviewer's methods are unavailable, preserve the same
