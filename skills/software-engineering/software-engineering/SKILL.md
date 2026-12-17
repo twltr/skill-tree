@@ -29,28 +29,35 @@ the implementer pack, scaled to a small change. Engineering Practices picks the
 mechanism (an idempotency key on the payment intent, not a disabled button
 alone). Vertical Slices keeps the guard inside the payment capability instead of
 the click handler. Golden Comments records the reason for the guard.
-Marshmallow Tests checks whether existing coverage catches a duplicate
-charge. Strengthen that case or add a reproducer if the defect escapes.
+Use Marshmallow Tests to choose a regression case for the actual double
+charge. Reproduce the defect before the fix and check the same case after it.
 
 ## Choose the role
 
 | You are… | Typical request | Load always | Load when the situation needs it |
 |---|---|---|---|
-| **Implementer** — including every delegated worker | Build, fix, debug, refactor, migrate | `engineering-practices`, `golden-comments`, `vertical-slices` | `domain-modeling` when names or lifecycle are ambiguous; `all-or-nothing` when a change supersedes an existing owner; `marshmallow-tests` when designing, adding, replacing or reducing tests; `state-of-the-art` for a consequential current-practice question |
+| **Implementer** — including every delegated worker | Build, fix, debug, refactor, migrate | `engineering-practices`, `golden-comments`, `vertical-slices` | `domain-modeling` when names or lifecycle are ambiguous; `all-or-nothing` when a change supersedes an existing owner; the test method below for test work; `state-of-the-art` for a consequential current-practice question |
 | **Orchestrator** — the lead of substantial work | A feature across capabilities, a cross-system investigation, work that needs resumable state | `road-to-glory` | `puppeteer` to delegate; for ownership, concept or technology decisions, take the implementer role |
-| **Reviewer** | Review a diff, PR, finished package or test suite | `engineering-review` | The methods whose criteria apply to the change (`engineering-practices`, `golden-comments`, `vertical-slices`, `domain-modeling`, `marshmallow-tests`, `all-or-nothing`, `engineering-documentation`); Engineering Review adds its lenses itself |
+| **Reviewer** | Review a diff, PR, finished package or test suite | `engineering-review` | For test work choose the method below. Apply relevant criteria from `engineering-practices`, `golden-comments`, `vertical-slices`, `domain-modeling`, `all-or-nothing` and `engineering-documentation`. Engineering Review adds its lenses. |
 | **Documenter** | Spec-driven development, numbered specs, README, agent instructions, architecture or SDK docs maintained with code | `engineering-documentation` | — |
+
+**Implementers and reviewers choose the test method here.**
+
+| Task | Load | Pass in and return |
+|---|---|---|
+| Deliberately break working code to see whether tests notice, even by hand in a copy. Configure a mutation runner or explain survivors. | `mutation-testing` | Give the rule, revision and tests. Return detected faults, survivors and limits. |
+| Design, add, review or cut tests. Choose boundaries or reproduce an actual bug. | `marshmallow-tests` | Give the behavior at risk, scope and any size target. Identify the smallest useful cases and justify deletions. |
+| Only run existing checks | Neither | Report the result. |
+
+An injected fault is a mutation experiment even when it changes just one
+operator. Load both methods only for combined work, such as pruning a suite
+and replaying deliberate faults to compare protection.
 
 When a feature or accepted requirement changes, load `engineering-documentation`
 before planning the change. Find the affected spec, fill any missing decision
 from evidence and reconcile its acceptance example when verifying the change.
 Treat unconfirmed behavior as an observation. Small edits with unchanged
 behavior need no new spec.
-
-For mutation testing, a test audit or a request to cut test volume, load `marshmallow-tests`
-before selecting cases. Pass the behavior at risk, the requested scope and
-any size target. Report which checks can go and which failures would still
-be caught. Merely running the existing suite needs no test redesign.
 
 Pick the role from what you will do next, not from the size of the repository.
 A one-line request can need an orchestrator when it crosses capabilities or

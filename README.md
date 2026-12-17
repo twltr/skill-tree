@@ -121,9 +121,10 @@ goes through Good Writing to Customer Writing. Neither tree calls into the
 other. Both may use the core skills Unslop and Diagram Design, which the
 agent applies from the middle.
 
-**A shared child.** The implementer and the reviewer both need Marshmallow
-Tests. Neither role's methods load it; the Software Engineering domain lists it
-in both role rows, so the branches never reconnect below the root.
+**Choosing a test method.** An implementer and a reviewer can both use
+Marshmallow Tests to choose the smallest set of cases that protects a rule.
+To find out whether the suite catches a deliberately introduced fault, either
+role can use Mutation Testing. The domain selects each leaf independently.
 
 ### Declaring types and dependencies
 

@@ -1,0 +1,7 @@
+interface:
+  icon_large: "./assets/icon.png"
+  icon_small: "./assets/icon-small.png"
+  display_name: "Mutation Testing"
+  short_description: "Leaf: Check which deliberate faults tests catch"
+policy:
+  allow_implicit_invocation: false

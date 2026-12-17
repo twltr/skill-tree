@@ -8,13 +8,9 @@ The 2026-12-13 revision adds a deletion decision table, examples of boundary
 sampling and effective contrast, and checks for lost fault detection during
 suite reduction. These are local additions.
 
-The maintenance budget is an owner preference for test lines as a share
-of production plus tests. The examples and manual fault comparisons are
-local. [Stryker's introduction](https://stryker-mutator.io/docs/),
-[mutant states](https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/)
-and [equivalent mutants](https://stryker-mutator.io/docs/mutation-testing-elements/equivalent-mutants/)
-inform the method. Report tool-native metrics separately. The selected-fault
-comparison here excludes inconclusive runs from confirmed detections.
+The maintenance budget records the owner's preference for test lines as a
+share of production plus tests. The 2026-12-17 revision restores the original
+test design and diagnosis guidance alongside the decisions for pruning suites.
 
 The following sources record the upstream additions and are not mandatory runtime reading.
 

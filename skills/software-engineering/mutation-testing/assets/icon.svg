@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title">
+  <title id="title">Mutation Testing, a comparison operator in a test flask</title>
+  <path d="M22 8h20v6h-3v10l16 24q5 9-6 9H15Q4 57 9 48l16-24V14h-3Z" fill="#F3F2EE" stroke="#F3F2EE" stroke-width="5"/>
+  <path d="M12 46l8-12q6-5 13-2t10 0l11 17q4 7-5 7H15q-10 0-5-7Z" fill="#65B8AA"/>
+  <path d="M25 14v10L9 48q-5 9 6 9h34q11 0 6-9L39 24V14" stroke="#26364A" stroke-width="2.6"/>
+  <rect x="21" y="7" width="22" height="7" rx="2.5" fill="#E3BF69" stroke="#26364A" stroke-width="2.6"/>
+  <path d="m27 36 11 5-11 5m0 4h11" stroke="#26364A" stroke-width="3"/>
+  <circle cx="31" cy="26" r="2.4" fill="#65B8AA"/>
+  <circle cx="35" cy="20" r="1.5" fill="#65B8AA"/>
+</svg>

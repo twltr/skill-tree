@@ -58,8 +58,9 @@ loaded through it, Road to Glory or Engineering Review, or called by name. See t
 | <img src="skills/software-engineering/engineering-review/assets/icon.svg" width="28" height="28" alt=""> [`engineering-review`](skills/software-engineering/engineering-review/SKILL.md) | **Parent.** Independent review of implementation, rendered UI and documentation, with traceable questions and corrections. [Source influences](skills/software-engineering/engineering-review/NOTICE.md). |
 | <img src="skills/software-engineering/golden-comments/assets/icon.svg" width="28" height="28" alt=""> [`golden-comments`](skills/software-engineering/golden-comments/SKILL.md) | **Leaf.** Preserve design intent, system context and decision reasons beside source during ordinary implementation. |
 | <img src="skills/software-engineering/improve-codebase-architecture/assets/icon.svg" width="28" height="28" alt=""> [`improve-codebase-architecture`](skills/software-engineering/improve-codebase-architecture/SKILL.md) | **Leaf.** Explicitly selected broad-to-fine architectural reassessment and planning handoff, adapted from Matt Pocock. [Provenance](skills/software-engineering/improve-codebase-architecture/NOTICE.md). |
-| <img src="skills/software-engineering/marshmallow-tests/assets/icon.svg" width="28" height="28" alt=""> [`marshmallow-tests`](skills/software-engineering/marshmallow-tests/SKILL.md) | **Leaf.** Use boundary cases and mutation testing to prune redundant tests and verify retained protection. Track the test share including helpers. |
+| <img src="skills/software-engineering/marshmallow-tests/assets/icon.svg" width="28" height="28" alt=""> [`marshmallow-tests`](skills/software-engineering/marshmallow-tests/SKILL.md) | **Leaf.** Design tests around meaningful behavior and boundaries. Cut redundant checks while preserving failure diagnosis. |
 | <img src="skills/software-engineering/minmax-codebase/assets/icon.svg" width="28" height="28" alt=""> [`minmax-codebase`](skills/software-engineering/minmax-codebase/SKILL.md) | **Leaf.** Human-initiated structural and architectural improvement; preserves agreed capability. |
+| <img src="skills/software-engineering/mutation-testing/assets/icon.svg" width="28" height="28" alt=""> [`mutation-testing`](skills/software-engineering/mutation-testing/SKILL.md) | **Leaf.** Introduce isolated faults to check which ones tests detect and explain surviving variants. [Provenance](skills/software-engineering/mutation-testing/NOTICE.md). |
 | <img src="skills/software-engineering/road-to-glory/assets/icon.svg" width="28" height="28" alt=""> [`road-to-glory`](skills/software-engineering/road-to-glory/SKILL.md) | **Flow.** Coordinate substantial work through living specs, versioned plans, conditional delegation, issues/PRs and separate implementation and documentation reviews. |
 | <img src="skills/software-engineering/software-engineering/assets/icon.svg" width="28" height="28" alt=""> [`software-engineering`](skills/software-engineering/software-engineering/SKILL.md) | **Domain.** Context router and the implicit entry for code work: picks the role (implementer, orchestrator, reviewer, documenter) and loads its method pack. Engineering Practices, Golden Comments and Vertical Slices are explicit-only and loaded through it. [Trigger evidence](skills/software-engineering/software-engineering/NOTICE.md). |
 | <img src="skills/software-engineering/state-of-the-art/assets/icon.svg" width="28" height="28" alt=""> [`state-of-the-art`](skills/software-engineering/state-of-the-art/SKILL.md) | **Leaf.** Repository-owned research method with problem-led discovery, current primary evidence, scoped alternatives and conditional agent challenge. [Provenance](skills/software-engineering/state-of-the-art/NOTICE.md). |
@@ -228,29 +229,18 @@ skill is described as applied before its instructions have been read.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/engineering-family.dark.svg">
-  <img src="figures/engineering-family.svg" width="760" alt="Adjacency matrix of 18 skills in tree order: the Software Engineering domain, its flow and parent, its leaves, the shared leaves and the core skills; a row references a column; only one Puppeteer boundary mention sits below the diagonal.">
+  <img src="figures/engineering-family.svg" width="760" alt="References between 14 engineering skills and five related skills. The domain routes independently to Marshmallow Tests and Mutation Testing.">
 </picture>
 
-A row references a column. Rows and columns follow the tree: the domain, its
-flow and parent (Software Engineering to Engineering Review), the leaves
-(Engineering Practices to MinMax Codebase), the shared leaves (Grilling,
-Grilling with Agents), then the core skills (Skill Issue to Puppeteer). In a
-clean tree every mark sits above the diagonal; the tinted lower triangle holds
-references that point up the tree.
+Each row references the marked columns. The first 14 rows form the Software
+Engineering tree. The remaining rows show the shared leaves and core skills
+it mentions. A filled square marks a required child in `skill-requires`.
+Outlines show other references, including optional methods and suggestions.
+The dot below the diagonal marks Puppeteer's note about Engineering Review.
 
-| Mark | Meaning |
-|---|---|
-| Filled square | Required: listed in the skill's `skill-requires` |
-| Outlined square | Conditional: loaded by role or situation, or a core hint |
-| Cross | Points up the tree: the skill names a skill above it |
-| Dot | Boundary mention only |
-
-Regenerated on 2026-11-10 after the tree work, from the references
-`skills/core/skill-issue/scripts/skill_graph.py` extracts. One edge points up:
-a Puppeteer boundary sentence about Engineering Review. Engineering leaves name
-only core skills; the domain, Road to Glory and Engineering Review route; and
-the shared leaf Grilling with Agents is only suggested — by the domain, Road to
-Glory and Engineering Practices — and loads nothing itself.
+The map uses the references extracted by
+`skills/core/skill-issue/scripts/skill_graph.py`. A mention alone does not
+establish that a skill was loaded.
 
 ## Project-owned skills
 
