@@ -1,0 +1,98 @@
+{
+  "file_count": 17,
+  "archive_sha256": "57ab6f6dd2ccef57eca454c2140af17766a337ffc44476b9161482a1ac513ac2",
+  "packages": [
+    "skills/writing/knowledge-base-writing",
+    "skills/writing/good-writing"
+  ],
+  "source_revision": "0253edf67e0347d5fe3116214b0f2314cff8a7f0",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Preserve the retired writing specialist and its router before removal.",
+  "files": [
+    {
+      "path": "skills/writing/good-writing/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/writing/good-writing/NOTICE.md",
+      "size_bytes": 1212,
+      "sha256": "f8dff22d66467fa06c30786d62edc7e937b728bf04863de7495de01dff3cd68e"
+    },
+    {
+      "path": "skills/writing/good-writing/SKILL.md",
+      "size_bytes": 7906,
+      "sha256": "b41f12cc61342541b69c08b26cf036acd598be8f7abace4c99a76fbe87338877"
+    },
+    {
+      "path": "skills/writing/good-writing/agents/openai.yaml",
+      "size_bytes": 379,
+      "sha256": "7fdd4b66e9be095fb0eae37dde6b4ff85b238820801a8d4727cd447e5d3ca9f2"
+    },
+    {
+      "path": "skills/writing/good-writing/assets/icon-small.png",
+      "size_bytes": 2858,
+      "sha256": "ff06ab8042607ff54b0131b73c7f163cb50e7549a72ba747344c5e88d83731fd"
+    },
+    {
+      "path": "skills/writing/good-writing/assets/icon-small.svg",
+      "size_bytes": 1210,
+      "sha256": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee"
+    },
+    {
+      "path": "skills/writing/good-writing/assets/icon.png",
+      "size_bytes": 5704,
+      "sha256": "c427ae1ffd762fa4b69a3234fed9750720cac1432968b4a8bc9e970955387f34"
+    },
+    {
+      "path": "skills/writing/good-writing/assets/icon.svg",
+      "size_bytes": 1210,
+      "sha256": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee"
+    },
+    {
+      "path": "skills/writing/good-writing/trigger-evals/holdout.json",
+      "size_bytes": 1197,
+      "sha256": "c26ec520c1ed5323270fb83421ea7dd174cd74010ddc96962ff9cb2ea34ebae3"
+    },
+    {
+      "path": "skills/writing/good-writing/trigger-evals/train.json",
+      "size_bytes": 2689,
+      "sha256": "1880d7d1dc821f0bcb030e779e80f4ef7e43afa9658584a1aacd9b4cdfbc15fc"
+    },
+    {
+      "path": "skills/writing/knowledge-base-writing/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/writing/knowledge-base-writing/SKILL.md",
+      "size_bytes": 9451,
+      "sha256": "305b55540fe9cb24e50904ba0a8df2a5c07608d407f9283f5d1db5dd93201ba6"
+    },
+    {
+      "path": "skills/writing/knowledge-base-writing/agents/openai.yaml",
+      "size_bytes": 392,
+      "sha256": "91f9ddef8773956d300768a7ba7126c87b51ee750ae3990806be75cd819f16ab"
+    },
+    {
+      "path": "skills/writing/knowledge-base-writing/assets/icon-small.png",
+      "size_bytes": 2858,
+      "sha256": "ff06ab8042607ff54b0131b73c7f163cb50e7549a72ba747344c5e88d83731fd"
+    },
+    {
+      "path": "skills/writing/knowledge-base-writing/assets/icon-small.svg",
+      "size_bytes": 1210,
+      "sha256": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee"
+    },
+    {
+      "path": "skills/writing/knowledge-base-writing/assets/icon.png",
+      "size_bytes": 5704,
+      "sha256": "c427ae1ffd762fa4b69a3234fed9750720cac1432968b4a8bc9e970955387f34"
+    },
+    {
+      "path": "skills/writing/knowledge-base-writing/assets/icon.svg",
+      "size_bytes": 1210,
+      "sha256": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee"
+    }
+  ]
+}
