@@ -13,7 +13,7 @@ metadata:
 Make what is actually left to do visible, executable and safe to resume. This
 method keeps the roadmap and active execution plans aligned. Project-specific instructions or
 an explicitly chosen external workflow may override these defaults; otherwise
-use ROADMAP.md, versioned plans, CHANGELOG.md and .tmp/ for working artifacts. Local-only work needs no
+use ROADMAP.md, versioned plans and CHANGELOG.md. Local-only work needs no
 separate ticket store; remote repositories also use their established issue tracker.
 
 Establish whether the request is to plan, resume or execute. A
@@ -132,10 +132,12 @@ and track execution. `docs/` explains system relationships, technical features,
 patterns and rationale. Specs preserve durable decisions through cleanup. Do
 not delete them with a finished plan or temporary work.
 
-**.tmp/ owns intermediate artifacts.** Keep disposable research, exploratory
-scripts, screenshots and other working aids there, normally ignored by Git.
-Do not commit raw agent transcripts or move temporary work into permanent docs.
-Retain required evidence at its appropriate owner before deleting its carrier.
+**Keep scratch work disposable.** A private checklist or an exploratory run
+can disappear when the task ends. Use the host's repository-local scratch
+directory and verify its root ignore rule with git check-ignore before use.
+A plan linked from a roadmap must survive cleanup. Keep it with the roadmap.
+Never link to scratch files from issues, documentation or runtime settings.
+Keep required evidence at its durable destination and raw transcripts out of Git.
 
 **CHANGELOG.md owns shipped outcomes.** When work finishes, remove the roadmap
 row and record one compact, coherent entry describing what changed and why it

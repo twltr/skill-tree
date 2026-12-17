@@ -152,8 +152,8 @@ choice when the brief and the evidence support one. Keep unknown facts unknown,
 and separate a preference or authorization boundary from an engineering
 conclusion.
 
-Keep scratch research in `.tmp/research/<topic>/` or another temporary location
-the task allows, as a compact note rather than a link collection or diary. Move
+Keep disposable research in a compact note in the repository’s ignored scratch
+directory. Follow the host policy for work outside a repository. Move
 accepted decisions and primary citations to the canonical plan, issue or
 maintained documentation, then remove the notes once their job is done. If the
 research was requested for an existing plan, return the result there rather than

@@ -146,6 +146,9 @@ agents that have it.
 
 Never put source code, customer files, credentials, generated output, issued
 documents or transient work notes in a Workspace. They keep their own owners.
+Link only to durable sources. If a link, startup command or recovery procedure
+would break after deleting scratch files, move the required material to its
+owner and verify the replacement before recording it. Omit disposable files.
 
 ## The agent's duties
 

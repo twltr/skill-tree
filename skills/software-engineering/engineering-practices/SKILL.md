@@ -450,8 +450,8 @@ Assess applicability to actual versions, configuration and exposure before choos
 a mitigation or replacement. Reuse established controls for unaffected areas;
 neither a familiar architecture nor a clean search establishes security.
 
-Keep temporary research under `.tmp/research/<topic>/` or the repository's established
-temporary equivalent. Keep accepted, durable decisions and their supporting
+Keep disposable research in the repository's ignored scratch directory.
+Keep accepted decisions and their supporting
 references with the existing plan/design owner, not a competing research book.
 
 For example, a one-use formatting transformation may fit a small script and the

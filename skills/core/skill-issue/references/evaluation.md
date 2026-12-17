@@ -93,8 +93,9 @@ installed version before relying on these flags.
 
 ## Runs and workspace
 
-Keep results out of the skill and out of every active skill root, for example in
-a repository's ignored `.tmp/` or a scratch directory:
+Keep evaluation runs outside active skill roots. Use the repository's ignored
+scratch directory for disposable runs. Store baselines and reports that must
+remain available in a durable project location before linking to them.
 
 ```text
 <skill-name>-workspace/

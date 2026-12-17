@@ -55,5 +55,6 @@ pencil; other marks use restrained colors with a fine neutral edge.
 
 Review upstream changes before refreshing a vendored snapshot. Do not create a
 docs book or build system; README.md and SKILLS.md are the documentation. Keep
-one-off inspection in .tmp/, review the complete diff and run `git diff --check`
+disposable inspection files in the repository scratch directory specified by the host.
+Verify the ignore rule before use, review the complete diff and run `git diff --check`
 before committing.

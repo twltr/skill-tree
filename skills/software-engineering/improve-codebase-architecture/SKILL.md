@@ -95,7 +95,7 @@ For each material candidate, show:
 - Priority and dependency on other decisions or work.
 
 Use diagrams when they clarify ownership or behavior; a report does not require
-HTML, a CDN or opening a foreground browser. Temporary research belongs in `.tmp/`.
+HTML, a CDN or opening a foreground browser. Use the repository's ignored scratch directory for disposable research.
 Compare the whole system's complexity: the state, error surface, duplication,
 search and operational machinery its capability needs. Preserve the behavioral
 oracle; this does not start a refactoring. Evaluate whether the important
