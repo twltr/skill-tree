@@ -1,0 +1,20 @@
+{
+  "file_count": 8,
+  "archive_sha256": "d31c0bf52d804dfe44ac8e39f55395b35b01d61a565f60f0d38c642edaf66f43",
+  "packages": [
+    "skills/software-engineering/road-to-glory"
+  ],
+  "source_revision": "bf08974d57d24c66085024ad2e823af4e259ce11",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Preserve the planning skill before clarifying independent agent review.",
+  "files": {
+    "skills/software-engineering/road-to-glory/LICENSE": "e2235bcb24d6412720b28fd444492cba8750cb4ca746a5f9befe6585d89a9933",
+    "skills/software-engineering/road-to-glory/NOTICE.md": "59f8e30a6c6618602d4964a1c885b70b2008ba75c80b1b977325fba18ce6e3a8",
+    "skills/software-engineering/road-to-glory/SKILL.md": "a3bb87166b1b501e321998fcd32f07cd7688a3cb37418927f967bb0b43a0c49a",
+    "skills/software-engineering/road-to-glory/agents/openai.yaml": "ad9dab91b455adcf3d1e4625d13ff41b7fb835189719f4fdd687b1ac6fb1b41e",
+    "skills/software-engineering/road-to-glory/assets/icon-small.png": "69743084570e68a301d19d0649feee0d024804e9b7eab1ad0d0a85e5be824632",
+    "skills/software-engineering/road-to-glory/assets/icon-small.svg": "87b57286b33714c87e2d2ee6f5134d1d4011d2d17aed50251a5f562db8c54692",
+    "skills/software-engineering/road-to-glory/assets/icon.png": "c051e31b8a61a3684468c845f0eae073255a23df33e12a71ae4f3c552cf66134",
+    "skills/software-engineering/road-to-glory/assets/icon.svg": "36146a43394bd5abbe8e3951ad66a9514d8defed281b4ae36d1a18f92dd10b0b"
+  }
+}
