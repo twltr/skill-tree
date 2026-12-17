@@ -7,33 +7,72 @@ metadata:
 
 # MinMax Tokens
 
-**Core skill.** On the agent's surface and usable in any context.
+**Core skill.** Filter large results before they enter the conversation.
+Preserve requirements, safety constraints, contrary evidence, unresolved
+failures and final checks. Give the user the depth they requested.
 
-Use the smallest sufficient evidence, not the smallest possible answer. Keep active requirements, contrary evidence, safety constraints, unresolved failures, and final checks intact. If a filtered result cannot establish the answer, expand the scope.
+**Example.** A checkout test fails midway through a long CI log.
+Search the saved output first.
 
-## A bounded read
+```sh
+rg -n -C 4 'test_checkout|FAILED|ERROR|exit code' run.log
+```
 
-For a known checkout test failure in a large saved log, search the case identifier
-and failure blocks before reading the relevant error and surrounding context.
-Return the failure, exact location, actual process exit status and unresolved
-questions. Preserve access to the original log and expand when the excerpt cannot
-explain the problem. A model summary after pasting the entire log cannot undo
-the context cost. Independent reasoning across another subsystem may justify a scout.
+If pytest exited 1 and cleanup exited 0, report **pytest failed**. Cite the
+matching line for each failure and status. Exclude neighboring context from
+the citation. A search exit code says nothing about test success. Check the
+original run for a missing status or report it as unknown.
 
-## Get only the useful result
+## Choose the first read
 
-Before a tool call, know the question it must answer and the expected size of its result. Use known IDs, paths, symbols, fields, ranges, and structured queries directly. Search narrowly, then widen deliberately if coverage is insufficient. Read a small file or a complete function when its context matters; do not add a count or planning step before an already bounded read.
+Estimate how much the next call will return. Use known IDs, paths and
+line ranges. Read small files or whole functions directly when they fit.
 
-Filter, project, deduplicate, or compare large data in the source tool or local process before its output enters model context. A language-model summary after a raw dump does not undo the dump. Preserve the original data or a defined snapshot for targeted recovery. Do not save a full dump merely to read it back. Set per-call output limits where available, disclose truncation, and retrieve omitted evidence when needed.
+| Task | First step | What to check next |
+|---|---|---|
+| Locate a definition | Search likely paths with `rg -n 'def settle' src` | Aliases, callers or configuration could change the answer. |
+| Inspect a large response | Select relevant fields as in the example below. | Check for missing fields, pagination and cases the filter excludes. |
+| Review a change | Use `git status --short`, then `git diff --stat` and `git diff --cached --stat` | Always read the relevant hunks and untracked files. Separate pre-existing edits. |
+| Check a versioned claim | Find the owning source and relevant passage. Retain the version or date and uncertainty. | Reopen the source if versions change or evidence conflicts. |
 
-Reuse a finding while its inputs remain valid. Refresh affected parts after your edits, other edits, new files, changed dependencies, or changed configuration. A negative search only covers its queried scope. A passed test is no longer current after a relevant change. Record a compact state only when it will prevent substantial rereading, without creating a work diary.
+For a saved response with an `items` array and Boolean `failed` fields,
+filter locally before returning any rows.
 
-## Match the check to the claim
+```sh
+jq '.items[] | select(.failed == true) | {id, reason}' jobs.json
+```
 
-For Git, locate affected files and hunks before reading a large diff. Account for staged, unstaged, untracked, and pre-existing changes. A diff statistic locates work; it does not review behavior.
+Limit large outputs at the source. Compare, count or deduplicate there first.
+Keep the original accessible for follow-up. A summary after a raw dump cannot
+recover the context already spent.
 
-Run the tests needed by the project's rules and the change's risk. Compact their display without shrinking the required test scope. Preserve the process exit status, distinct failure causes, IDs, stderr, and nearby context. A failure can occur in the middle of output. Do not use blind head/tail truncation, mask exit codes with a pipeline, or rerun a side-effecting command only to recover its log.
+## Protect the evidence
 
-For web research, use precise questions and authoritative sources. Keep version or date, the relevant passage, and uncertainty. Reuse a located source unless new evidence or a contradiction calls for another query.
+| Situation | Keep | Avoid |
+|---|---|---|
+| Test suite | Required scope, actual exit code, stderr, failing IDs and a trace for each distinct cause | Running fewer required tests just to shorten the output |
+| Large log | Failure blocks with nearby context and a path to the original | Relying on the first or last lines, or masking the process status in a pipeline |
+| Truncated result | The known scope, relevant omissions and a way to fetch them | Treating a limited search as proof of absence |
+| A write may have succeeded | The original receipt, logs and resulting state | Repeating a side effect to recreate missing output |
 
-When delegation is useful and `puppeteer` is available, use it for task division and authority. Substantial independent investigations can keep irrelevant source out of the main context; there is no general limit here on useful agent count. Do not summon a subagent merely to count or filter data that a deterministic tool can handle. Without Puppeteer, define bounded questions, ownership and evidence directly. Puppeteer owns phase- and capability-based model selection; native client configuration owns executable bindings and defaults. Do not maintain a competing model list here or infer total savings from a cheaper individual call.
+If the excerpt cannot support the claim, retrieve the missing evidence.
+Disclose unresolved gaps. An empty search covers only the paths
+and inputs actually examined.
+
+## Reuse work while it remains valid
+
+- **Changed inputs.** Recheck affected findings after edits, new files,
+  dependency or configuration changes. A passing run predating a relevant
+  change is stale. Reuse unrelated evidence.
+- **Instructions.** Read required methods in full. Reuse an unchanged method
+  already available in this context. Open optional references only when their
+  conditions apply. After context loss, recover the instructions you need.
+- **Handoffs.** When rereading would be costly, record the decision, source
+  location, revision and open question. Send a focused brief to each worker.
+  A separate agent may need its own copy of the instructions.
+- **Delegation.** Use a local operation to count, filter or compare records.
+  For independent investigations, use `puppeteer` when available. Otherwise
+  define the question, ownership, authority and expected evidence directly.
+  Assess total work across agents, including repeated reads and handoffs.
+  A cheaper call alone proves no overall saving. Leave model selection to
+  the delegation method and client settings.
