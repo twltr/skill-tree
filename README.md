@@ -21,7 +21,7 @@ the skills route to each other so an agent loads only what a task needs.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/skill-architecture.dark.svg">
-  <img src="figures/skill-architecture.svg" width="840" alt="The agent starts in the middle with six core skills and three domain trees; edges point only down or along the Road to Glory flow.">
+  <img src="figures/skill-architecture.svg" width="840" alt="The agent starts in the middle with seven core skills and three domain trees; edges point only down or along the Road to Glory flow.">
 </picture>
 
 Picture a room. The agent stands in the middle. Around it are **core skills** it
@@ -84,11 +84,16 @@ sequence, cleanup permission or automatic loading.
 
 | Type | What it is | Selected | Loads | In this profile |
 |---|---|---|---|---|
-| **Core** | Standalone method on the agent's surface, useful in any context | Implicitly | Nothing | Unslop, Diagram Design, MinMax Tokens, Puppeteer, Skill Issue, Workspace Management |
+| **Core** | Standalone method on the agent's surface, useful in any context | Implicitly | Nothing | Agent Failure Modes, Unslop, Diagram Design, MinMax Tokens, Puppeteer, Skill Issue, Workspace Management |
 | **Domain** | Root of a tree; establishes the context and routes | Implicitly | Its children | Good Writing, Software Engineering, Design |
 | **Parent** | Inner node that applies its children together | Through its domain or by name | Its children | Engineering Review over its lenses; Design Review over critique and accessibility |
 | **Flow** | Runs steps left to right, with roles, inside a tree | Through its domain or by name | Coordinates the selected methods by role | Road to Glory |
 | **Leaf** | Self-contained method with explicit selection | Through a routing skill or by a person | Nothing | Golden Comments, Customer Writing, Grilling, Grilling with Agents, … |
+
+[Agent Failure Modes](skills/core/agent-failure-modes/SKILL.md) helps when
+new evidence changes what deserves work. For example, a broken reporting
+tool may still leave enough primary data to answer the question. Conflicting
+primary records call for a targeted check. Routine steps need no extra review.
 
 Domain, parent and flow skills are **routing skills**. A flow can
 sequence the domain's selected methods through role handoffs. Every skill

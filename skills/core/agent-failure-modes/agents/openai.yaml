@@ -1,0 +1,8 @@
+interface:
+  display_name: "Agent Failure Modes"
+  short_description: "Core: Keep work aligned as evidence and scope change"
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon.png"
+  default_prompt: "Use $agent-failure-modes to assess what still needs action, what to report and what to leave alone."
+policy:
+  allow_implicit_invocation: true
