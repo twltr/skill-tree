@@ -7,75 +7,63 @@ metadata:
 
 # MinMax Tokens
 
-**Core skill.** Spend context on the decision and the evidence it needs.
-Filter before returning large tool output. Preserve instructions, safety,
-contrary evidence, failures, verification and the user's requested detail.
+**Core skill.** Filter before large results enter context. Keep the goal,
+instructions, safety constraints, contrary evidence, failures, required
+verification and the detail the user requested.
 
 > **Example 1 · A green last line**
 >
-> A 40,000-line log ends with “cleanup succeeded”. Checkout failed halfway
-> through. Return the failing job, its own exit code and its first relevant
-> trace. Cite exact lines. Report any job whose status is still unknown.
+> Checkout failed halfway through a long log. Cleanup succeeded. Report
+> checkout's own exit code and trace with exact line numbers. Check stderr
+> and missing statuses. A successful search or pipeline can hide failure.
 
 ```sh
 rg -n -C 3 'FAILED|ERROR|exit code|test_checkout' run.log
 ```
 
-The search status describes the search. Check the original process result
-and stderr. A pipeline or successful cleanup can hide a failure.
+## Choose the first read
 
-## Choose the smallest reliable read
-
-| Work | Start here | Widen when |
+| Work | Start here | Widen for |
 |---|---|---|
-| Code | Find the definition in likely paths. Read a small file or whole function directly. | A caller, alias, configuration or failure path can change the answer. |
-| Git | Inspect status, staged and unstaged stats. Read the relevant hunks and new files. | Renames, generated churn or earlier edits obscure ownership. |
-| Tests and logs | Run the required scope. Keep original output accessible. Group repeated failures by cause. | Status is missing, a trace is cut off or different failures share a label. |
-| API or table | Count and validate fields locally. Return exceptions, totals and stable IDs. | A cursor remains, a value is missing or filtering could hide a counterexample. |
-| Web | Find the owner, relevant passage, version and date. | Sources disagree or a more recent change would matter. |
+| Code | Find the definition. Read a whole function or small file. | Callers, aliases, configuration and failure paths |
+| Git | Check status and both diff stats. Read relevant hunks and new files. | Renames, generated changes and earlier edits |
+| Tests | Run the required scope. Keep original results. Group failures by cause. | One trace per cause, severe outliers and incomplete output |
+| Data | Count, compare and deduplicate locally. Return totals, exceptions and IDs. | Missing fields, duplicates, gaps and remaining pages |
+| Web | Find the owner, passage, date and version. | Conflicting evidence or changes that affect the answer |
 
-An empty or truncated search establishes only what the inspected inputs
-show. Recover missing evidence before claiming absence. Disclose any gaps
-that remain.
+A filtered or truncated search cannot prove general absence. Recover missing
+evidence or disclose the gap. If a write may have succeeded, check its receipt
+and resulting state. Never repeat it to get shorter output.
 
-## Reduce data before it enters the conversation
+## Check what filtering would hide
 
 > **Example 2 · Missing is different from passing**
 >
-> A response contains 999 successful jobs and one job without a status.
-> Filtering only for explicit failures would return nothing. Keep the
-> unknown record and check whether another page exists.
-
-For a saved page with an `items` array, Boolean `failed` fields and a
-`next` cursor, inspect the shape first. This example keeps missing, null
-and unexpected values alongside failures.
+> Of 1,000 jobs, 999 succeeded and one lacks a status. Selecting only
+> explicit failures returns nothing. This query keeps missing, null and
+> unexpected values on a page with Boolean `failed` fields.
 
 ```sh
 jq '{count: (.items | length), next,
      exceptions: [.items[] | select(.failed != false) | {id, failed, reason}]}' jobs.json
 ```
 
-For many exceptions, group and count locally, then inspect one trace per
-cause and any severe outlier. Check totals against the full scope. Keep a
-way to recover the originals. Never replay a write to recover missing output.
-Check its receipt and the resulting state.
+Check the schema, follow the cursor and reconcile unique IDs with the
+expected set. For many exceptions, group and count before returning examples.
 
 ## Reuse evidence while it holds
 
-| Situation | Keep | Retrieve again |
+| Situation | Keep in context | Recover or recheck |
 |---|---|---|
-| Repeated investigation | A short working set of the decision, revision, source locations, known failures and open questions | Changed inputs, disputed facts and omitted evidence that could reverse the conclusion |
-| After edits | Checks unaffected by the change | Invalidated paths, tests and dependencies, including new files and configuration |
-| After context loss | Current goal, authority, constraints and next decisive check | Governing instructions and required methods in full when unavailable. Open optional references only when needed. |
-| Delegation | One question, scope, revision, evidence locations and requested result per worker | Independent judgments where needed. Each worker needs its own applicable instructions. |
+| After edits | Unaffected evidence and its revision | Changed inputs, dependencies, configuration and new files |
+| After context loss | Goal, authority, decisions, failures, open questions and source locations | Missing instructions and selected methods in full. Open references on demand. |
+| Delegation | One question, scope, revision, sources and expected result per worker | Independent judgments and each worker's applicable instructions |
 
-Use local code for counting, comparison and deduplication. Use Puppeteer
-for useful independent investigation when available. Otherwise define
-ownership and authority directly. Leave model choice to the host and the
-delegation method.
+Use Puppeteer for useful independent work when available. Otherwise specify
+ownership and authority directly. Leave model choice to the host and delegation
+method.
 
-**Measure the whole job when evaluating savings.** Separate elapsed time,
-input, cached input and output. Check whether worker usage is already included
-before adding it. A cache hit still occupies context. Mark unavailable costs
-unknown. Compare correctness, missed exceptions and rework on the same inputs.
-Shorter output alone cannot establish equal quality or lower total cost.
+**Measuring savings?** Compare correctness, omissions and rework on identical
+inputs. Separate elapsed time, input, cached input and output. Cached tokens
+still occupy context. Count worker usage once when known. Leave missing costs
+unknown.
