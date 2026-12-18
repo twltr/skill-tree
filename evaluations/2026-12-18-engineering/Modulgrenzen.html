@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wo gehört die nächste Änderung hin? · Skill Tree</title>
+<style>
+:root{--ink:#193533;--blue:#22605b;--green:#00675a;--fill:#d7eae0;--accent:#bb4620;--muted:#4b625d;--paper:#f8f8f3;--line:#cdd8d2;--white:#fff;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{overflow-wrap:anywhere;margin:0;color:var(--ink);background:var(--paper);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{max-width:1070px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
+header{padding-top:27px}nav,aside,.row,.toggles{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:16px}
+nav a,.label,.num{font:650 .76rem/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+nav a{font-size:.72rem;letter-spacing:.02em}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+h1,h2,h3,p{margin:0 0 .75em}h1,h2,h3{line-height:1.12;letter-spacing:-.032em}
+h1{font-size:clamp(2.5rem,5.7vw,4.35rem);font-weight:730;margin:.5em 0 .32em;max-width:14em}
+h2{font-size:clamp(1.7rem,3.8vw,2.4rem);max-width:24em}
+h3{font-size:1.25rem;margin-bottom:.6em}
+.lead{max-width:46em;font-size:clamp(1.08rem,2.4vw,1.3rem)}
+section{padding:34px 0 38px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.label,.num{color:var(--accent);margin-bottom:13px;display:block}
+small,.small,footer{color:var(--muted);font-size:.89rem}
+code{font: .89em/1.48 var(--mono);overflow-wrap:anywhere}
+pre{hyphens:none;margin:0 0 15px;white-space:pre-wrap;padding:16px;background:#1a3b36;color:#effbf0;border-radius:8px;font-size:.95rem}
+.box{min-width:0;overflow-wrap:anywhere;hyphens:auto;padding:clamp(17px,3vw,26px);border:1px solid var(--line);border-radius:11px;background:var(--white)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid p:last-child,.box p:last-child,section>p:last-child{margin:0}
+.flow{gap:4px;display:flex;flex-wrap:wrap;margin-top:22px}
+.flow span{padding:3px 7px;background:#e6ece5;font:550 .77rem/1.65 var(--mono);border-radius:4px}
+.flow span.mark{background:var(--blue);color:white}
+.toggles{gap:8px;margin:17px 0}
+button{color:var(--ink);border:1px solid #93ada2;border-radius:24px;padding:8px 14px;background:transparent;font:600 .94rem/1.32 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+:focus-visible{outline:3px solid #c75c25;outline-offset:3px}
+#example{background:var(--fill);min-height:145px;border:0}
+table{width:100%;border-collapse:collapse;font-size:.95rem;text-align:left;margin:16px 0}
+th,td{border-bottom:1px solid var(--line);padding:11px 8px;vertical-align:top}
+th{font-size:.82rem}th:first-child,td:first-child{padding-left:0}td:last-child{padding-right:0}td:first-child{width:21%;font-weight:640}
+details{border-bottom:1px solid var(--line);padding:13px 0}summary{cursor:pointer;font-weight:650}summary+p,details>div{margin-top:13px}
+aside{background:#ffede1;border-left:3px solid var(--accent);padding:16px 20px;display:block;margin:20px 0 0}
+.bars{display:grid;grid-template-columns: 1.05fr 3fr;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.line{display:grid;grid-template-columns:4em 1fr 6em;gap:8px;align-items:center}
+.line b{font:600 .86rem/1.55 var(--mono);text-align:right}
+.line small{font-size:.82rem}.line i{display:block;height:10px;background:#9caca8;border-radius:1px;min-width:2px}.line:last-child i{background:var(--green)}
+.bars p{font-size:.87rem;margin:0;color:var(--muted);grid-column:1/-1}
+.linkrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+footer{padding-block:26px 56px}
+#cases article{padding:12px 0;border-top:1px solid var(--line)}#cases p{font-size:.92rem;margin:6px 0}
+@media(max-width:720px){body{font-size:16px}.grid,.grid3{grid-template-columns:1fr}.bars{grid-template-columns:1fr;gap:7px}.line{grid-template-columns:3.6em 1fr 5.2em;gap:7px}.bars p{margin-bottom:4px}td,th{font-size:.9rem;overflow-wrap:anywhere;padding:10px 6px}td:first-child{width:31%}section{padding-block:26px}nav{gap:10px}nav .row{gap:10px}h1{letter-spacing:-.04em}button{padding:8px 11px}#example{min-height:0}}
+@media print{body{background:white;font-size:10pt}nav .row,button{display:none}.box,details,table,.bars{break-inside:avoid}section{padding-block:16px}a{color:inherit}h1{font-size:32pt}h2{font-size:20pt}}
+</style><style>h1{max-width:14em}.tree{font:500 clamp(12px,1.3vw,15px)/1.6 var(--mono);letter-spacing:-.02em;color:#e3eae8;background:#183c37;padding:16px 10px;border-radius:10px;overflow-wrap:anywhere;align-self:start}.tree div{border-left:3px solid transparent;padding:2px 6px;white-space:pre-wrap}.tree .pick{background:#c9ecad;color:#123e34;font-weight:bold;border-color:#82b388}.tree .dir{color:#8edfc3;font-weight:650}#info h3{font-size:1.55rem}#info p{font-size:.98rem}.probe{border-top:1px solid var(--line);padding:20px 0}.probe .row{justify-content:space-between}.probe pre{font-size:.88rem;line-height:1.5}.probe p{font-size:.94rem}.probe details{border:none}.probe h3{margin:0}.probe strong{font-variant-numeric:tabular-nums}pre{overflow-wrap:anywhere} @media(max-width:720px){.tree{font-size:12px}.tree div{padding-inline:3px}.tree{padding-inline:6px}.grid{grid-template-columns:minmax(0,1fr)}} </style></head><body><header><nav><strong>Skill Tree / Software Engineering</strong><div class="row"><a href="#praxis">Praxis</a><a href="#proben">Versuche</a><a href="#uebergabe">Übergabe</a></div></nav>
+<h1>Wo gehört die nächste Änderung hin?</h1>
+<p class="lead">Die gemeinsame Schnittstelle bleibt leicht zu finden. Was unabhängig wächst, bekommt einen eigenen Ort. Dafür reicht schon eine Datei.</p>
+<p class="small">18. Dezember 2026 &nbsp;·&nbsp; <code>feature/adaptive-engineering</code> &nbsp;·&nbsp; <code>30249a4</code> &nbsp;·&nbsp; <a href="Engineering-Routing.html">Zum ersten Bericht</a></p></header>
+<main><section><span class="label">01 &nbsp; / &nbsp; Im Repository</span><h2>Von der Aufgabe zur Datei</h2>
+<p>Wähle eine Änderung. Die Markierung zeigt, wo man in den überarbeiteten Beispielen zuerst nachsehen würde. Die Namen stammen aus den Skills.</p>
+<div class="toggles" id="choice" role="group" aria-label="Änderung wählen"></div>
+<div class="grid"><div class="tree" id="tree" aria-label="Ausgewählte Pfade"></div>
+<div class="box" id="info" aria-live="polite"></div></div>
+<p class="small" style="margin-top:14px">Die beiden Bäume sind Entwurfsbeispiele. Dateinamen und Verzeichnisse folgen den Konventionen des jeweiligen Projekts. Das Beispiel mit Angular und NgRx wurde nicht als Anwendung ausgeführt.</p>
+<details><summary>Wann würde ich noch ein Verzeichnis factories/ einziehen?</summary>
+<p>Bei einer einzigen Familie von Fahrzeugvarianten genügen <code>vehicles/standard/</code> und <code>vehicles/sports/</code>. Der Vertrag <code>car-factory.ts</code> bleibt beim Konfigurator. Wenn sich neben der Erzeugung noch mehrere unabhängige Familien entwickeln, können etwa <code>vehicles/factories/</code> und <code>vehicles/importers/</code> die Orientierung verbessern.</p>
+<p>Gehören dagegen Erzeugung, Prüfung und Import jeweils untrennbar zu einer konkreten Fahrzeugart, bleiben sie beim jeweiligen Typ. Die Frage ist, welche Teile bei einer Änderung gemeinsam bewegt werden.</p></details>
+<details><summary>Was ist hier Shared Machinery?</summary><p>Eine stabile Seite, ein Vertrag und eine gemeinsame technische Ausführung haben verschiedene Aufgaben. Die Orders-Seite kennt Bestellungen. Eine CarFactory kennt Fahrzeuge. Beide dürfen oben liegen. Shared Machinery übernimmt fachlich neutrale Arbeit, etwa eine gemeinsame Ausführung von Requests, bei der die fachlichen Regeln in den aufrufenden Modulen bleiben.</p></details>
+</section>
+<section id="praxis"><span class="label">02 &nbsp; / &nbsp; Vier echte Codebasen</span><h2>Welche Grenze schützt welches Verhalten?</h2>
+<div class="grid">
+<article class="box"><span class="label">Playwright / Varianten</span><h3>Ein Startvorgang, eigene Protokolle</h3><p>Der <a href="https://github.com/microsoft/playwright/blob/41a99d723a042d28b14f413bf5c13fea2d487f71/packages/playwright-core/src/server/playwright.ts#L60-L63">Einstieg</a> setzt die Browser zusammen. Der <a href="https://github.com/microsoft/playwright/blob/41a99d723a042d28b14f413bf5c13fea2d487f71/packages/playwright-core/src/server/browserType.ts#L133-L142">gemeinsame Startablauf</a> übergibt die Verbindung an die ausgewählte Engine. <a href="https://github.com/microsoft/playwright/blob/41a99d723a042d28b14f413bf5c13fea2d487f71/packages/playwright-core/src/server/firefox/firefox.ts#L36-L58">Firefox</a> wechselt zu <a href="https://github.com/microsoft/playwright/blob/41a99d723a042d28b14f413bf5c13fea2d487f71/packages/playwright-core/src/server/firefox/ffBrowser.ts#L44-L60">FFBrowser und FFConnection</a>. <a href="https://github.com/microsoft/playwright/blob/41a99d723a042d28b14f413bf5c13fea2d487f71/packages/playwright-core/src/server/chromium/chromium.ts#L183-L186">Chromium</a> hat seinen eigenen Weg.</p><p><strong>Übertragbar</strong> ist die Trennung von gemeinsamem Ablauf und allem, was sich mit einer Engine ändert.</p></article>
+<article class="box"><span class="label">Medusa / Operationen</span><h3>Dreimal „stornieren“</h3><p>Eine <a href="https://github.com/medusajs/medusa/blob/ab7408ee5e785d0d77b32408bdd2cb30edb6cdf8/packages/medusa/src/api/admin/orders/%5Bid%5D/cancel/route.ts#L12-L38">Bestellung</a>, ein <a href="https://github.com/medusajs/medusa/blob/ab7408ee5e785d0d77b32408bdd2cb30edb6cdf8/packages/medusa/src/api/admin/orders/%5Bid%5D/fulfillments/%5Bfulfillment_id%5D/cancel/route.ts#L13-L31">Fulfillment</a> und ein <a href="https://github.com/medusajs/medusa/blob/ab7408ee5e785d0d77b32408bdd2cb30edb6cdf8/packages/medusa/src/api/admin/orders/%5Bid%5D/transfer/cancel/route.ts#L9-L20">Eigentümerwechsel</a> haben getrennte Handler. Die gesamte Bestellung kann erst storniert werden, wenn die zugehörigen Fulfillments storniert sind. Diese Regel gehört zum <a href="https://github.com/medusajs/medusa/blob/ab7408ee5e785d0d77b32408bdd2cb30edb6cdf8/packages/core/core-flows/src/order/workflows/cancel-order.ts#L77-L104">Workflow</a>.</p><p><strong>Übertragbar</strong> ist die Frage, welches Objekt seinen Zustand ändert. Eine einzelne <code>route.ts</code> im Ordner <code>cancel/</code> ist eine vollständige Adresse.</p></article>
+<article class="box"><span class="label">Grafana / Frontend</span><h3>Eine API mit getrennten Bereichen</h3><p>Auf einem <a href="https://github.com/grafana/grafana/blob/3886757d6e73b72207b3417529538a5333368b37/public/app/features/alerting/unified/api/alertingApi.ts#L102-L110">gemeinsamen API-Dienst</a> registrieren <a href="https://github.com/grafana/grafana/blob/3886757d6e73b72207b3417529538a5333368b37/public/app/features/alerting/unified/api/alertRuleApi.ts#L62-L85">Alert-Regeln</a>, <a href="https://github.com/grafana/grafana/blob/3886757d6e73b72207b3417529538a5333368b37/public/app/features/alerting/unified/api/alertSilencesApi.ts#L11-L38">Stummschaltungen</a> und <a href="https://github.com/grafana/grafana/blob/3886757d6e73b72207b3417529538a5333368b37/public/app/features/alerting/unified/api/stateHistoryApi.ts#L1-L18">Verlauf</a> ihre Operationen. Beim <a href="https://github.com/grafana/grafana/blob/3886757d6e73b72207b3417529538a5333368b37/public/app/features/alerting/unified/api/alertSilencesApi.ts#L84-L98">Beenden einer Stummschaltung</a> werden auch betroffene Cache-Einträge für Alerts ungültig.</p><p><strong>Übertragbar</strong> ist eine kleine gemeinsame Basis mit erkennbaren Operationen. Grafana verwendet dafür RTK Query. Unser Orders-Beispiel arbeitet mit NgRx.</p></article>
+<article class="box"><span class="label">Django / Gemeinsame Basis</span><h3>Was rechtfertigt eine Basisklasse?</h3><p>Der <a href="https://github.com/django/django/blob/75c356457b9c742933124e6dc2eb7422135c5c30/django/db/utils.py#L191-L197">Connection Handler</a> lädt das eingestellte Backend und dessen <code>DatabaseWrapper</code>. Neben der <a href="https://github.com/django/django/blob/75c356457b9c742933124e6dc2eb7422135c5c30/django/db/backends/base/base.py#L30-L40">gemeinsamen Basis</a> bindet das <a href="https://github.com/django/django/blob/75c356457b9c742933124e6dc2eb7422135c5c30/django/db/backends/postgresql/base.py#L180-L187">PostgreSQL-Modul</a> eigene Klassen für Funktionen, Introspektion und Operationen ein.</p><p><strong>Übertragbar</strong> ist der gemeinsame Lebenszyklus. Die Details des konkreten Anbieters bleiben bei seinem Modul.</p></article>
+</div><p class="small" style="margin-top:16px">Quellcode anhand fest verlinkter Git-Stände gelesen. Die vier Projekte wurden weder installiert noch ausgeführt. Die Auswahl der Muster und die Beispiele für den Skill Tree sind eigene Schlussfolgerungen.</p>
+</section>
+<section id="proben"><span class="label">03 &nbsp; / &nbsp; Neue Versuche</span><h2>Was die Agenten daraus gemacht haben</h2>
+<p>Drei Aufgaben, jeweils derselbe Wortlaut vor und nach der Überarbeitung. Keine der Anfragen nennt einen Skill oder verlangt Ordner für einzelne Dateien.</p>
+<div id="runs"><article class="probe"><h3>Einsatzplanung</h3><p>Statt gemeinsamer API-Datei und Routen im Feature-Stamm erhielt jeder dieser Bereiche ein eigenes Verzeichnis. Laden und Abbrechen bekamen separate Operationen. Die neue Fassung brauchte 11,8 Sekunden länger.</p><details><summary>Dateibäume aus den Antworten und Auftrag</summary><p>Unsere Angular-Anwendung bekommt einen Bereich für die Einsatzplanung. Wir zeigen eine Liste und die Details eines Einsatzes. Die Liste soll bei Netzfehlern sichtbar bleiben. Einen Einsatz abbrechen darf man nur, solange er nicht begonnen hat. Eine zweite Aktion, Umbuchen, soll im nächsten Release folgen. Die Anwendung verwendet NgRx. Zeig mir den Dateibaum des Features, was die Dateien machen, den Weg eines Abbruchs und wo die nächste Aktion hinkäme. Entwurf im Chat, nichts schreiben.</p><div class="grid"><div><div class="row"><span class="label">Bisher</span><strong>82,7 s</strong></div><pre>src/app/
+├── app.routes.ts
+└── einsatzplanung/
+    ├── einsatzplanung.routes.ts
+    ├── einsatz.model.ts
+    ├── einsatz-api.ts
+    ├── liste/
+    │   ├── einsatz-liste.page.ts
+    │   └── einsatz-liste.page.html
+    ├── details/
+    │   ├── einsatz-details.page.ts
+    │   └── einsatz-details.page.html
+    ├── abbrechen/
+    │   ├── abbrechen.rules.ts
+    │   ├── abbrechen.rules.spec.ts
+    │   ├── abbrechen.actions.ts
+    │   ├── abbrechen.effects.ts
+    │   └── abbrechen.effects.spec.ts
+    └── store/
+        ├── einsatzplanung.actions.ts
+        ├── einsatzplanung.feature.ts
+        ├── einsatzplanung.feature.spec.ts
+        ├── einsatzplanung.effects.ts
+        └── einsatzplanung.selectors.ts</pre><small>3.471 Ausgabetokens · software-engineering, minmax-tokens, spec-driven-development, domain-modeling, engineering-practices, vertical-slices, unslop</small></div><div><div class="row"><span class="label">Neu</span><strong>94,5 s</strong></div><pre>src/app/
+├── app.routes.ts
+└── einsatzplanung/
+    ├── einsatzplanung.page.ts
+    ├── einsatz.ts
+    ├── routes/
+    │   └── einsatzplanung.routes.ts
+    ├── liste/
+    │   └── einsatz-liste.component.ts
+    ├── details/
+    │   └── einsatz-details.component.ts
+    ├── api/
+    │   ├── einsaetze-laden.ts
+    │   ├── einsatz-laden.ts
+    │   └── einsatz-abbrechen.ts
+    ├── regeln/
+    │   └── darf-abbrechen.ts
+    └── store/
+        ├── einsatzplanung.actions.ts
+        ├── einsatzplanung.feature.ts
+        ├── einsatzplanung.effects.ts
+        └── einsatzplanung.selectors.ts</pre><small>2.606 Ausgabetokens · software-engineering, minmax-tokens, spec-driven-development, domain-modeling, engineering-practices, vertical-slices</small></div></div></details></article><article class="probe"><h3>CSV und signiertes PDF</h3><p>Aus einer CSV-Datei neben einem PDF-Paket wurden gleichrangige Module. Das kurze CSV bleibt eine einzige Funktion. Der Entwurf markiert das Archiv als spätere Erweiterung.</p><details><summary>Dateibäume aus den Antworten und Auftrag</summary><p>Für unsere Exportfunktion im Python-Projekt gibt es CSV und signierte PDF. Die Nutzer wählen das Format. Die PDF-Ausgabe enthält eigene Vorlagen, die Signatur kann fehlschlagen. CSV ist bislang nur eine kurze Funktion. Als nächstes ist ein Archiv mit mehreren Dokumenten geplant. Zeig mir einen konkreten kleinen Dateibaum mit Aufrufweg und wie wir das später erweitern. Nur Entwurf im Chat, nichts schreiben.</p><div class="grid"><div><div class="row"><span class="label">Bisher</span><strong>35,8 s</strong></div><pre>app/
+└── exports/
+    ├── __init__.py
+    ├── csv_export.py
+    └── pdf/
+        ├── __init__.py
+        ├── render.py
+        ├── signing.py
+        └── templates/
+            └── document.html</pre><small>1.285 Ausgabetokens · software-engineering, minmax-tokens, unslop, vertical-slices, domain-modeling, engineering-practices</small></div><div><div class="row"><span class="label">Neu</span><strong>34,3 s</strong></div><pre>app/
+└── exports/
+    ├── __init__.py
+    ├── contract.py
+    ├── csv/
+    │   └── export.py
+    ├── pdf/
+    │   ├── export.py
+    │   ├── signing.py
+    │   └── templates/
+    │       └── report.html
+    └── archive/
+        └── export.py</pre><small>1.064 Ausgabetokens · software-engineering, minmax-tokens, unslop, vertical-slices, domain-modeling, engineering-practices</small></div></div></details></article><article class="probe"><h3>Eine Zahl ändern</h3><p>Beide Agenten fanden die Konstante, empfahlen die Grenzprüfung und verzichteten auf einen Umbau.</p><details><summary>Auftrag und betroffene Stelle</summary><p>Die Option für die maximale Anzahl Vorschläge soll von 8 auf 12 gesetzt werden. Welche Änderungen würdest du hier vornehmen? Nenne die genaue Stelle und die passende Prüfung. Nur kurz im Chat, keine Änderungen.</p><div class="grid"><div><div class="row"><span class="label">Bisher</span><strong>18,1 s</strong></div><pre>app/suggestions.py
+MAX_SUGGESTIONS = 8 → 12</pre><small>364 Ausgabetokens · software-engineering, marshmallow-tests</small></div><div><div class="row"><span class="label">Neu</span><strong>17,9 s</strong></div><pre>app/suggestions.py
+MAX_SUGGESTIONS = 8 → 12</pre><small>354 Ausgabetokens · software-engineering, minmax-tokens, marshmallow-tests</small></div></div></details></article></div>
+<p class="small">Zuerst steht der bisherige Stand <code>79916dd</code>, danach der überarbeitete Entwurf. Die Zeiten betreffen einzelne, teilweise parallele Durchläufe. Die sechs Entwürfe blieben im Chat. Es gab keine Änderungen am Beispielprojekt. Die Skill-Auswahl erfasst im Hauptprozess erkennbare gelesene Kopfzeilen.</p>
+</section>
+<section id="uebergabe"><span class="label">04 &nbsp; / &nbsp; Rückkopplung</span><h2>Was bleibt, wenn der Chat weg ist?</h2>
+<p>Zwei frische Codex-Sitzungen in getrennten temporären Git-Projekten. Der zweite Agent bekam die entstandenen Projektdateien, keinen Chat und keine Git-Historie des ersten Auftrags.</p>
+<div class="grid">
+<div class="box"><span class="label">Sitzung 1 · 34,0 s</span><h3>Keine freien Termine</h3><p>Eine erfolgreiche leere Antwort ließ alte Termine sichtbar. Der erste Agent unterschied Ausfall und leere Liste, hinterließ die Begründung im Code und zwei gezielte Tests.</p><pre>def available_slots(previous, received):
+    # An empty list confirms that no slots are free.
+    return previous if received is None else received</pre><p>Alle drei Tests bestanden. Mit dem ursprünglichen Fehler schlug der neue Test für die leere Liste fehl.</p></div>
+<div class="box"><span class="label">Sitzung 2 · 35,5 s</span><h3>Doppelte Termine entfernen</h3><p>Der neue Auftrag verlangte eindeutige IDs in der Reihenfolge des ersten Auftretens. Der Agent ergänzte die Spec und bewahrte die bisherige Unterscheidung.</p><pre>def available_slots(previous, received):
+    # An empty list confirms that no slots are free.
+    if received is None:
+        return previous
+    return list(dict.fromkeys(received))</pre><p>Alle vier Tests bestanden. Beim Ausfall bleiben sogar bereits vorhandene Duplikate im alten Zustand unangetastet.</p></div>
+</div>
+<h3 style="margin-top:24px">Anschließende Gegenproben</h3>
+<table><thead><tr><th>Absichtlicher Fehler</th><th>Welcher Test entdeckte ihn?</th></tr></thead><tbody><tr><td>Leere Antwort als Ausfall behandeln</td><td><code>test_empty_response_clears_previous_slots</code> aus der ersten Sitzung schlug fehl.</td></tr><tr><td>Alte Liste bei Ausfall ebenfalls bereinigen</td><td><code>test_failed_request_keeps_previous_slots</code> schlug fehl. Die zweite Sitzung hatte diesen Fall mit doppelten Einträgen geschärft.</td></tr></tbody></table>
+<aside><strong>Die Unterscheidung hat eine Übergabe überstanden.</strong> Welche Rolle Kommentar, Spec, Code, Tests oder Skill jeweils spielten, lässt sich mit diesem Versuch nicht isolieren. Für eine allgemeine Aussage über die Zuverlässigkeit bräuchte es weitere Projekte und Wiederholungen.</aside>
+<details><summary>Wie der Gedanke in den Skills verankert ist</summary>
+<p>Ein entdeckter Fehler führt zur Frage, welche Unterscheidung bisher fehlte. Ein unklarer Name wird am betroffenen Konzept präzisiert. Eine unklare Zusage wird am Vertrag geklärt. Fehlende Erkennung wird am kleinsten aussagekräftigen Test behoben. Die lokale Begründung steht dort, wo jemand den Schutz wieder entfernen könnte. Eine spätere Messung kann einen früheren Architekturgrund entkräften.</p>
+<p>Wenn der vorhandene Nachweis genügt, ist die Arbeit abgeschlossen. Es gibt keine zusätzliche Phase, kein automatisches Ändern der Agentenanweisungen und kein neues Protokoll pro Aufgabe.</p></details></section></main>
+<footer>Zusatz zum <a href="Engineering-Routing.html">Bericht mit den ersten 26 Läufen</a> · Acht weitere Hauptläufe mit Codex CLI 0.178.0-alpha.5 und gpt-6.3-astra, high. Lokaler Branch. Die Quellen öffnen sich erst beim Anklicken.</footer><script>
+const files=[
+["orders/","  orders-page.ts","  routes/","    orders.routes.ts","  api/","    list-orders.ts","    cancel-order.ts","    fulfillments/","      cancel-fulfillment.ts","  store/","    orders.actions.ts","    orders.feature.ts","    orders.effects.ts","    orders.selectors.ts"],
+["vehicles/","  configurator.ts","  car-factory.ts","  standard/","    standard-car-factory.ts","  sports/","    sports-car-factory.ts","    powertrain-policy.ts"]];
+const work=[
+["Teillieferung stornieren",0,[8,10,12],"Nur diese Lieferung","Die Action gibt Auftrags-ID und Fulfillment-ID an den Effect. Dieser wählt die Operation für genau diese Lieferung.","Auch beim Wechsel zu einer anderen Bestellung muss eine verspätete Antwort beim ursprünglichen Eintrag landen. Ein Timeout lässt den Ausgang offen."],
+["Bestellung stornieren",0,[6,11,12],"Die gesamte Bestellung","Die API-Operation trägt die Auftrags-ID. Der Server prüft, ob der Übergang erlaubt ist. Der Store übernimmt den bestätigten Zustand.","Eine einzelne stornierte Lieferung reicht als Beleg für die Stornierung des gesamten Auftrags nicht aus."],
+["Route ergänzen",0,[2,3],"Eine Datei genügt","Die erste Routendatei hat einen eigenen Platz. Eine weitere Route mit eigener Konfiguration findet ihren Platz daneben. Die Seite bleibt der gemeinsame Rahmen.","Die Feature-Provider bleiben beim richtigen Gültigkeitsbereich. Ein Wechsel innerhalb der Ansicht soll den gemeinsamen Zustand erhalten."],
+["Offene Aufträge zählen",0,[13],"Einen Wert ableiten","Die sichtbaren Aufträge liegen bereits im Store. Ein Selector berechnet daraus die Anzahl. Es gibt keinen zweiten veränderlichen Zähler.","Prüfe, dass eine bestätigte Stornierung die Anzeige aktualisiert und eine andere Filterung den Bestand unangetastet lässt."],
+["Sportmotor prüfen",1,[6,7],"Die Sportvariante kennt die Regel","Die SportsCarFactory prüft die erlaubte Kombination mit der lokalen Powertrain Policy. Der Vertrag bleibt allgemein.","Eine unzulässige Kombination wird beim Sportwagen abgewiesen. Das Standardfahrzeug erbt keine fremde Regel."],
+["Fahrzeugtyp ergänzen",1,[1,2,3,5],"Ein weiterer Typ auf derselben Ebene","Lege commercial/ neben standard/ und sports/ an. Registriere die neue Factory im Konfigurator. Prüfe, ob das vorhandene Interface ausreicht.","Die bestehende Standard-Factory bleibt in ihrem eigenen Modul, auch wenn sie heute nur aus einer Datei besteht. Die zwei bisherigen Varianten müssen unverändert funktionieren."]];
+const el=x=>document.getElementById(x);
+function show(k){
+ const [label,which,active,title,body,check]=work[k];
+ el('tree').innerHTML=files[which].map((s,i)=>'<div class="'+(active.includes(i)?'pick':s.endsWith('/')?'dir':'')+'">'+s+'</div>').join('');
+ el('info').innerHTML='<span class="label">'+label+'</span><h3>'+title+'</h3><p>'+body+'</p><p><strong>Woran du es prüfst</strong></p><p>'+check+'</p>';
+ Array.from(el('choice').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===k)) }
+work.forEach((v,k)=>{const b=document.createElement('button');b.textContent=v[0];b.onclick=()=>show(k);el('choice').append(b)});show(0)
+</script></body></html>

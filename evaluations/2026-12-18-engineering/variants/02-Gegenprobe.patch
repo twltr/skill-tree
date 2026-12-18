@@ -1,0 +1,17 @@
+diff --git a/skills/software-engineering/software-engineering/SKILL.md b/skills/software-engineering/software-engineering/SKILL.md
+index b198b1d29cdbcea5d57979f9804572b5877f517d..56615d4fb86a876b09e4ab1744335cbf78b46d54 100644
+--- a/skills/software-engineering/software-engineering/SKILL.md
++++ b/skills/software-engineering/software-engineering/SKILL.md
+@@ -44,9 +44,7 @@ Apply these questions even when a short edit needs no additional skill.
+   can be reversed. Pay particular attention to the project's defining
+   scenarios, including quality under load or failure. A small edit can change one.
+-- Which behavior changes and which nearby case must stay different?
+-  When adding a variant, scope new rules to it unless the old contract also
+-  changes. If an existing path could be affected, compare a nearby accepted
+-  input and a rejected one against the original. Check the boundary the new
+-  rule could accidentally move. Flag any ambiguity before claiming compatibility.
++- Which behavior changes and which nearby case must stay different? Keep a
++  new rule on its intended path. Check whether a shared change would alter
++  a caller that still relies on the earlier contract.
+ - Does the reason for the current design still hold for this spec, workload
+   and environment? Reopen a choice when a changed assumption could defeat

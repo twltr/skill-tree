@@ -18,6 +18,8 @@ Ownership is explicit:
 - SKILLS.md owns the inventory, each skill's type, provenance and catalog-only
   references. README.md owns the architecture explanation and its rationale.
 - figures/ owns the editable maps of the collection.
+- research/ owns the sources and interpretation behind the design guidelines.
+- evaluations/ owns dated comparisons, test setups, outcomes and decision history.
 - Installation and client configuration belong to the consuming profile or
   installer, not to this repository. Source edits do not install anything.
 
@@ -53,8 +55,25 @@ example `inkscape assets/icon.svg --export-filename=assets/icon.png --export-wid
 and check small renders on light and dark surfaces. The writing family shares one
 pencil; other marks use restrained colors with a fine neutral edge.
 
-Review upstream changes before refreshing a vendored snapshot. Do not create a
-docs book or build system; README.md and SKILLS.md are the documentation. Keep
-disposable inspection files in the repository scratch directory specified by the host.
-Verify the ignore rule before use, review the complete diff and run `git diff --check`
-before committing.
+Review upstream changes before refreshing a vendored snapshot. Keep the
+collection guide in README.md and the inventory in SKILLS.md. Keep disposable
+inspection files in the repository scratch directory specified by the host.
+Verify the ignore rule before use, review the complete diff and run
+`git diff --check` before committing.
+
+## Keep meaningful evaluations reproducible
+
+For a substantive skill comparison or a change informed by an experiment,
+update [the evaluation history](evaluations/README.md) and its dated study
+in the same work. Record the compared revisions, settings, sanitized inputs,
+checks, results, costs and limits. State what to keep, change or retire and
+why. Distinguish reused runs from new trials and offline replay from a fresh
+model run. Link an existing test at its owner when possible. A routine
+validation alone needs no new study.
+
+Inspect exported reports and archives for private data. Keep transcripts,
+credentials, customer data and machine-specific state out of Git. Bundle
+nested loader files so clients cannot discover test skills. Verify the
+preserved evidence in a clean location before removing disposable fixtures,
+temporary installations or duplicate exports. Protect unrelated work and
+recovery archives.

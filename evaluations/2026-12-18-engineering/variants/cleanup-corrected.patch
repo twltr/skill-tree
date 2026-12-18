@@ -1,0 +1,18 @@
+--- a/skills/software-engineering/minmax-codebase/SKILL.md
++++ b/skills/software-engineering/minmax-codebase/SKILL.md
+@@ -38,11 +38,10 @@
+
+ **Keep a working route for existing consumers.** Stored identifiers, job
+ payloads and external callers can outlive every reference in the repository.
+-Preserve the promised result for each supported entry point. Forward an
+-old name to the current implementation only if their contracts agree.
+-Otherwise keep the necessary translation or versioned behavior. Replay
+-an unchanged original input through the real loader. Rewriting the fixture
+-to use the new path would hide a break.
++When compatibility is promised, route the old name to the current behavior.
++Retire duplicate logic while the supported entry point stays usable. Prove
++it with an unchanged original input through the real loader. Rewriting the
++fixture to use the new path would hide a break.
+
+ > **Example · Paying an invoice**
+ >

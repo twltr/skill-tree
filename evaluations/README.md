@@ -1,0 +1,44 @@
+# Evaluations
+
+Use this history to decide which behavior to preserve, which instruction to
+retire and which question to test next. Start with the decision. Open the
+evidence when it could change that decision.
+
+| Date | Scope and revisions | Evidence | Decision |
+|---|---|---|---|
+| 2026-12-17 to 18 | [Engineering routing, contracts and design direction](2026-12-18-engineering/README.md) · `b697285` through `7dc3945` | [Results](2026-12-18-engineering/README.md#engineering-runs-on-18-december-2026) · [Test setup](2026-12-18-engineering/README.md#study-map) · [Replay](2026-12-18-engineering/README.md#replay-saved-results) | Keep selective routing, explicit guarantees and the check against untouched inputs. Retire duplicated policy and obsolete examples. Review the cost of extra agents separately. |
+
+## Adding a study
+
+Use one dated folder per coherent investigation. Record related rounds in
+the same study when they answer the same question. Link the exact revisions
+or archive a reconstructible candidate if it never became a commit.
+Keep earlier results intact when a new baseline supersedes them. A dated
+correction should say what changed and which conclusions it affects.
+
+| Include | What a later reader should be able to recover |
+|---|---|
+| **Question and decision** | What would make us retain, change or remove the method? Which failure motivated the test? |
+| **Starting conditions** | Baseline and candidate, host and model versions, reasoning effort, skill placement, visible descriptions, invocation policy, tools, agent limits and relevant differences. Label unknowns. |
+| **Tests** | Sanitized requests and inputs, meaningful near-misses, unchanged reference behavior, grader or rubric, and how to repeat the checks. Distinguish automatic selection from explicit use. |
+| **Observations** | Per-case outcomes and costs, failures, retries, exclusions, reused trials and untested boundaries. Keep negative results. Report which extra work bought which improvement. |
+| **Decision history** | State what stayed, what went away, the reason and the evidence that would reopen the decision. Link the next study when one supersedes it. |
+
+Keep a small Markdown summary beside the tests. Bundle bulky, repeated or
+loader-sensitive fixtures in a portable archive. For a bundle, include an
+inventory with hashes and a way to recheck the saved output offline.
+Separate any fresh model run from offline replay. Review the contents before
+publishing, including nested archives, HTML data and diffs.
+
+## What stays and what goes
+
+| Keep with the evidence | Remove after verification |
+|---|---|
+| Minimal reproducible fixtures, probes, useful counterexamples, measurements, limitations and reviewed reports | Temporary clients, generated repositories, cache directories, unpacked copies and redundant exports |
+| A record of a failed or skipped run and why it matters | Raw session transcripts, machine paths, credentials, personal activity and unrelated data never enter the public history. Preserve private originals at their owner when needed. |
+
+A skill's reusable tests may live with the skill. Link those from here and
+pin the revision. Keep study-specific outputs here, outside skill discovery.
+[Research](../research/README.md) owns the broader interpretation.
+[Archive](../archive/) owns package recovery. The Git log records source
+edits. This index records the evidence behind decisions.

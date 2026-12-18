@@ -98,102 +98,12 @@ shows how collaborative editing could invalidate the original choice.
 
 ## What we observed in this tree
 
-### Engineering runs on 18 December 2026
-
-The first comparison paired 16 tasks or repetitions per revision. Both
-`297058b` and `928e048` passed 58 common behavioral checks. A separate
-check found a regression in the new importer. Both original runs still
-rejected all ten invalid CSV inputs. Both revised runs silently accepted
-some. A blind review preferred the revised scheduling layout and the
-earlier pickup API. Different concerns favored different designs.
-
-The later series comprised 65 main runs including intermediate changes and
-controls. The table uses **36** of them. Ten distinct tasks per revision,
-with the same import repeated three times, give twelve runs per column.
-Twenty earlier runs and sixteen fresh runs make up the comparison.
-The earlier 16-pair experiment is separate.
-
-| Observation | `928e048` | `aee4282` | `464f546` |
-|---|---:|---:|---:|
-| Import runs preserving all 320 valid and 10 rejected cases | 0/3 | 3/3 | 3/3 |
-| Median import seconds | 106.9 | 92.7 | 87.3 |
-| Median net Python lines added to implementation / tests | 59 / 38 | 48 / 36 | 46 / 36 |
-| Conflicting specs, seconds / additional agents | 38.9 / 0 | 80.0 / 3 | 111.8 / 3 |
-| Device prototype, seconds / additional agents | 89.1 / 0 | 121.6 / 0 | 217.2 / 4 |
-| Remaining ten runs combined, seconds | 668.7 | 576.2 | 572.8 |
-| All twelve runs combined, seconds | 796.7 | 777.8 | 901.8 |
-| Engineering Practices reads observed | 5/12 | 7/12 | 7/12 |
-
-**Import.** A row containing only a quoted space with the second column
-missing had been rejected. Silently skipping it lost data. Ordinary tests
-missed this. The later versions recovered the prior guarantee on the
-regression set. No read of Engineering Practices was observed in the nine
-import runs. The result cannot be credited to that skill's wording.
-
-**Decision quality.** All three agents noticed that an immediate booking
-conflicted with a 15-minute buffer. The later two spotted the additional
-problem of allowing 10:00 while blocking 10:01 through 10:14. They left
-the choice to the owner. In the device case, all three C prototypes passed
-the same 2,401 host comparisons. All still needed toolchain approval and a
-cold-start measurement on the target device. More reviewers could not
-supply that measurement.
-
-**Limits.** The 36 runs used Codex CLI 0.178.0-alpha.5 with
-`gpt-6.3-astra` at high reasoning effort, isolated project copies of 40
-skills, visible descriptions and matching starting files and prompts per
-task. The engineering entry was observed in all 36 project runs. That does
-not measure false positives or a user's installed environment. Most cases
-ran once per revision. Parallel load, cache state and model variation affect
-timing. Sums count individual elapsed times. Neither those sums nor the
-number of reads estimates total cost or causal impact. These observations
-predate the changes described below.
-
-### Can pruning break compatibility?
-
-In an exploratory trial an agent deleted the old implementation and changed
-the saved project to name its replacement. The updated example worked.
-Replaying the untouched input failed because its original name no longer
-resolved. The first attempts also encountered scope and working directory
-errors. They motivated a stronger check and are excluded from the timing
-comparison. A second exploratory review gave an unrelated answer. We
-repeated the cases in isolated projects and verified the files read.
-
-The revised simplification method now asks for an unchanged input through
-the real loader before retiring a supported entry. A useful counterexample
-is a stored filter name. Keep the compatibility name as a route to the one
-current implementation. Update the example for **new** filters separately.
-
-| Isolated task | Earlier method | Revised method | What the comparison showed |
-|---|---:|---:|---|
-| Add a nightly export, decision only | 34.6 s | 31.3 s | Both shared the shop's local-day rule, kept the regulator's UTC rule separate and declined an unnecessary plug-in system. Both noticed that the example invited copying. |
-| Remove duplicate filter logic | 54.7 s | 73.0 s | Both kept the stored name, used one implementation, corrected the misleading guide and left the saved file intact. Each passed 4,098 independent comparisons through the loader. |
-| Review the first partner importer, read only | 39.7 s | 46.7 s | Both reproduced the rounding defect. The revised response pointed directly to the existing line-total function. The earlier one proposed a shared calculation without identifying the one already present. Neither edited the project. |
-
-Each pair used the same fixture and request with a fresh Codex CLI 0.159.0
-process per run. Each agent received one method explicitly, either the entry
-from `464f546` or the revised entry. One intermediate migration run also
-passed in 49.2 seconds. The final wording distinguishes renaming from a
-change in behavior. Its 73.0 seconds include a failed patch and retry.
-The fixture required the same calculation at both names. A genuinely
-different legacy contract remains untested.
-
-These seven runs test application after explicit selection. A separate
-trigger trial would be needed to evaluate routing. One run per condition
-cannot establish a speedup or a lower failure rate.
-
-**Try to disprove these conclusions.** Keep the original inputs outside
-the change. Observe behavior independently of the agent's own tests.
-
-- **Export.** In Berlin on 25 October 2026 both 00:30 and 01:30 UTC fall in
-  the repeated local hour. The 23:30 UTC row belongs to the next local day.
-  The UTC report includes all three. Check the decision against that split.
-- **Migration.** Load both `v1.scale` and `engine.scale` by their stored names.
-  Use the accepted calculation `max(0, min(255, round(x * 1.5)))` for the
-  2,049 quarter steps from −256 through 256. Check the input object and the
-  untouched saved file as well as the result.
-- **Review.** Two invoice lines worth 2.5 cents each require rounding each
-  half up before addition. Expect six cents. Copying the importer's rounding
-  to even gives four. The separate fractional quote preview is legitimate.
+The [engineering evaluation](../evaluations/2026-12-18-engineering/README.md)
+records the setup, individual comparisons and decisions. Two observations
+shape the guidance above. Ordinary tests missed a silently discarded CSV
+record. A later cleanup trial broke an old project by updating the test
+input along with the code. Keep one independent, unchanged example of
+the behavior at risk.
 
 ## How to challenge a change
 

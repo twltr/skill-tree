@@ -8,7 +8,10 @@ the skills route to each other so an agent loads only what a task needs.
 
 - Find a skill, its type and its provenance in [SKILLS.md](SKILLS.md).
 - See [how we decide what belongs here](#what-earns-a-place-in-the-tree)
-  and [the research and local comparisons behind those choices](research/README.md).
+  and [the research behind those choices](research/README.md).
+- Open [Evaluations](evaluations/README.md) for the comparison history, test
+  projects, setup and results. The [first study](evaluations/2026-12-18-engineering/README.md)
+  includes offline replay and records which decisions survived testing.
 - Read [AGENTS.md](AGENTS.md) before changing anything in this repository.
 - The authoring method for new skills, including the full rules summarized
   below, is [Skill Issue](skills/core/skill-issue/SKILL.md) and its
@@ -277,7 +280,8 @@ skills/software-engineering/   Software Engineering, its flow, parent and leaves
 skills/design/                 Design, its leaves and the Design Review parent
 skills/extras/                 Manually selected skills outside every tree
 figures/                       Editable SVG maps of the collection, light and dark
-research/                      Evidence for maintainers, outside installed skill packages
+research/                      Research and practitioner evidence for maintainers
+evaluations/                   Dated comparisons, decisions and reproducible checks
 archive/                       Complete previous package snapshots (ZIP + manifest)
 ```
 
@@ -318,6 +322,14 @@ rule should reach the spec method. A general explanation outside a project
 should need neither. Report discovery, visible description, selection and
 application separately. Seeing a specialist in the domain's table proves
 only that the choice was available after the entry loaded.
+
+### What should survive an evaluation?
+
+Record substantive comparisons in [Evaluations](evaluations/README.md).
+Preserve the previous version, the distinguishing case and the reason for
+keeping, changing or removing an instruction. Carry forward failures as well
+as successes. Keep skill packages free of run output. Remove the scratch
+copies once the saved evidence has been checked from a clean extraction.
 
 ### What should survive a finished task?
 

@@ -1,0 +1,166 @@
+diff --git a/SKILLS.md b/SKILLS.md
+index 1c0fd1484efaafc879bff51eae684e69686256f8..d770065d575317e7510807d434896c508f7a5f74 100644
+--- a/SKILLS.md
++++ b/SKILLS.md
+@@ -54,5 +54,5 @@ All others are reached deliberately, including by name. See the [engineering map
+ | <img src="skills/software-engineering/domain-modeling/assets/icon.svg" width="28" height="28" alt=""> [`domain-modeling`](skills/software-engineering/domain-modeling/SKILL.md) | **Leaf.** Align vocabulary and technical names from configuration to modules with the roles the code actually implements. Adapted from Matt Pocock. [Provenance](skills/software-engineering/domain-modeling/NOTICE.md). |
+ | <img src="skills/software-engineering/engineering-documentation/assets/icon.svg" width="28" height="28" alt=""> [`engineering-documentation`](skills/software-engineering/engineering-documentation/SKILL.md) | **Leaf.** Maintain an executable README, architecture, SDK, operating and agent instructions. Link behavioral contracts at their owner. Uses visual explanations and ordered chapters. See [lineage and evidence](skills/software-engineering/engineering-documentation/NOTICE.md). |
+-| <img src="skills/software-engineering/engineering-practices/assets/icon.svg" width="28" height="28" alt=""> [`engineering-practices`](skills/software-engineering/engineering-practices/SKILL.md) | **Leaf.** Reassess technical choices when assumptions change. Select focused guidance for product guarantees, runtime, stack, architecture, build or adoption, data, communication and operation. [Source influences](skills/software-engineering/engineering-practices/NOTICE.md); current research belongs to State of the Art. |
++| <img src="skills/software-engineering/engineering-practices/assets/icon.svg" width="28" height="28" alt=""> [`engineering-practices`](skills/software-engineering/engineering-practices/SKILL.md) | **Leaf.** Repository-owned decision criteria for architecture, configuration ownership, data, security, recovery, toolchains and delivery. Scaled to the actual project and change. [Source influences](skills/software-engineering/engineering-practices/NOTICE.md); current research belongs to State of the Art. |
+ | <img src="skills/software-engineering/engineering-review/assets/icon.svg" width="28" height="28" alt=""> [`engineering-review`](skills/software-engineering/engineering-review/SKILL.md) | **Parent.** Independent or council review of implementation, rendered UI and documentation. Uses both structural methods within the review scope. [Source influences](skills/software-engineering/engineering-review/NOTICE.md). |
+ | <img src="skills/software-engineering/golden-comments/assets/icon.svg" width="28" height="28" alt=""> [`golden-comments`](skills/software-engineering/golden-comments/SKILL.md) | **Leaf.** Preserve design intent, pattern relationships and verified failure history beside the mechanism a maintainer might change. |
+diff --git a/skills/software-engineering/engineering-practices/NOTICE.md b/skills/software-engineering/engineering-practices/NOTICE.md
+index 30b37e56c706325287b402ae948e211aa25d49e9..5744e0970bcb157e6747907faedda5799b9bd15e 100644
+--- a/skills/software-engineering/engineering-practices/NOTICE.md
++++ b/skills/software-engineering/engineering-practices/NOTICE.md
+@@ -72,24 +72,2 @@ The stopping question adapts [value of information for research decisions](https
+ qualitatively from decision analysis. This is a local engineering heuristic.
+ It requires neither a formal ATAM workshop nor a numerical value estimate.
+-
+-## Reassessing decisions, 2026-12-18
+-
+-The current question index separates product goals, operating conditions,
+-architecture, stack, reuse, data and communication. The game and field recorder
+-are authored scenarios. The language example draws on
+-[Discord's account of Read States](https://discord.com/blog/why-discord-is-switching-from-go-to-rust).
+-The module example draws on [Shopify's account of its monolith](https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity).
+-Both describe historical workloads. The proposed owner message is illustrative.
+-
+-[Nygard](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
+-informs supersession of existing decision records. [Fowler](https://martinfowler.com/bliki/MonolithFirst.html)
+-and [Tilkov](https://martinfowler.com/articles/dont-start-monolith.html)
+-disagree on starting architecture. [Harvested Platform](https://martinfowler.com/bliki/HarvestedPlatform.html)
+-informs the question of when to generalize an internal framework. These are
+-practitioner perspectives. Standards, product documentation and measurement
+-guides linked in the individual references support narrower questions.
+-
+-The selective entry draws on [SkillsBench v4](https://arxiv.org/abs/2602.12670v4)
+-and [OpenAI's skill guidance](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
+-The benchmark studies curated skills across other tasks. It establishes no
+-optimal count of references or effectiveness for this collection.
+diff --git a/skills/software-engineering/engineering-practices/SKILL.md b/skills/software-engineering/engineering-practices/SKILL.md
+index 75a267a9015d5d4d04c51015b09b7c340cb9cd08..eebefe51b691319d98f734afdb4079b32e4d2361 100644
+--- a/skills/software-engineering/engineering-practices/SKILL.md
++++ b/skills/software-engineering/engineering-practices/SKILL.md
+@@ -17,8 +17,4 @@ use it and verify the outcome. Reopen only the part the new evidence calls
+ into question.
+
+-**Before opening a reference**, identify the decision and the observation
+-that would change it. Use the [question index](#which-question-is-still-open)
+-only for an unresolved part. Skip the rest.
+-
+ ### Example 1 · The game keeps running while the menu is open
+
+@@ -31,11 +27,10 @@ only for an unresolved part. Skip the rest.
+ | Tempting change | What it breaks | Smaller decision |
+ |---|---|---|
+-| Delete the pause call | Solo players lose their pause | The session applies the pause policy. It stops its local clock in solo mode only. |
+-| Add a second clock to the menu | Reconnecting players can disagree on expiry | In shared play the server owns match time and expiry. The menu displays the server's state. |
++| Delete the pause call | Solo players lose their pause | Let the session decide whether the clock may stop. |
++| Add a second clock to the menu | Reconnecting players can disagree on expiry | Read remaining time from the authoritative match state. |
+
+ **Decisive check** · Open Settings just before expiry. The solo clock waits.
+-In a shared match the server ends play on time. Both players see the same
+-result after one reconnects. If the project has no shared time authority yet,
+-settle that choice before assuming a server exists.
++In a shared match, both players see the same result after one reconnects.
++If no participant owns shared time yet, settle that boundary before changing the menu.
+
+ ## Principles for the decision
+@@ -106,5 +101,6 @@ to expand the assignment.
+ ## Which question is still open?
+
+-Each row is an independent starting point. A routine edit needs no survey or scoring form.
++Jump to the relevant row. Read only the section that could change the decision.
++The questions are options. A routine edit needs no survey or scoring form.
+
+ | Practical question | Start here |
+diff --git a/skills/software-engineering/marshmallow-tests/SKILL.md b/skills/software-engineering/marshmallow-tests/SKILL.md
+index 757c5d7a8de5fd646d28fdfa63917cc3acf4a636..73815ed38c56813d22335c4ca17f1144306627bd 100644
+--- a/skills/software-engineering/marshmallow-tests/SKILL.md
++++ b/skills/software-engineering/marshmallow-tests/SKILL.md
+@@ -106,7 +106,6 @@ refactor. For an audit or a design request, give the decisions without editing.
+ Run the affected cases and necessary integration checks after edits. For each
+ removed group, name the surviving evidence or explain why no replacement is
+-needed. When an authorized reduction could remove distinct protection,
+-compare the affected checks before and after against the same known failures.
+-Restore any lost protection for a live requirement. State what
++needed. For significant cuts, compare both suites against the same known
++failures. Restore any lost protection for a live requirement. State what
+ remains unverified.
+
+diff --git a/skills/software-engineering/software-engineering/NOTICE.md b/skills/software-engineering/software-engineering/NOTICE.md
+index 69eb964779e5cf24fe34d88be0f94deb8e7e4571..ec5c683dbfc23dc6410ffb3c444cbf8cff910968 100644
+--- a/skills/software-engineering/software-engineering/NOTICE.md
++++ b/skills/software-engineering/software-engineering/NOTICE.md
+@@ -5,18 +5,4 @@ It replaced the separate implicit triggers of Engineering Practices, Golden
+ Comments and Vertical Slices. The first version loaded them by role.
+
+-## Reassessment and scope, 2026-12-18
+-
+-An extension can unintentionally apply a new rule to unchanged consumers.
+-A local import exercise exposed that failure when a new format was added.
+-The entry now checks scope and changed assumptions before choosing a method.
+-The findings guidance separates local correction, reporting and approval for
+-a larger change. A reviewer's agreement grants no additional authority.
+-
+-The separation between selection, observed reading and behavioral evidence
+-follows [OpenAI's skill evaluations](https://developers.openai.com/blog/eval-skills).
+-[Research on repository context](https://arxiv.org/abs/2602.11988)
+-motivates checking the cost of extra instructions. It evaluates context
+-files, so it cannot establish a causal effect for this router.
+-
+ ## Adaptive routing checks, 2026-12-18
+
+diff --git a/skills/software-engineering/software-engineering/SKILL.md b/skills/software-engineering/software-engineering/SKILL.md
+index b198b1d29cdbcea5d57979f9804572b5877f517d..56615d4fb86a876b09e4ab1744335cbf78b46d54 100644
+--- a/skills/software-engineering/software-engineering/SKILL.md
++++ b/skills/software-engineering/software-engineering/SKILL.md
+@@ -44,9 +44,7 @@ Apply these questions even when a short edit needs no additional skill.
+   can be reversed. Pay particular attention to the project's defining
+   scenarios, including quality under load or failure. A small edit can change one.
+-- Which behavior changes and which nearby case must stay different?
+-  When adding a variant, scope new rules to it unless the old contract also
+-  changes. If an existing path could be affected, compare a nearby accepted
+-  input and a rejected one against the original. Check the boundary the new
+-  rule could accidentally move. Flag any ambiguity before claiming compatibility.
++- Which behavior changes and which nearby case must stay different? Keep a
++  new rule on its intended path. Check whether a shared change would alter
++  a caller that still relies on the earlier contract.
+ - Does the reason for the current design still hold for this spec, workload
+   and environment? Reopen a choice when a changed assumption could defeat
+diff --git a/skills/software-engineering/spec-driven-development/NOTICE.md b/skills/software-engineering/spec-driven-development/NOTICE.md
+index 78171b67eaa75397d850c555c2135f61af7eea3a..b233d4c432332473475c4cabdfb40f148d0ebed6 100644
+--- a/skills/software-engineering/spec-driven-development/NOTICE.md
++++ b/skills/software-engineering/spec-driven-development/NOTICE.md
+@@ -11,6 +11,2 @@ requirements from design, and [OpenSpec](https://github.com/Fission-AI/OpenSpec/
+ for reconciliation. The local selection rules and examples are independently
+ written. No upstream template or tooling is required.
+-
+-The 2026-12-18 revision distinguishes the changed path from adjacent consumers
+-that retain their contract. The two opening examples and scope guidance are
+-local work. Missing history elsewhere does not require a repository-wide audit.
+diff --git a/skills/software-engineering/spec-driven-development/SKILL.md b/skills/software-engineering/spec-driven-development/SKILL.md
+index 405783efbb374d45fe7003a5d99b041b1195c49e..96668b575f25103c989229329220e38858156c9f 100644
+--- a/skills/software-engineering/spec-driven-development/SKILL.md
++++ b/skills/software-engineering/spec-driven-development/SKILL.md
+@@ -58,7 +58,7 @@ the current file for later decisions, including decisions made in conversation.
+    adding a file. A copy edit, refactor or command change with unchanged
+    product behavior usually needs no spec.
+-2. **Fill only a gap that affects this decision.** A routine fix that
+-   restores a settled rule needs no backfill. For a relevant gap, use accepted
+-   decisions, existing contracts, real behavior, tests and examples. Trace the decisive evidence. Mark inferred behavior as
++2. **Backfill gaps within scope.** Derive missing or incomplete
++   specs from accepted decisions, existing contracts, real behavior, tests
++   and examples. Trace the decisive evidence. Mark inferred behavior as
+    **Observed** until confirmed. A passing test can encode an old bug.
+ 3. **Settle the change before implementing it.** Write the user's latest
+@@ -74,6 +74,6 @@ the current file for later decisions, including decisions made in conversation.
+    check, including the boundary or failure that could distinguish a wrong
+    implementation. Name the evidence needed for external guarantees.
+-5. **Reconcile only what changed.** For an amended promise, update affected
+-   code, tests and links within scope. Remove resolved questions and stale wording. Preserve the reason for
++5. **Reconcile on completion.** Update code, tests and affected links within
++   scope. Remove resolved questions and stale wording. Preserve the reason for
+    consequential changes through a decision reference or history. Keep pending
+    delivery in its issue. In a review-only task, report the gap and proposed edit.
