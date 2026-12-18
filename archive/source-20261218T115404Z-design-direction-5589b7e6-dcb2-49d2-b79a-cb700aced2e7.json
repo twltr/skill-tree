@@ -1,0 +1,199 @@
+{
+  "file_count": 37,
+  "archive_sha256": "4e55a86cb4b14b8ba52102a60d0d881188d16f7ddb773c4ac48d1450cf276a15",
+  "packages": [
+    "skills/software-engineering/engineering-practices",
+    "skills/software-engineering/minmax-codebase",
+    "skills/software-engineering/improve-codebase-architecture"
+  ],
+  "source_revision": "464f5466a7b87a2603a446c48060b56101378089",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Preserve three engineering methods before teaching how to steer recurring changes and retire obsolete paths.",
+  "files": [
+    {
+      "path": "skills/software-engineering/engineering-practices/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/NOTICE.md",
+      "size_bytes": 9064,
+      "sha256": "db20976c4b0e5c2c89ee9b1535988f887672bd86079eb1e123b450d42b864261"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/SKILL.md",
+      "size_bytes": 13400,
+      "sha256": "e5d7a18e8a7891f62b42fdac9ce53902b87f0d7a1e1a853c66b5654271a27894"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/agents/openai.yaml",
+      "size_bytes": 259,
+      "sha256": "0431b552822c91efe2a25673b37ba9dadb5fae84dc04b5415e7915b2e944abb0"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon-small.png",
+      "size_bytes": 4799,
+      "sha256": "332a9c480f3c038daf0cd6f50b17a234cf8c51017b5ad1de9abacdcefb1cc771"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon-small.svg",
+      "size_bytes": 1256,
+      "sha256": "8c0ac38da5631bdc6c95eeadf9e93f0b87c629fcf4caf19ad40701d00f15c487"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon.png",
+      "size_bytes": 9203,
+      "sha256": "91eb445b79cfaa0ac59ae78f4e4ee002bae22bdaf46791c0ddbb7ee429532dfc"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon.svg",
+      "size_bytes": 1256,
+      "sha256": "8c0ac38da5631bdc6c95eeadf9e93f0b87c629fcf4caf19ad40701d00f15c487"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/architecture.md",
+      "size_bytes": 3791,
+      "sha256": "0c6868822b69cdec59d598ec1bd8716a06296409b6a959fa94b322e776242e34"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/build-or-adopt.md",
+      "size_bytes": 4064,
+      "sha256": "23e35fa2e5bfefa8f0a0fd3efa916cc5b7da3f23ee9e6196ca3ac7cbec96d1c9"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/change-locality.md",
+      "size_bytes": 8397,
+      "sha256": "c66868234ddb7be4f25a729c532742f5a81fc7644b9e28d185b8617b347f3e0b"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/communication.md",
+      "size_bytes": 2898,
+      "sha256": "b13527910d8e5d68ac702ad10502dd18e12311efc6e0bb5bc9b95c499ac37803"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/data.md",
+      "size_bytes": 2705,
+      "sha256": "d427c66f80b8fb29c232b6dc02582399778dc1601dda690850c8f59785fb5a7d"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/decision-council.md",
+      "size_bytes": 5003,
+      "sha256": "572b0f5007721fa8a1bf9247b67d8c680585bd655b434981ccda900f24555021"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/design-choices.md",
+      "size_bytes": 3568,
+      "sha256": "a021795e37c7c5b0226a855f36568e9dc3043d5ce130117cefcb6dc33ba17238"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/evolutionary-design.md",
+      "size_bytes": 6134,
+      "sha256": "a016c351a187a4d4e907d015dc8bc4900e0e3cdbbd3ada8df41f0d9bf0e07862"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/operating-changes.md",
+      "size_bytes": 5587,
+      "sha256": "a0a3b05e31ad9d1b432e40108d0c535ca690f0adc418a7adc1c5c9538ac32788"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/pattern-evidence.md",
+      "size_bytes": 4196,
+      "sha256": "5a7a6cd630693083f33a2d155b5723826de1787ec30c8f884c0574c840d87319"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/pattern-families.md",
+      "size_bytes": 7198,
+      "sha256": "c7ba222184b26f62e33dba9935f6f0915980cf1b9e88437f67c030d3f9cad453"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/regression-test-bundling.md",
+      "size_bytes": 3395,
+      "sha256": "f815047bfb9958e18aac252f3028e17e444c2dd63e6f8cc6b544ca9d1f5534b7"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/runtime-and-performance.md",
+      "size_bytes": 2927,
+      "sha256": "7d975676abfc3117875da65526301dd14e6bfec3d8a32604a07bf021d4ca254c"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/stack.md",
+      "size_bytes": 4313,
+      "sha256": "2e84f19125bff6face9810790187d7d6408686aee4e9bcc4946b153108a13ee6"
+    },
+    {
+      "path": "skills/software-engineering/minmax-codebase/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/minmax-codebase/SKILL.md",
+      "size_bytes": 7399,
+      "sha256": "e86204c54924578361859b07291a1a9ad5d876bbddb365f312aef6bb7bddbf12"
+    },
+    {
+      "path": "skills/software-engineering/minmax-codebase/agents/openai.yaml",
+      "size_bytes": 248,
+      "sha256": "a8a9877a3e8ee7f13fbdc8f5232f2209408665318ca70cd354bd3b2766db7b04"
+    },
+    {
+      "path": "skills/software-engineering/minmax-codebase/assets/icon-small.png",
+      "size_bytes": 5239,
+      "sha256": "33ec1273f677fbe6e97c4de9456e49dedfd3f4431d4e585f8096a1f3c531d031"
+    },
+    {
+      "path": "skills/software-engineering/minmax-codebase/assets/icon-small.svg",
+      "size_bytes": 899,
+      "sha256": "5df3e2d8d0dd10b582c6b0fd153f2a84caf3834828db48a6dee95c55ccb44223"
+    },
+    {
+      "path": "skills/software-engineering/minmax-codebase/assets/icon.png",
+      "size_bytes": 10850,
+      "sha256": "8177b0884ebab4ced36f2cc12c8a40fb07dbdb3840a46e9877e16da0eb02986e"
+    },
+    {
+      "path": "skills/software-engineering/minmax-codebase/assets/icon.svg",
+      "size_bytes": 899,
+      "sha256": "5df3e2d8d0dd10b582c6b0fd153f2a84caf3834828db48a6dee95c55ccb44223"
+    },
+    {
+      "path": "skills/software-engineering/improve-codebase-architecture/LICENSE-Matt-Pocock.txt",
+      "size_bytes": 1068,
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+    },
+    {
+      "path": "skills/software-engineering/improve-codebase-architecture/NOTICE.md",
+      "size_bytes": 1561,
+      "sha256": "b92c47658bc4f8d94cdba22b3e82c5031be1d7f2637f0d20b9d52718fc595bc2"
+    },
+    {
+      "path": "skills/software-engineering/improve-codebase-architecture/SKILL.md",
+      "size_bytes": 7324,
+      "sha256": "6c5beeb59765cc4c3cb512e794a30bf5ade1bbbd5aa734a65b1387f6cd95e0c2"
+    },
+    {
+      "path": "skills/software-engineering/improve-codebase-architecture/agents/openai.yaml",
+      "size_bytes": 262,
+      "sha256": "7c6e82207dffedad168c070d1f4c545aada55285ec4e9bb24ea87006af47b87e"
+    },
+    {
+      "path": "skills/software-engineering/improve-codebase-architecture/assets/icon-small.png",
+      "size_bytes": 5402,
+      "sha256": "5aa0628425782c4ae4ddbe0e73a51d407e0434161e4ae172bf8851255c846e23"
+    },
+    {
+      "path": "skills/software-engineering/improve-codebase-architecture/assets/icon-small.svg",
+      "size_bytes": 882,
+      "sha256": "0fc6f056a5a2452892b5bee596905d0f836914d4f46295a03e55b7c0e594e7b1"
+    },
+    {
+      "path": "skills/software-engineering/improve-codebase-architecture/assets/icon.png",
+      "size_bytes": 10306,
+      "sha256": "16b0e1a6e820b5c7f37a2030a7accbe4a775b1b94b7c0e5db9483e477abd4a1c"
+    },
+    {
+      "path": "skills/software-engineering/improve-codebase-architecture/assets/icon.svg",
+      "size_bytes": 882,
+      "sha256": "0fc6f056a5a2452892b5bee596905d0f836914d4f46295a03e55b7c0e594e7b1"
+    }
+  ]
+}
