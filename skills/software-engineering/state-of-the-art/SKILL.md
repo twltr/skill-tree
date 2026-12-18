@@ -99,6 +99,8 @@ change the answer. Keep open product or authority decisions visible.
 Research grants no permission to implement or release a choice.
 
 Return the result to the existing task. When authorized, keep accepted
-findings and primary citations with the existing plan, issue or maintained
-explanation. If notes are needed, use verified ignored scratch space or the
-host's approved location and remove disposable notes once their purpose ends.
+findings and primary citations with the decision they inform. Include the
+version or constraint that makes the finding applicable and the change
+that would invalidate it. A later agent can then recheck the uncertain
+part without repeating the survey. Keep disposable notes in verified ignored
+scratch space or the host's approved location. Remove them when no longer needed.

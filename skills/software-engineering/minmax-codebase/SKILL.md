@@ -54,7 +54,10 @@ Ask of the existing construction and the proposed result:
 
 A shared mechanism can add lines while reducing the whole system. Deleting
 necessary comments, tests or explanations to improve a count is not a Min-Max gain.
-Record the concrete improvement so the final state can be compared against it.
+Try the next plausible change against both designs. Combining endpoint
+files saves little if a new operation must edit a shared switch, cache and
+permission table in lockstep. A one-file module can make the change local.
+Record the concrete gain and which guarantee still holds.
 
 ## Classify before deleting
 

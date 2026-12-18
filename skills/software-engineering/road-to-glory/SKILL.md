@@ -111,9 +111,11 @@ affected technical documentation. Preserve a discovered trap where the next
 edit could reintroduce it. For instance, a retry after a timeout may need a
 stable request ID, a replay test and a reason beside ID creation. A cross-service
 guarantee belongs with the contract. Reuse an existing check if it already
-catches the failure. Resolve discrepancies at their source. A
-behavior defect goes back to its implementer for correction, verification and
-scoped review. Give the documenter the reviewed revision and evidence for any
+catches the failure. Before closing, check whether a future maintainer could
+locate the rule and reproduce the failure without the temporary plan. Preserve
+only what the existing owners need. Resolve discrepancies at their source.
+A behavior defect goes back to its implementer for correction, verification
+and scoped review. Give the documenter the reviewed revision and evidence for any
 changed explanations. Have changed specs or documentation independently
 reviewed against the result. Skip documentation work and review when unaffected.
 

@@ -69,5 +69,8 @@ Report the scope, runner version, selected tests, baseline and final clean run.
 For each variant give its outcome and evidence. Keep tool-native scores separate
 from confirmed detections among the faults tried. Report inconclusive runs,
 false alarms and skipped work explicitly. No universal score is required.
+For a consequential missed fault, pass back the input and observation that
+would distinguish it. A later run can replay that specific challenge after
+a correction. A prior detection establishes only what that revision caught.
 
 [Sources](NOTICE.md)

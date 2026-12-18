@@ -16,8 +16,11 @@ does not by itself authorize a rewrite, language migration or product implementa
 
 **Bounded review.** When assigned a change for independent assessment,
 trace one affected entry through its ownership, dependencies and failure
-behavior. Compare the smallest sound alternative. Return only evidence,
-consequences and any concrete correction, then stop. The broader investigation,
+behavior. Can the next variant use the same contract without modifying its
+peers? Can the next operation be found without searching a catch-all file?
+Check actual dependencies. A single file in a meaningful module is fine.
+Compare the smallest sound alternative. Return only evidence, consequences
+and any concrete correction, then stop. The broader investigation,
 delegation and planning below require a separate request.
 
 ## A worked assessment

@@ -2,6 +2,6 @@ interface:
   icon_large: "./assets/icon.png"
   icon_small: "./assets/icon-small.png"
   display_name: "Vertical Slices"
-  short_description: "Leaf: Expose capability ownership and relationships"
+  short_description: "Leaf: Locate stable entries and growing feature modules"
 policy:
   allow_implicit_invocation: false

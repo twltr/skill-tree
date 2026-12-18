@@ -124,6 +124,11 @@ what passed, what remains observed or undecided, and where evidence is missing.
 A test that disagrees with a requirement is a conflict to investigate. Never
 rewrite the requirement to fit an accidental result.
 
+A discovered edge case can expose a missing promise. If the agreed rule
+already covers it, improve the evidence. Amend the contract only when the
+meaning changes or the accepted distinction would otherwise be lost.
+A bug report alone does not establish a new product rule.
+
 Aim for one screen for a routine rule, often under 300 words. Beyond 500,
 look for copied schemas, unrelated procedures or independent decisions.
 Keep necessary exceptions and evidence at any length.

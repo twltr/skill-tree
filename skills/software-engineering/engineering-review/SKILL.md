@@ -276,6 +276,11 @@ corrections, recheck the affected behavior and any newly exposed risk; an earlie
 approval does not cover new edits. Resolve a discussion only once its
 disposition and evidence are recorded.
 
+For a confirmed defect, check what would let the same mistake slip through
+again. A misleading name may need clarification, an ambiguous contract a
+decision, or a missed boundary a better example. Recommend the smallest
+effective correction. If the fix already closes that path, stop there.
+
 Compare the retained code and test diff with the previous round. Drop
 speculative additions. When the same concern repeats without new evidence,
 isolate the deciding check or report the gap. Reopen only when a correction

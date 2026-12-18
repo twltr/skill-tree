@@ -14,3 +14,7 @@ It does not adopt the upstream host tool names, fixed vocabulary, artifact layou
 or automatic authority. The included MIT notice applies to the adapted upstream
 material; it does not assign a license to the repository's other authored material.
 See [LICENSE-Matt-Pocock.txt](LICENSE-Matt-Pocock.txt).
+
+The revised vehicle example uses a stable creation contract and sibling
+variant modules. The one-file standard variant illustrates a navigation
+choice independent of implementation size.

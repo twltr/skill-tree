@@ -63,9 +63,11 @@ explain how they cooperate and show where a future change belongs. Keep
 uncertainty explicit. An enum alone tells you nothing about who enforces
 transitions. Never reshape code just to fit a label.
 
-Follow the decision from its reason through the implementation to the check
-that supports it. Repair missing links within scope. When a rule, explanation
-or check belongs elsewhere, return its affected owner, evidence and open gap.
+Follow the reason through the implementation to a check that could disprove
+it. If later measurements overturn the assumption, revise the affected
+decision and its explanation. For example, a cache justified by a slow query
+may become needless after an index change. Measure the same workload before
+removing it. Carry forward the latency guarantee either way.
 
 ## Go deeper only where the choice turns
 

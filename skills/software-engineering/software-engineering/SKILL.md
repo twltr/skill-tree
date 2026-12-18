@@ -12,6 +12,15 @@ metadata:
 **Domain skill** for Software Engineering. Choose methods from the work and
 its consequences. Users can describe the outcome in ordinary language.
 
+**Leave the next change easier.** A maintainer or agent starts with the
+repository and may never see this conversation. Use the contract to choose
+the check. Use a failure to locate a missing rule, misleading name or unsafe
+assumption. When a lesson is verified, improve the smallest thing that will
+prevent a repeat or make it easier to diagnose. Often an existing test, name
+or local explanation is enough. Correct stale guidance instead of accumulating
+exceptions. Stay within scope. This adds no separate phase, log, permanent
+memory or automatic edits to instructions.
+
 **Example.** “Make this button blue.” Inspect the control and the project's
 design rules. Use the existing token, render the affected states and finish.
 If the token also changes every destructive action, check the consumers
@@ -74,7 +83,7 @@ a missing method or skip a required gate.
 | `road-to-glory` | Coordinate substantial engineering work when several owners, dependent changes or a staged rollout need a shared plan and verified handoffs. Use to plan, resume or deliver that work. A simple edit or an existing spec alone needs no flow. |
 | `spec-driven-development` | Define, update or reconcile a lasting behavior or quality requirement and its acceptance examples before implementation. Use for new rules, missing or conflicting specs and consequential ambiguity. A fix restoring an agreed rule can use its existing contract. |
 | `state-of-the-art` | Verify a current engineering claim or investigate a technical choice when external evidence could change the answer. Use a focused lookup for version support, deprecations, protocol behavior or advisories, and deeper research for contested alternatives or an explicit request. Return cited findings, applicability and remaining uncertainty. |
-| `vertical-slices` | Locate ownership and make module, folder and dependency structure navigable when introducing, moving or crossing responsibilities. Keep coordination, state, domain logic and adapters visible inside each capability. A local edit can follow its established owner. |
+| `vertical-slices` | Design navigable capability, folder and module boundaries when adding features, operations or variants. Separate stable entry points and contracts from roles and implementations that grow independently, even if a module starts with one file. Trace the next change through the actual wiring. |
 <!-- catalog:end -->
 
 ## Resolve overlaps
@@ -91,8 +100,9 @@ a missing method or skip a required gate.
   Reuse verified evidence still applicable to the affected version and deployment.
 - **Names and structure.** Load `domain-modeling` when introducing concepts,
   roles or externally visible names. Pair it with `vertical-slices` when
-  creating or moving responsibilities. Follow one real call from the named
-  entrypoint through state and policy. Fix misleading names within scope.
+  creating or moving responsibilities. Keep stable entry points and contracts
+  visible. Give growing roles and variants their own directories inside the
+  capability, even at one file. Trace an actual call through state and policy.
 - **Reasons.** Use `golden-comments` when implementing a new business rule,
   changing a public default or preserving an invariant across a failure.
   Explain why a tempting alternative would be wrong at the point where it

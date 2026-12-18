@@ -13,7 +13,9 @@ metadata:
 Make a settled change true throughout the system it affects. A new implementation
 beside the old one, or a new label hiding the old model, has not completed the
 change. The outcome is one coherent target with its consumers moved and its
-superseded surfaces retired.
+superseded surfaces retired. A future maintainer following live names,
+examples and configuration should reach the new owner without needing
+the migration story to avoid the old path.
 
 Use this method within the authorized change. Establish the intended target from
 the assignment and current requirements; do not invent a replacement decision.

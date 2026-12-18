@@ -25,3 +25,5 @@ later sentences refer to it.
 
 The bounded review entry evaluates only the affected architecture and ends
 with findings. Broad assessment and planning keep their own authorization.
+The local extension check follows the next operation or variant through
+actual dependencies, including a module with one file.

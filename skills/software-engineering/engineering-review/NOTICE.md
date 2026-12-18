@@ -44,3 +44,5 @@ informed the optional target wording. This adaptation uses independent
 first judgments, complementary evidence and scoped corrections. A requested
 rating is descriptive. It cannot certify the result or start a scoring loop.
 Both structural methods are now required in bounded review scope.
+The local correction guidance asks what would let a confirmed failure recur
+and stops once the fix closes that path.

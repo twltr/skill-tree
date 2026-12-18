@@ -68,14 +68,36 @@ roles to name them in the project's idiom. Then work backwards. Starting
 from the names alone, predict where a new variant belongs and check the
 registration, caller and result. If the prediction fails, find out whether
 the name misleads or the implementation has strayed from the design.
+When the distinction is settled, let a caller and a counterexample demonstrate
+it. A later developer should be able to tell which rule they are changing.
 
-Suppose a configurator selects a factory by vehicle type. The `CarFactory`
-interface promises `create(spec)`. The `SportsCarFactory` class constructs a
-sports car. Verify that the sports option selects it and that the caller
-uses the contract. Name the type that registers and looks up those factories
-`CarFactoryRegistry`. A shared base earns its place when it enforces a
-construction sequence several factories must follow. A single constructor
-can suffice when there is no variation.
+### Example · What would you open to add a vehicle?
+
+A configurator resolves a vehicle type to a `CarFactory`. Construction
+differs by variant. A sports car has a powertrain constraint. The standard
+variant currently needs one implementation file.
+
+```text
+vehicles/
+  configurator.ts             configureCar selects a registered factory
+  car-factory.ts              CarFactory.create(spec) contract
+  standard/
+    standard-car-factory.ts   StandardCarFactory
+  sports/
+    sports-car-factory.ts     SportsCarFactory
+    powertrain-policy.ts      allowed combinations for sports cars
+```
+
+Trace `sports` from the registration to `SportsCarFactory.create` and the
+powertrain check. Verify that an invalid combination fails there. A future
+commercial variant belongs in `commercial/` beside the others. Register it
+once. Neither the common contract nor the standard implementation needs
+a branch for commercial vehicles.
+
+If selection and lookup already constitute a separate responsibility,
+`CarFactoryRegistry` describes that owner. A small registration table in
+the configurator can suffice. A base class earns its name by enforcing a
+shared construction sequence. A common interface alone needs no base class.
 
 | Where | What the name should tell a reader |
 |---|---|

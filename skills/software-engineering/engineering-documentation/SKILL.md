@@ -13,6 +13,8 @@ metadata:
 Start with a reader and the task or decision they face. Inspect the affected
 code, contracts, tests, instructions and working commands. Update the smallest
 existing explanation that serves that reader. Many changes need no guide.
+If following a guide exposes a trap, correct the step that led there. A
+reusable instruction should work for someone who never saw the discussion.
 
 **Fictional example.** A payment service can lose the response to a successful
 charge. Its README says “Retries are safe.” An operator needs to know whether

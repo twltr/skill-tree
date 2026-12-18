@@ -14,6 +14,9 @@ metadata:
 **What could break for someone if this check disappeared?** Ask that before
 adding a test and when reviewing an old one. Keep the smallest set that catches
 the failures that matter and tells a maintainer where to look. Cut the rest.
+When a real bug escapes, find the distinction the suite missed. Prefer
+sharpening an existing example if it can protect both outcomes. A bug
+history need not become a growing list of near-identical tests.
 
 **Example.** A payment of 30 arrives twice for an invoice of 100. In one
 replay case, expect one ledger entry and a balance of 70. Two entries reveal

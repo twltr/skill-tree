@@ -6,6 +6,8 @@ requirements to verifiable work packages. The current adaptation coordinates
 roles, review and handoffs for substantial work. It leaves specification and
 technical documentation methods with their respective authors and separates
 persistent tracking from the main sequence.
+The local reconciliation check preserves a reproducible failure and its rule
+when the temporary plan is retired.
 
 - https://github.com/mattpocock/skills/blob/3cca18b368ae95cdbdebbff572ccafa662551015/skills/engineering/to-spec/SKILL.md
 - https://github.com/mattpocock/skills/blob/3cca18b368ae95cdbdebbff572ccafa662551015/skills/engineering/to-tickets/SKILL.md

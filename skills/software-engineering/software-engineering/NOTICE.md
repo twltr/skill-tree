@@ -38,6 +38,24 @@ These are development observations across changing drafts, not an estimate of
 selection rates, model cost or typical speed. The earlier Claude measurements
 below describe the previous router. They were not repeated for this revision.
 
+## Navigation and handoff probes, 2026-12-18
+
+Three more paired design prompts compared `79916dd` with the module revision
+using the same CLI and model. The first export design placed a CSV file beside
+a PDF package. The revision put both formats in sibling directories. A
+scheduling feature moved from one API file plus a routes file at the root to
+a routes directory, separate API operations and a store. Both versions kept
+a small suggestion-limit change local. These were read-only design exercises.
+
+A separate two-session Python exercise passed only the resulting project
+files to the second session in a new checkout. The first corrected a calendar
+bug where an empty successful result reused stale slots. The second added
+ordered deduplication while retaining that distinction and preserving the
+previous list on request failure. The resulting tests detected the original
+bug and an isolated fault that modified the old list on failure. This shows
+that the distinction survived one handoff. It cannot identify which artifact
+caused the result or establish a general effect.
+
 ## Trigger evidence
 
 Measured on 2026-11-10 with `claude -p` (model `claude-opus-5-5`, Claude Code

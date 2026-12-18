@@ -47,3 +47,11 @@ The Angular example follows the NgRx guides to [Store](https://ngrx.io/guide/sto
 [effects](https://ngrx.io/guide/effects). The match and order layouts and
 the refresh policy are original illustrations. They introduce no framework
 dependency or mandatory directory depth.
+
+The 2026-12-18 revision distinguishes a common entry from expanding families
+of operations and variants. [Production examples](references/module-boundaries.md)
+links the inspected revisions of Playwright, Medusa, Grafana and Django.
+The examples describe selected paths and behavior in original prose. The
+Angular layout is a local design choice within a feature, informed by the
+[Angular style guide](https://angular.dev/style-guide#organize-your-project-by-feature-areas).
+Its specific internal directories are not a framework requirement.

@@ -13,7 +13,9 @@ metadata:
 Write the explanation a maintainer needs before changing the mechanism.
 Read existing comments first. Preserve sound reasons as you edit, and capture
 settled decisions while their evidence is still available. A clear name may
-already say enough.
+already say enough. A reader should be able to recognize a previously
+discovered trap before repeating it. If a fix makes the trap impossible,
+retire the obsolete warning and preserve any reason still needed.
 
 ## Example · Why reuse the payment key?
 

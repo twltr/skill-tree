@@ -1,6 +1,6 @@
 ---
 name: vertical-slices
-description: Locate ownership and make module, folder and dependency structure navigable when introducing, moving or crossing responsibilities. Keep coordination, state, domain logic and adapters visible inside each capability. A local edit can follow its established owner.
+description: Design navigable capability, folder and module boundaries when adding features, operations or variants. Separate stable entry points and contracts from roles and implementations that grow independently, even if a module starts with one file. Trace the next change through the actual wiring.
 metadata:
   skill-type: leaf
   skill-tree: software-engineering
@@ -10,73 +10,43 @@ metadata:
 
 **Leaf skill** in Software Engineering; reached through its domain or by name.
 
-Keep the context needed to change a system local and understandable. A change
-should be readable at the capability it affects, not reconstructed across global
-`controllers/`, `services/` and `repositories/` folders. Apply this throughout
-repository work — creating a repository, adding a feature, extending a
-capability, maintaining existing code — starting from the affected slice and
-respecting its existing ownership. A small change uses these boundaries; it does
-not require a whole-system redesign.
+Organize by capability first. A developer opening a feature should be able
+to find its entry, the contract that holds it together and where to add the
+next operation or variant. Check those predictions against actual imports,
+registrations and calls. A local edit respects its existing owner.
 
-Structure and named roles leave a route for the next change. A maintainer should
-find where to extend a pattern, and which other mechanisms constrain it, without
-the original conversation. A tidy tree alone does not preserve the intent behind
-its boundaries, so identify the capability, its coordinating owner and its
-participants before editing, and keep their explanations current while changing
-them.
+## Separate what stays stable from what grows
 
-## Example: one change, one address
+| Question | Preferred placement |
+|---|---|
+| What stays recognizably the same as cases multiply? | Keep the public entry, shell, common contract or composition point at the capability root. Registration can change without moving policy here. |
+| Where do operations accumulate independently? | Give routes, API operations, state or orchestration their own named directories **inside the feature** when those roles exist. A single file is enough to start one. |
+| What changes together for one variant? | Give each peer implementation a sibling module, including a one-file variant. Keep its validation, mapping and tests with it as they appear. |
+| What belongs to a narrower capability? | Group a distinct lifecycle such as returns under its own owner. Give it only the internal roles it uses. |
 
-Fictional request: "Discount codes may now be used once per customer." The
-repository is layered by technical role:
+A directory can provide a useful address before it needs multiple files.
+Ask where the second implementation or the next endpoint will land. It
+should fit beside its peers without first moving the original or growing
+one catch-all file. A folder needs no forwarding class, wrapper, index
+or empty neighbors to justify it. Honor framework conventions and public
+imports. A small edit does not authorize reorganizing the system.
 
-```text
-src/
-  controllers/checkout.py        # parses the code from the request
-  services/pricing.py            # applies the discount
-  services/orders.py             # re-checks expiry before placing the order
-  validators/discounts.py        # checks expiry
-  repositories/discounts.py
-```
-
-Expiry already has two owners, `validators/discounts.py` and `services/orders.py`,
-and a usage limit would need a third decision about where it belongs. Arranged
-by capability, the same behavior has one address:
-
-```text
-src/
-  pricing/
-    __init__.py          # public surface: quote(cart, code) -> Quote
-    discounts.py         # code rules: expiry, usage limit, stacking
-    store.py             # discount persistence; imported only inside pricing
-    test_discounts.py
-  checkout/
-    api.py               # parses the request and calls pricing.quote
-```
-
-The gain is the single owner of discount rules, not the folder move: the limit
-becomes one rule and one store query, and checkout cannot bypass it because it
-only sees `pricing.quote`. In an ordinary feature task, that restructuring is
-not yours to start. Add the rule beside the existing expiry check that actually
-decides, and report the duplicate owner with its consequence; the move needs its
-own authorization.
+**Example.** A web checkout and an import job both apply discount codes.
+Keep eligibility in the pricing capability. Both entry points call the same
+quote operation. A new per-customer limit changes the eligibility rule and
+its evidence. Neither entry point should acquire a second copy of the rule.
 
 ## Minimum surface as the design measure
 
-Build the full intended capability with the smallest coherent system that can
-honestly own it. **Min-Max Engineering** means maximum useful behavior for the
-state, code, modules, dependencies, configuration and operational moving parts
-needed to deliver it. The same capability with less system is an architectural
-gain. Smallest means least error, state and search surface, not fewest lines: a
-shared choke point may add code while giving a wrong behavior one address.
+For the same guarantees, prefer the solution with fewer ways to go wrong,
+less state to synchronize and fewer places to search or edit. A common
+enforcement point can add lines while reducing the number of conflicting
+decisions. A directory can improve navigation without adding runtime code.
 
-Ask before and after a design or implementation: what can be removed, what now
-has one owner, and what became easier to change without losing capability,
-robustness or safety? Before adding machinery, consider deleting obsolete
-surfaces, consolidating owners, reusing an existing boundary, table-driving
-repeated behavior or using an established pattern. Compatibility layers, broad
-abstractions, fallback paths and parallel workflows must justify the states and
-maintenance they add; a green suite does not excuse them.
+Compare what would change for a caller, an operator and a maintainer. Look
+for obsolete surfaces, competing owners and repeated behavior that an
+existing boundary can absorb. A compatibility layer, fallback or general
+abstraction must justify its additional states and maintenance.
 
 There are no file-count or line-count targets. Comments, module briefings and
 explanations preserve the model and its reasons; they are not volume to shave.
@@ -160,55 +130,61 @@ coherent file is a signal to examine its responsibilities, not permission to
 scatter one state machine. Judge the blast radius and the implicit knowledge a
 future change needs.
 
-### Make the path legible to a maintainer
+### Follow one cancellation through an Angular feature
 
-Start at the feature, then show its internal roles. Reuse the repository’s
-vocabulary and casing across neighboring capabilities. In a Spring service
-a small `orders/` package might contain `OrderController`, `OrderService`
-and `OrderRepository`. Put business decisions where they can be reused by
-a job as well as a controller. A game may name its execution and state
-owners directly instead of adopting service terminology.
-
-| A reader wants to change… | Small feature | Once these concerns evolve separately |
-|---|---|---|
-| Turn ordering and retries | `match/TurnLoop` | `match/orchestration/TurnLoop` |
-| Authoritative turn state | `match/MatchState` | `match/state/MatchState` |
-| Move legality | `match/MoveRules` | `match/domain/MoveRules` |
-| How a move arrives | `match/MoveEndpoint` | `match/api/MoveEndpoint` |
-
-These are alternative fictional layouts. Give related parts a folder when
-that helps navigation. Keep comparable roles in predictable places across
-features. Avoid a layer per file or a miscellaneous `utils` directory.
-
-### Find the state and the next change in an Angular feature
-
-Suppose the app already uses NgRx Store. Follow one request through its
-registered feature. Here the orders page shows the last successful list
-and warns when a refresh fails.
+Fictional order desk with NgRx. The page hosts the workspace. Its routes,
+requests and state evolve independently. The operator can cancel an order
+or cancel a single fulfillment. Those actions have distinct identities,
+permissions and consequences.
 
 ```text
 orders/
-  orders.routes.ts          provideState(ordersFeature), provideEffects(OrdersEffects)
-  orders-page.ts            dispatches refreshRequested, reads selectOrdersView
-  orders-api.ts             OrdersApi.list() sends the HTTP request
+  orders-page.ts                       workspace shell
+  routes/
+    orders.routes.ts                   list, detail and feature providers
+  api/
+    list-orders.ts                     pagination and filters
+    cancel-order.ts                    order ID
+    fulfillments/
+      cancel-fulfillment.ts            order ID plus fulfillment ID
   store/
-    orders.actions.ts       refreshRequested, refreshSucceeded, refreshFailed
-    orders.feature.ts       ordersFeature — initial state and reducer
-    orders.effects.ts       OrdersEffects.refresh$ calls list() and emits the result action
-    orders.selectors.ts     selectOrdersView derives what the page displays
+    orders.actions.ts                  request, confirmation and failure
+    orders.feature.ts                  authoritative client view and pending IDs
+    orders.effects.ts                  dispatch requests and correlate results
+    orders.selectors.ts                derive visible rows and available actions
 ```
 
-In the Store, `orders` starts with `{ items: [], status: 'idle' }`. The
-reducer sets `status` to `'loading'` on request. Success replaces `items`
-and sets `'ready'`. Failure sets `'failed'` and keeps the previous items.
-Check a failed refresh after a successful load and a later successful retry.
-An empty successful response must clear the list.
+1. **Enter.** The router registers the feature state and effects at the
+   orders boundary. The page reads the selected order and dispatches a
+   request with both IDs for one fulfillment.
+2. **Act.** The effect calls the fulfillment operation. Keep transport
+   mapping there. The server decides whether cancellation is still allowed.
+   A disabled button cannot enforce that rule.
+3. **Reconcile.** Match the result to the original IDs even if the user
+   switched orders. A confirmed fulfillment cancellation must not mark the
+   whole order cancelled. A timeout is an unknown outcome. Reconcile with
+   the server before offering an unsafe repeat.
+4. **Extend.** Add a shipment operation beside fulfillment cancellation.
+   A transfer cancellation has its own lifecycle, so it belongs under
+   `api/transfers/`. A derived count changes a selector. A new child route
+   changes `routes/`. None calls for an ever-growing `OrdersApi`.
 
-Add a count of open orders in `orders.selectors.ts` using the existing items.
-Change request overlap or retry behavior in `OrdersEffects.refresh$`.
-Trace the route providers and dispatched actions to verify those owners.
-Follow the project's existing registration and file conventions. A feature
-with only local state can keep it in its component.
+Check two fulfillments of one order, a result arriving after navigation
+and a rejected request. For refresh, preserve the previous list on failure
+but clear it on a successful empty response. If another framework owns the
+route layout, keep its required paths and expose the same choices there.
+
+### Follow a family of implementations
+
+When a stable contract selects among implementations, organize around
+the variants. The common entry selects one. Each variant keeps its own
+rules and collaborators. Put a named family such as `factories/` between
+the feature and its variants only when that level distinguishes a real
+responsibility from another family in the feature. Avoid repeating a
+single role as a namespace at every level.
+
+See [production examples](references/module-boundaries.md) for the actual
+paths in Playwright, Grafana, Medusa and Django, and where these choices differ.
 
 ## Make the composition visible
 
@@ -240,17 +216,14 @@ shows ordering and permitted parallel work; stages never import or start each
 other. Each provider folder owns its parts, with tests beside it or under the
 matching test convention. `pipeline/` coordinates; it is not a place for
 provider-specific rules. An existing `base/` or composition module can do the
-same job if its responsibility is explicit, and a single small probe may stay
-one file. Do not pre-create empty providers or wrappers for symmetry.
+same job if its responsibility is explicit. A probe can be a single file
+inside its provider directory. Do not pre-create empty providers.
 
-Use folders when a responsibility has several parts that belong together: a
-state machine with `states/`, a transition policy and a coordinator; an
-integration with adapter packages and a registry. A small machine can keep its
-states in one table. Keep ordering out of import side effects. Separate the
-owner of runtime sequencing from application startup when they differ: creating
-dependencies does not explain which stage runs next or what a failure does to
-the rest of the run. Name a mechanism — Composition Root, State pattern — only
-after checking its defining roles in the code.
+A small state machine can keep its states in one table. Keep ordering out of
+import side effects. Separate the owner of runtime sequencing from application
+startup when they differ. Creating dependencies does not explain which stage
+runs next or what a failure does to the rest of the run. Check the defining
+roles before calling a mechanism a Composition Root or a State pattern.
 
 ## Public surface and dependency direction
 
@@ -304,8 +277,9 @@ These are different responsibilities:
   interaction several screens use. The component owns the interaction; each
   consumer supplies its own data and wiring.
 
-A generic repository base that each capability configures with its own queries
-is machinery. Two pricing rules that look alike but answer to different business
+Location alone does not make something shared machinery. A stable order
+page or a vehicle creation contract still belongs to its domain. A generic
+repository base configured with each capability's queries is machinery. Two pricing rules that look alike but answer to different business
 owners are not a shared component, and merging them couples decisions that
 should change independently. For each adoption, compare the consumer before and
 after: net complexity must go down per module, or the mechanism stays out with
@@ -340,20 +314,12 @@ parallel architecture study.
 
 ## Check and deliver the design
 
-Walk three changes through the design: a normal domain change, a boundary
-failure and a likely extension. For the discount example: a new stacking rule
-lands in `pricing/discounts.py`; an unreachable discount store surfaces as a
-`quote` error checkout must handle, not as "no discount"; a new code type adds a
-rule and a test without touching checkout. Show where code, tests, invariants and
-explanation live, how callers reach the public surface and which new dependency
-edges appear, and compare state, error surface and needed context against
-useful alternatives.
-
-Then try the extension without chat history: can a maintainer find the
-coordinator, the participant contract and the right folder for a new stage,
-state or adapter, and see which ordering, failure and ownership rules it must
-keep? Verify that against executable wiring, not a tree diagram. A flat module
-or a nested layout may pass; neither a file limit nor a required depth does.
+Try one real change, a meaningful failure and the next likely extension.
+For the order desk, locate the permission decision, trace a timed-out
+cancellation and place a new shipment operation. Can a maintainer find
+each owner without the original chat? Verify the actual wiring and public
+boundary. Preserve the reason for a surprising boundary where a later
+change might erase it.
 
 If a change still scatters across unrelated files, duplicates policy or depends
 on knowledge hidden in another module, revise the ownership. Deliver the

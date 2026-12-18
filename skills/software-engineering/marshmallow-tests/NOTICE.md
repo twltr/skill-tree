@@ -11,6 +11,8 @@ suite reduction. These are local additions.
 The maintenance budget records the owner's preference for test lines as a
 share of production plus tests. The 2026-12-17 revision restores the original
 test design and diagnosis guidance alongside the decisions for pruning suites.
+The subsequent feedback example favors refining an existing case when that
+preserves its protection and captures the missed distinction.
 
 The following sources record the upstream additions and are not mandatory runtime reading.
 
