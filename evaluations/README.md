@@ -6,6 +6,7 @@ evidence when it could change that decision.
 
 | Date | Scope and revisions | Evidence | Decision |
 |---|---|---|---|
+| 2026-12-18 | [Review depth and context](2026-12-18-review-depth/README.md) · `3f4261e` through `c644627` | [43 runs](2026-12-18-review-depth/Review-Tiefe.html) · [Replay](2026-12-18-review-depth/README.md#replay-the-evidence) | Keep both short review methods. Distinguish an isolated trial from adoption. Recheck cache effects and whether reviewers communicate adjacent cases. |
 | 2026-12-17 to 18 | [Engineering routing, contracts and design direction](2026-12-18-engineering/README.md) · `b697285` through `7dc3945` | [Results](2026-12-18-engineering/README.md#engineering-runs-on-18-december-2026) · [Test setup](2026-12-18-engineering/README.md#study-map) · [Replay](2026-12-18-engineering/README.md#replay-saved-results) | Keep selective routing, explicit guarantees and the check against untouched inputs. Retire duplicated policy and obsolete examples. Review the cost of extra agents separately. |
 
 ## Adding a study

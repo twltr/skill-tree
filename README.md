@@ -194,6 +194,14 @@ round by itself. “Deep” on a research question requests stronger scrutiny.
 The host's invocation syntax varies. No command parser, hook, session state
 or additional provider is required.
 
+[Review depth](skills/software-engineering/engineering-review/SKILL.md#choose-depth-before-assigning-work)
+depends on the decision and the evidence still obtainable. An isolated
+experiment can stop at verified local results with a stated measurement gap.
+A substantial delivery needs independent judgment. Both structural checks
+apply, with separate deeper guides for deliberate simplification and
+architecture planning. See the [comparison](evaluations/2026-12-18-review-depth/README.md)
+and [sources](research/review-depth.md).
+
 After changing a specialist's frontmatter description or the review parent's
 required children, run `python3 scripts/engineering_catalog.py` with PyYAML
 and commit the refreshed table. `python3 scripts/engineering_catalog.py --check`

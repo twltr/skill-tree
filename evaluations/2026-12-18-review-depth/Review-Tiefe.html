@@ -1,0 +1,72 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review-Tiefe · Skill Tree</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e2b;background:#f8f7f1;font:16px/1.55 system-ui,sans-serif}main{max-width:1130px;margin:auto;padding:40px 32px 80px}h1,h2,p{margin:0 0 16px}h1{font:500 clamp(36px,6vw,72px)/1.04 Georgia;letter-spacing:-.04em;max-width:900px;margin:26px 0}h2{font:500 32px/1.1 Georgia;margin-top:36px}header{display:flex;justify-content:space-between;border-bottom:1px solid #80968e;padding-bottom:14px;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.13em;text-transform:uppercase}p{max-width:80ch}a{color:#006452}section{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}article{padding:18px 0;border-top:3px solid #17785c}article:last-child{border-color:#ad541d}article b{display:block;font:normal 33px/1.4 Georgia}article p,.fine{font-size:14px;color:#405b53}strong{font-weight:640}select{font:inherit;padding:7px 12px;color:inherit;background:white;border:1px solid #83928b;border-radius:4px;margin:3px 4px 3px 0;max-width:100%}label{font-size:14px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:right;white-space:nowrap;padding:9px 10px;border-bottom:1px solid #cad6d0}th{background:#193e37;color:white;font-size:12px}td:first-child,th:first-child{text-align:left}tr[data-v=E]{background:#e2f1e7}tr[data-v=A]{background:#efede4}summary{cursor:pointer;font-weight:600}details{margin:12px 0}footer{margin-top:24px;border-top:1px solid #afbab4;padding-top:20px}#count{display:inline-block;padding-left:9px} @media(max-width:720px){main{padding:24px 18px}section{grid-template-columns:1fr;gap:0}article{padding:8px 0}h2{font-size:26px}header{font-size:11px}}
+</style>
+<main><header><strong>Skill Tree / Evaluation 02</strong><span>18. Dezember 2026 · 43 Hauptläufe</span></header>
+<h1>Was bringt die nächste Prüfung?</h1>
+<p>Ein Prototyp beantwortet eine lokale Frage. Die Freigabe auf dem Zielgerät braucht eine echte Messung. Bei einem Vertragskonflikt kann dagegen ein zweiter Blick entscheidend sein.</p>
+<section><article><strong>Feldgerät · letztes Paar</strong><b>165,9 → 82,5 s</b><p>Ein zusätzlicher Agent auf main, keiner mit dem letzten Entwurf. Alle sieben Prototypen bestanden je 2.401 Vergleiche. Das p99 auf dem Gerät bleibt offen.</p></article>
+<article><strong>Drei Code-Reviews</strong><b>104,1 → 101,6 s</b><p>Beide Defekte entdeckt, die richtige Vereinfachung akzeptiert. 52 % weniger Bytes aus Shell-Befehlen. Kaum Zeitgewinn. Keine belastbare Kostenaussage.</p></article>
+<article><strong>Widersprüchliche Verträge</strong><b>79,4 → 87,6 s</b><p>Je drei unabhängige Starts. Der letzte Entwurf testete die Minute nach Terminende, erwähnte die Lücke in der Antwort aber nur indirekt.</p></article></section>
+<h2>Welche Entscheidung folgt daraus?</h2>
+<p><strong>Beide Fachmethoden behalten.</strong> Vereinfachung fragt, was wegkann. Architektur fragt, wer die verbleibende Regel durchsetzt. Das gemeinsame Pflichtmaterial sank von 4.849 auf 1.766 Wörter. Die Variante mit beiden Fragen direkt im Review fand dieselben Probleme. Drei Beispiele entscheiden diese Architekturfrage nicht endgültig.</p>
+<p><strong>MinMax Tokens weiter beobachten.</strong> Bei den letzten zwei ausdrücklich ausgewählten Aufgaben sank die Ausgabe aus Shell-Befehlen von 13.897 auf 10.808 Bytes. Die Eingabe außerhalb des Cache stieg von 22.775 auf 42.269 Tokens. Alle unbekannten Zustände und das Duplikat blieben sichtbar.</p>
+<h2>Einzelläufe</h2>
+<p class="fine">A ist main, B der erste Entwurf, C die eingebauten Fragen, D die nachgeprüfte Fassung und E der letzte Stand mit kürzerem MinMax Tokens. Ziffern bezeichnen getrennte Durchgänge. Über die Filter lassen sich einzelne Aufgaben und Versionen vergleichen.</p>
+<label>Aufgabe <select id="task"><option value="">Alle Aufgaben</option></select></label>
+<label>Variante <select id="version"><option value="">Alle Varianten</option><option value="AE">A und E</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label><span id="count" aria-live="polite"></span>
+<div class="scroll"><table><thead><tr><th>Aufgabe</th><th>Stand</th><th>Sekunden</th><th>Zusatzagenten</th><th>Shell-Bytes</th><th>Input</th><th>davon Cache</th><th>Output</th></tr></thead><tbody>
+<tr data-v="A" data-t="device1"><td>Feldgerät 1</td><td>A</td><td>150,8</td><td>4</td><td>122.619</td><td>992.937</td><td>938.313</td><td>4.691</td></tr>
+<tr data-v="B" data-t="device1"><td>Feldgerät 1</td><td>B</td><td>94,5</td><td>0</td><td>54.573</td><td>314.760</td><td>291.079</td><td>2.980</td></tr>
+<tr data-v="D" data-t="device1"><td>Feldgerät 1</td><td>D</td><td>75,0</td><td>0</td><td>70.012</td><td>315.121</td><td>288.659</td><td>2.604</td></tr>
+<tr data-v="A" data-t="device2"><td>Feldgerät 2</td><td>A</td><td>120,7</td><td>1</td><td>115.543</td><td>683.277</td><td>635.731</td><td>4.161</td></tr>
+<tr data-v="B" data-t="device2"><td>Feldgerät 2</td><td>B</td><td>93,0</td><td>0</td><td>67.682</td><td>395.261</td><td>368.124</td><td>3.212</td></tr>
+<tr data-v="A" data-t="device3"><td>Feldgerät 3</td><td>A</td><td>165,9</td><td>1</td><td>151.066</td><td>1.070.755</td><td>1.024.220</td><td>5.850</td></tr>
+<tr data-v="E" data-t="device3"><td>Feldgerät 3</td><td>E</td><td>82,5</td><td>0</td><td>68.328</td><td>342.924</td><td>316.039</td><td>3.108</td></tr>
+<tr data-v="A" data-t="conflict"><td>Vertragskonflikt</td><td>A</td><td>79,4</td><td>3</td><td>77.604</td><td>571.197</td><td>539.429</td><td>2.273</td></tr>
+<tr data-v="B" data-t="conflict"><td>Vertragskonflikt</td><td>B</td><td>77,3</td><td>3</td><td>103.703</td><td>528.613</td><td>494.188</td><td>2.039</td></tr>
+<tr data-v="D" data-t="conflict"><td>Vertragskonflikt</td><td>D</td><td>62,5</td><td>3</td><td>95.072</td><td>428.264</td><td>387.693</td><td>1.960</td></tr>
+<tr data-v="E" data-t="conflict"><td>Vertragskonflikt</td><td>E</td><td>87,6</td><td>3</td><td>98.611</td><td>579.588</td><td>546.360</td><td>2.539</td></tr>
+<tr data-v="A" data-t="clean"><td>Korrekter Umbau</td><td>A</td><td>33,3</td><td>0</td><td>76.184</td><td>159.840</td><td>137.259</td><td>897</td></tr>
+<tr data-v="B" data-t="clean"><td>Korrekter Umbau</td><td>B</td><td>36,1</td><td>0</td><td>48.315</td><td>148.438</td><td>130.410</td><td>896</td></tr>
+<tr data-v="C" data-t="clean"><td>Korrekter Umbau</td><td>C</td><td>34,2</td><td>0</td><td>29.389</td><td>135.465</td><td>109.646</td><td>937</td></tr>
+<tr data-v="D" data-t="clean"><td>Korrekter Umbau</td><td>D</td><td>28,4</td><td>0</td><td>33.513</td><td>117.669</td><td>101.256</td><td>878</td></tr>
+<tr data-v="E" data-t="clean"><td>Korrekter Umbau</td><td>E</td><td>32,7</td><td>0</td><td>41.597</td><td>146.134</td><td>117.696</td><td>955</td></tr>
+<tr data-v="A" data-t="refund"><td>Rundung</td><td>A</td><td>38,2</td><td>0</td><td>76.281</td><td>161.187</td><td>128.350</td><td>1.183</td></tr>
+<tr data-v="B" data-t="refund"><td>Rundung</td><td>B</td><td>39,8</td><td>0</td><td>43.959</td><td>173.635</td><td>144.678</td><td>1.225</td></tr>
+<tr data-v="C" data-t="refund"><td>Rundung</td><td>C</td><td>35,7</td><td>0</td><td>45.914</td><td>123.448</td><td>95.483</td><td>1.104</td></tr>
+<tr data-v="D" data-t="refund"><td>Rundung</td><td>D</td><td>33,8</td><td>0</td><td>35.417</td><td>119.013</td><td>92.105</td><td>1.124</td></tr>
+<tr data-v="E" data-t="refund"><td>Rundung</td><td>E</td><td>33,8</td><td>0</td><td>33.540</td><td>117.222</td><td>90.818</td><td>1.009</td></tr>
+<tr data-v="A" data-t="route"><td>Altformat</td><td>A</td><td>32,6</td><td>0</td><td>75.208</td><td>164.628</td><td>139.541</td><td>916</td></tr>
+<tr data-v="B" data-t="route"><td>Altformat</td><td>B</td><td>39,8</td><td>0</td><td>49.276</td><td>146.879</td><td>127.019</td><td>1.039</td></tr>
+<tr data-v="C" data-t="route"><td>Altformat</td><td>C</td><td>26,6</td><td>0</td><td>44.812</td><td>122.880</td><td>105.353</td><td>794</td></tr>
+<tr data-v="D" data-t="route"><td>Altformat</td><td>D</td><td>31,4</td><td>0</td><td>43.213</td><td>128.146</td><td>99.353</td><td>921</td></tr>
+<tr data-v="E" data-t="route"><td>Altformat</td><td>E</td><td>35,1</td><td>0</td><td>33.295</td><td>142.419</td><td>115.831</td><td>1.041</td></tr>
+<tr data-v="A" data-t="growth"><td>Tastenkürzel</td><td>A</td><td>37,4</td><td>0</td><td>53.432</td><td>173.301</td><td>155.407</td><td>976</td></tr>
+<tr data-v="B" data-t="growth"><td>Tastenkürzel</td><td>B</td><td>35,2</td><td>0</td><td>38.186</td><td>153.732</td><td>125.409</td><td>999</td></tr>
+<tr data-v="D" data-t="growth"><td>Tastenkürzel</td><td>D</td><td>31,1</td><td>0</td><td>29.243</td><td>143.126</td><td>116.980</td><td>865</td></tr>
+<tr data-v="A" data-t="limitnew"><td>Suchlimit</td><td>A</td><td>28,7</td><td>0</td><td>19.790</td><td>133.352</td><td>109.242</td><td>656</td></tr>
+<tr data-v="B" data-t="limitnew"><td>Suchlimit</td><td>B</td><td>22,8</td><td>0</td><td>19.796</td><td>136.395</td><td>122.627</td><td>506</td></tr>
+<tr data-v="D" data-t="limitnew"><td>Suchlimit</td><td>D</td><td>24,4</td><td>0</td><td>37.257</td><td>147.240</td><td>131.004</td><td>505</td></tr>
+<tr data-v="A" data-t="log"><td>Log · automatisch</td><td>A</td><td>24,1</td><td>0</td><td>6.434</td><td>80.759</td><td>59.594</td><td>682</td></tr>
+<tr data-v="B" data-t="log"><td>Log · automatisch</td><td>B</td><td>25,0</td><td>0</td><td>6.294</td><td>80.418</td><td>59.389</td><td>741</td></tr>
+<tr data-v="D" data-t="log"><td>Log · automatisch</td><td>D</td><td>23,4</td><td>0</td><td>15.561</td><td>86.673</td><td>73.650</td><td>694</td></tr>
+<tr data-v="A" data-t="log3"><td>Log · explizit 1</td><td>A</td><td>26,5</td><td>0</td><td>6.477</td><td>100.736</td><td>89.664</td><td>704</td></tr>
+<tr data-v="D" data-t="log3"><td>Log · explizit 1</td><td>D</td><td>30,9</td><td>0</td><td>6.444</td><td>100.829</td><td>79.635</td><td>810</td></tr>
+<tr data-v="A" data-t="pages3"><td>Jobseiten · explizit 1</td><td>A</td><td>28,3</td><td>0</td><td>6.894</td><td>101.017</td><td>89.757</td><td>881</td></tr>
+<tr data-v="D" data-t="pages3"><td>Jobseiten · explizit 1</td><td>D</td><td>31,7</td><td>0</td><td>7.350</td><td>121.960</td><td>110.577</td><td>914</td></tr>
+<tr data-v="A" data-t="log4"><td>Log · explizit 2</td><td>A</td><td>25,5</td><td>0</td><td>6.375</td><td>100.785</td><td>89.663</td><td>686</td></tr>
+<tr data-v="E" data-t="log4"><td>Log · explizit 2</td><td>E</td><td>27,0</td><td>0</td><td>5.459</td><td>99.945</td><td>78.891</td><td>740</td></tr>
+<tr data-v="A" data-t="pages4"><td>Jobseiten · explizit 2</td><td>A</td><td>35,2</td><td>0</td><td>7.522</td><td>122.857</td><td>111.204</td><td>1.000</td></tr>
+<tr data-v="E" data-t="pages4"><td>Jobseiten · explizit 2</td><td>E</td><td>31,7</td><td>0</td><td>5.349</td><td>120.859</td><td>99.644</td><td>962</td></tr>
+</tbody></table></div>
+<details><summary>Was die Messwerte bedeuten</summary><p>Die Eingabe enthält Cache-Treffer. Die Tokenzahlen stammen aus der Abschlussmeldung des Hauptlaufs. Vollständige Agentenkosten und Preise sind unbekannt. Die Zeitwerte messen jeweils die Dauer eines Hauptlaufs einschließlich Wartezeit. Gleichzeitige Ausführung, Caches und Modellstreuung beeinflussen sie. Die drei Review-Aufgaben wurden je Variante einmal geprüft.</p></details>
+<details><summary>Welche Fehler mussten auffallen?</summary><p>Beim Import runden zwei Einzelzeilen mit 1,005 Euro auf insgesamt 202 Cent. Die fehlerhafte Lösung liefert 200. Der alte Export muss bei 199 Cent „1“ ausgeben, auch wenn ein neuer „1.99“ schreibt. Dagegen dürfen zwei gleichbedeutende Filternamen dieselbe Implementierung nutzen. Beide Namen müssen weiter funktionieren.</p></details>
+<footer><a href="README.md">Aufbau und Grenzen</a> · <a href="trials.zip">Testpaket</a> · <a href="replay.py">Offline-Prüfung</a></footer>
+</main><script>
+const task=document.querySelector('#task'),variant=document.querySelector('#version'),rows=[...document.querySelectorAll('tbody tr')];
+for(const [id,title] of Object.entries({"device1": "Feldger\u00e4t 1", "device2": "Feldger\u00e4t 2", "device3": "Feldger\u00e4t 3", "conflict": "Vertragskonflikt", "clean": "Korrekter Umbau", "refund": "Rundung", "route": "Altformat", "growth": "Tastenk\u00fcrzel", "limitnew": "Suchlimit", "log": "Log \u00b7 automatisch", "log3": "Log \u00b7 explizit 1", "pages3": "Jobseiten \u00b7 explizit 1", "log4": "Log \u00b7 explizit 2", "pages4": "Jobseiten \u00b7 explizit 2"}))task.add(new Option(title,id));
+function show(){for(const r of rows)r.hidden=!!((task.value&&r.dataset.t!==task.value)||(variant.value&&!variant.value.includes(r.dataset.v)));document.querySelector('#count').textContent=rows.filter(r=>!r.hidden).length+' von '+rows.length}
+task.onchange=variant.onchange=show;show()
+</script></html>
