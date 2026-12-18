@@ -120,6 +120,7 @@ runtime behavior require separate evidence.
 Selection now also covers competing arrangements of logic, state and
 work. The domain leaves the choice of technique to the affected problem.
 
-A bounded pre-decision challenge now applies to unresolved competing
-promises and consequential replacements. It leaves the global interview
-entry rules and the separate independence test for change review intact.
+Independent planning challenge also applies to consequential forks and
+stalled decisions where another design could help. The three-agent council
+remains scoped to unresolved competing promises and consequential
+replacements. The explicit interview and independent review remain separate.

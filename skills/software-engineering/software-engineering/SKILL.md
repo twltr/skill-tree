@@ -65,6 +65,21 @@ questionnaire, mode command or separate classification document is needed.
 | **Standard** | A bounded change needs a decision, a new rule or stronger evidence | Select the relevant specialists. Use independent review for substantial features, consequential risks or requested review. |
 | **Coordinated** | Dependent deliveries, shared decisions across owners, staged migration or a consequential cutover with a recovery sequence | The lead uses `road-to-glory`. Carry forward findings. A spec, large diff or interrupted session alone does not require this flow. |
 
+### What needs planning now?
+
+**Plan what someone will rely on next.** Scout a later idea only far enough
+to identify the outcome, likely owner and blocker. Check a future constraint
+today if the current choice could rule it out. A requested executable plan is
+active work even when implementation is deferred. Reuse an existing plan after
+checking its assumptions. Let the flow coordinate dependent handoffs.
+
+For a consequential fork or a persistent impasse where a different design
+could help, use **Puppeteer** for independent plans before settling on an approach.
+This can help even on Standard work. Compare the strongest alternatives on a
+shared failure case. Keep technical questions within the team. Respect the
+decision council below and reuse its work. A direct probe suffices for a
+settled local fact. Preserve any required independent review.
+
 ## Choose the next method
 
 These are available options. Read a selected specialist before the work it
@@ -86,7 +101,7 @@ a missing method or skip a required gate.
 | `golden-comments` | Keep the reasons for business rules, defaults, pattern relationships, configuration limits and verified failure guards beside their implementation. Use when adding or reviewing these decisions. An obvious edit needs no new comment. |
 | `marshmallow-tests` | Design tests around behavior and cut checks that add no protection. Use when choosing test units, levels, boundaries or regression cases, reviewing a suite, replacing brittle assertions or removing redundant tests and fixtures. Simply running existing checks needs no redesign. |
 | `mutation-testing` | Determine whether tests catch deliberate faults in code. Use for mutation runs, configuring a mutation tool, investigating surviving mutants or comparing fault detection across suites. Ordinary test design, pruning and regression runs need no mutation experiment. |
-| `road-to-glory` | Coordinate substantial engineering work when several owners, dependent changes or a staged rollout need a shared plan and verified handoffs. Use to plan, resume or deliver that work. A simple edit or an existing spec alone needs no flow. |
+| `road-to-glory` | Coordinate substantial engineering work when several owners, dependent changes or a staged rollout need a shared plan and verified handoffs. Use for a roadmap, an active plan or resuming delivery. Scout later items lightly and plan the work being decided now. A simple edit or an existing spec alone needs no flow. |
 | `spec-driven-development` | Define, update or reconcile a lasting behavior or quality requirement and its acceptance examples before implementation. Use for new rules, missing or conflicting specs and consequential ambiguity. A fix restoring an agreed rule can use its existing contract. |
 | `state-of-the-art` | Verify a current engineering claim or investigate a technical choice when external evidence could change the answer. Use a focused lookup for version support, deprecations, protocol behavior or advisories, and deeper research for contested alternatives or an explicit request. Return cited findings, applicability and remaining uncertainty. |
 | `vertical-slices` | Design navigable capability, folder and module boundaries when adding features, operations or variants. Separate stable entry points and contracts from roles and implementations that grow independently, even if a module starts with one file. Trace the next change through the actual wiring. |
@@ -146,7 +161,7 @@ a missing method or skip a required gate.
   or a live decision to recommend replacing a major accepted mechanism,
   the lead uses `engineering-practices` and its three-agent decision council before
   choosing. A compatible trial that preserves existing commitments needs
-  no decision council. Use Puppeteer for permitted delegation.
+  no decision council. Use **Puppeteer** for permitted delegation.
   Verify the objections. Implement within existing authority. Ask before
   displacing a commitment the user has not authorized changing. Continue
   independent work. Review the resulting implementation separately as needed.
