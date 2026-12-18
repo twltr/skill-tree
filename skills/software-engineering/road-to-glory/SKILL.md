@@ -32,8 +32,9 @@ relying on it. For Direct or Standard work, return to the bounded task.
 Use the methods selected for each role as its work arises. The lead owns
 sequencing, integration and acceptance evidence. For substantial decisions and
 deliverables, arrange independent agent review before dependent work relies on
-them. Combine related questions in one review when they share the same evidence.
-Apply the review choices below at each such handoff.
+them. Use one review for related questions that share evidence. A disposable
+experiment can inform a later choice without becoming a delivery gate.
+Identify what the next owner will actually rely on.
 
 ## Specify
 
@@ -91,14 +92,13 @@ available checks.
 
 ## Review
 
-Use the requested review mode where applicable. Otherwise choose **Independent**
-for one qualified agent outside the authorship of the work, or **Council** when
-distinct failure modes warrant separate approaches. Supply the decision or exact
-revision, requirements, evidence and remaining uncertainty. Send substantial
-implementations for both architecture and simplification checks within that
-review. Follow the reviewer’s method for findings, corrections and focused
-rechecks. Carry forward valid reviews. Reopen only affected conclusions when
-the evidence changes.
+Pass the requested coverage, exact revision, requirements, current evidence
+and the decision that depends on it to the independent reviewer. Use the
+review method's depth selection and both structural checks for the affected
+implementation. Combine compatible checks on the same revision. Reuse valid
+findings across handoffs. Recheck a changed assumption or newly exposed path.
+If a measurement or approval is missing, keep that condition open. A second
+opinion cannot replace it.
 
 If independent review is unavailable, name the gap and leave that acceptance
 open. Include human review only on explicit request. Review grants no authority

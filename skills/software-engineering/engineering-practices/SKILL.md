@@ -137,6 +137,17 @@ rarely change, the simpler alternative may serve both tasks well enough.
 | Plausible mismatch with missing evidence | Run the smallest permitted check that separates the explanations. State what remains unknown. |
 | Major replacement, irreversible data change or new commitment outside the agreed scope | Pause the dependent step. Show the evidence, best alternative, migration cost and reversible trial. Ask for the specific decision needed. Continue independent work. |
 
+**What are we committing to now?** Distinguish testing a mechanism from
+adopting it. If two targets can coexist, check the experiment against the
+unchanged original. When the deciding evidence requires a device, live
+input or external approval, name the exact missing check. Another opinion
+cannot supply it. Continue any independent checks that remain useful.
+
+> **Example · A second search engine** · Compare a local index against the
+> existing search on the same queries. Leave production routing unchanged.
+> Only representative traffic can settle peak latency. A decision to retire
+> the current index would also need a migration and recovery assessment.
+
 **Before choosing between incompatible active specs or proposing to displace
 a major accepted mechanism**, check authority, scope and explicit supersession.
 For a real unresolved conflict or consequential replacement, the lead runs

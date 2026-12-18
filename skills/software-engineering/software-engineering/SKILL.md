@@ -123,11 +123,15 @@ a missing method or skip a required gate.
 - **Tests.** Select `marshmallow-tests` to design or prune checks. Select
   `mutation-testing` to introduce faults deliberately. Use both for a
   combined experiment. Running existing tests needs neither.
-- **Review.** The author verifies. Use `engineering-review` for independent
-  judgment. Its two lenses always apply within review scope. Ask for
-  complementary first opinions when consequences warrant a council. Bring
-  the two lenses in directly only for a separately requested assessment
-  or simplification. A review does not authorize implementation.
+- **Review.** What will someone rely on now? Verify each change. For an
+  isolated, reversible experiment with no adoption decision, prove the local
+  claim and name the missing external evidence. Stop there unless a review
+  is requested or required, the deliverable is substantial or there is a
+  consequential risk in the change itself. In those cases use
+  `engineering-review` to choose depth and apply both structural checks.
+  A reviewer of someone else's diff may already be independent.
+  Open a structural method on its own for a separate assessment or cleanup.
+  A review does not authorize edits.
 
 ## When the work reveals a problem
 
@@ -139,9 +143,10 @@ a missing method or skip a required gate.
   authority to edit, publish or file an external issue.
 - **Competing specs or a major replacement** · Check the active owner,
   scope and any explicit successor first. For incompatible live promises
-  or a serious proposal to overturn an established mechanism, the lead
-  uses `engineering-practices` and its three-agent decision council before
-  choosing. Use Puppeteer for delegation when available and permitted.
+  or a live decision to recommend replacing a major accepted mechanism,
+  the lead uses `engineering-practices` and its three-agent decision council before
+  choosing. A compatible trial that preserves existing commitments needs
+  no decision council. Use Puppeteer for permitted delegation.
   Verify the objections. Implement within existing authority. Ask before
   displacing a commitment the user has not authorized changing. Continue
   independent work. Review the resulting implementation separately as needed.
