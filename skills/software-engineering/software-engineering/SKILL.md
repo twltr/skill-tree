@@ -68,7 +68,8 @@ questionnaire, mode command or separate classification document is needed.
 ### What needs planning now?
 
 **Plan what someone will rely on next.** Scout a later idea only far enough
-to identify the outcome, likely owner and blocker. Check a future constraint
+to identify the outcome, likely owner and blocker. Leave speculative fields,
+interfaces and tasks open. Check a future constraint
 today if the current choice could rule it out. A requested executable plan is
 active work even when implementation is deferred. Reuse an existing plan after
 checking its assumptions. Let the flow coordinate dependent handoffs.
@@ -78,7 +79,12 @@ could help, use **Puppeteer** for independent plans before settling on an approa
 This can help even on Standard work. Compare the strongest alternatives on a
 shared failure case. Keep technical questions within the team. Respect the
 decision council below and reuse its work. A direct probe suffices for a
-settled local fact. Preserve any required independent review.
+settled local fact.
+
+**Before relying on a consequential plan**, complete its required independent
+review, including on Standard work. A co-author of the chosen design cannot
+supply that review. Reuse an independent check that covers the decision and
+revision. Keep an unmet gate visible and continue unaffected work.
 
 ## Choose the next method
 
