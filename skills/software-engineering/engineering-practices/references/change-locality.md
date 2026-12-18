@@ -1,5 +1,8 @@
 # Change locality and fault containment
 
+Use these two checks when a rule is scattered or a failure propagates. For
+a broader trade-off, [compare arrangements](evolutionary-design.md) first.
+
 **Can someone find the rule, change it once and explain what keeps working
 when it fails?** Test each claim separately. A neat module can still exhaust
 a shared pool. One large transaction can be exactly the right failure boundary.

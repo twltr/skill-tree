@@ -116,3 +116,6 @@ before reading the pack.
 The 2026-12-18 update routes scattered rules and failures that cross
 responsibilities to a focused decision check. The module layout and the
 runtime behavior require separate evidence.
+
+Selection now also covers competing arrangements of logic, state and
+work. The domain leaves the choice of technique to the affected problem.

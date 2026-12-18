@@ -63,3 +63,6 @@ failures. They are separate from the four inspected upstream codebases.
 The 2026-12-18 monitoring example now distinguishes locating a rule in a
 module from containing its failures during execution. The provider and
 credential scenarios are illustrative and define no universal retry policy.
+
+The same revision adds a check on assumptions between assembled parts.
+The duplicate-delivery case is an illustrative contract mismatch.

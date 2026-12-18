@@ -107,3 +107,16 @@ The [Node.js event contract](https://nodejs.org/api/events.html#asynchronous-vs-
 illustrates synchronous dispatch. The older [Java Observable contract](https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Observable.html)
 leaves ordering unspecified. These differences are reasons to inspect the
 actual delivery mechanism before drawing conclusions from a pattern name.
+
+## Evolutionary design and pattern selection, 2026-12-18
+
+The [design comparison](references/evolutionary-design.md) translates the
+owner's idea of rearranging responsibilities under changing constraints
+into a bounded comparison. The waveform is an original, illustrative
+counterexample. The linked work on decomposition, composition, quality
+scenarios and architecture search informs distinct parts of this method.
+
+[Pattern families](references/pattern-families.md) separately credits
+the source catalogs, practitioner survey, source analysis, maintenance
+experiment, replication and systematic review. Its selection questions
+are original. The examples describe trade-offs, not universal rankings.

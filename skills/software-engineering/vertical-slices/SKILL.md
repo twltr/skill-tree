@@ -293,12 +293,14 @@ directly is clearer than wrappers with no responsibility. Moving onto Shared
 Machinery keeps contracts and observable behavior, reviewable as near-verbatim
 moves; a behavior change is its own decision.
 
-## Patterns serve the architecture
+## Compose the parts around the guarantee
 
 Group the logic that enforces one promise. Put independent choices behind
 named operations. Keep the shared mechanism where its callers can find it.
-Trace both the next edit and the path an error takes. A directory can make
-the first obvious while doing nothing to contain the second.
+Each part should be understandable on its own. At the point of assembly,
+match units, identity, lifetime, ordering and failure semantics as relevant.
+Check the assembled result. Two stages can pass local tests and still count
+the same delivery twice. Trace both the next edit and the path an error takes.
 
 > **Example · A probe fails and every check disappears.** Start in
 > `monitoring/pipeline/run.py` for the rule that ends the run. Start inside

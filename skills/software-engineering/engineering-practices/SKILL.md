@@ -1,6 +1,6 @@
 ---
 name: engineering-practices
-description: Choose or revisit a language, framework, pattern or boundary when a spec, workload or failure challenges a design. Use when one rule is scattered or one fault breaks unrelated work. Compare keeping, adapting and replacing the mechanism against the same guarantee. Test the deciding assumption and preserve the reasons.
+description: Choose how to arrange logic, state and work to meet product guarantees. Revisit architecture, languages, frameworks or patterns when requirements, load, scattered rules or cascading failures challenge the design. Compare keeping, adapting and replacing it on the same scenarios. Preserve the reasons.
 metadata:
   short-description: "Leaf: Choose and revisit technical decisions as requirements change"
   skill-type: leaf
@@ -49,13 +49,23 @@ settle that choice before assuming a server exists.
 | **Verify the consequential failure** | What would defeat the purpose even when the ordinary case passes? Exercise it. Required checks survive the end of research. |
 | **Preserve consequential reasoning** | Where would a future maintainer accidentally undo this? Leave the reason there and identify what would reopen the choice. |
 
-### Change locality and fault containment
+## Evolutionary design
 
-**Where would you change the rule, and what else would fail if it broke?**
-When one decision is scattered or one failure spreads, compare rearranging
-the existing logic with introducing a pattern. Check the next change and
-a failing neighbor separately. [Choose a mechanism](references/change-locality.md)
-when the boundary is unclear.
+**Keep the guarantees. Reconsider the arrangement.** A design fits a set of
+priorities, workloads and constraints. Those can change independently.
+
+- **Decompose.** Give each part a job that can be understood and checked
+  locally. Keep decisions together when they protect the same invariant.
+- **Compose.** Check that each part supplies what the next assumes. Exercise
+  the assembled behavior where correct parts could still produce a wrong result.
+- **Reassess.** Compare the current arrangement with a smaller move, a change
+  in data representation or a different order of work. Weigh user experience,
+  performance, resources, ease of change and failure impact as the case demands.
+  Keep a proven solution when a change would cost more than it buys.
+
+Use [a worked comparison](references/evolutionary-design.md) for a real
+trade-off. Explore a named pattern only after identifying the problem it
+would solve. An ordinary local edit needs no design exercise.
 
 ## When an existing choice stops fitting
 
@@ -123,7 +133,9 @@ Each row is an independent starting point. A routine edit needs no survey or sco
 | Which latency, throughput, reliability or cost limit binds? | [Workload and measurement](references/runtime-and-performance.md#which-limit-binds) |
 | Can replicas meet the load? Would separate services buy isolation or independence? | [Architecture and scale](references/architecture.md#which-unit-must-scale-or-deploy) |
 | Which responsibility, public interface or module should own the next change? | [Boundaries and ownership](references/architecture.md#where-should-the-boundary-go) |
-| Would an Observer, factory, state machine or store make one change local? What would still fail together? | [Change locality and fault containment](references/change-locality.md#which-mechanism-buys-the-boundary) |
+| Could another arrangement meet the same guarantees at lower cost? Can correct parts still fail together? | [Composition and trade-offs](references/evolutionary-design.md) |
+| Where does one rule change? Which failures can cross that boundary? | [Change locality and fault containment](references/change-locality.md) |
+| Which established mechanisms address the specific pressure? What evidence supports them? | [Pattern families and evidence](references/pattern-families.md) |
 | Can the current language express the guarantees and run on the target? | [Language and runtime](references/stack.md#language-and-runtime) |
 | Which framework, dependency or supported release fits the lifecycle? | [Framework and ecosystem](references/stack.md#framework-and-ecosystem) |
 | Should we buy, adopt, extend, build or extract a domain framework? | [Capability and reuse](references/build-or-adopt.md) |
