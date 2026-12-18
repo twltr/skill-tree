@@ -126,3 +126,11 @@ agent questioning method to one unresolved engineering decision. Three
 independent challenges are the owner's preferred working method. No claim
 is made that three reviewers are empirically optimal. The ticket scenario
 is an original example with explicitly limited information at the gates.
+
+## Design hierarchy and pattern search, 2026-12-18
+
+The eight guiding questions are an original way of relating the owner's
+design priorities. They do not claim a standard taxonomy. The channel
+figures in the entry come from the cited maintenance experiment. The
+suggested default assembly is a design hypothesis. No study result is
+claimed for it.

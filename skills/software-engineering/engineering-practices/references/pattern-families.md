@@ -5,6 +5,12 @@ one plausible mechanism. Use the relevant row for ideas. Skip the catalog
 when the current design already handles the case. A pattern name helps the
 next reader only when its participants and trade-offs are real.
 
+The fields below are starting points. Follow the problem into another
+discipline or define a project-specific category when that helps. For a
+new pattern, show the recurring problem, a concrete arrangement and a case
+where it would be the wrong choice. Distinguish your proposal from a
+published pattern and from a benefit you have actually measured.
+
 ## Where to look
 
 | What is hard today? | Examples worth comparing | What could make the simple version win? |
@@ -51,11 +57,9 @@ or standard library. Read across one row for the relevant distinction.
   allowed multiple answers. Singleton led with 39 mentions. An [analysis of 108 open-source projects](https://sites.uom.gr/a.ampatzoglou/public_html/papers/ampatzoglou2010enase.pdf)
   considered eleven patterns and found Adapter, State and Singleton prominent.
   Self-reported use and detected instances measure different things.
-- **Cost by task.** In [a controlled maintenance experiment, sections 3.3.1 and 3.3.3](https://page.mi.fu-berlin.de/prechelt/Biblio/patmain_tse2001.pdf#page=9),
-  adding one channel behavior took 28.8 minutes with Decorator versus 46.2
-  with the alternative. Assembling a channel took 6.4 versus 3 minutes.
-  Six of fourteen pattern solutions were wrong on that assembly task,
-  versus none with the alternative. Check both extension and ordinary use.
+- **Cost by task.** The [channel experiment](https://page.mi.fu-berlin.de/prechelt/Biblio/patmain_tse2001.pdf#page=9)
+  illustrates why extension and assembly deserve separate checks. Test
+  whichever tasks dominate the product, including ordinary use by callers.
 - **Transfer.** A [multi-site replication](https://page.mi.fu-berlin.de/prechelt/Biblio/KrePreJur16-jointrep.pdf)
   found prior knowledge mattered for Decorator and little overall difference
   for Abstract Factory. A [review of 50 studies](https://doi.org/10.1049/iet-sen.2018.5446)

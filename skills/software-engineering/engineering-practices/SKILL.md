@@ -11,13 +11,37 @@ metadata:
 
 **Leaf skill** in the engineering domain. Loads no other skills.
 
-**A decision holds while its assumptions hold.** Recover the reason behind
-the affected choice. What changed since then? If the precedent still fits,
-use it and verify the outcome. Reopen only the part the new evidence calls
-into question.
+## Evolutionary Design
+
+> **Keep the guarantees. Reconsider the arrangement.**
+>
+> An architecture arranges responsibilities, information, state and work.
+> It works well under particular assumptions. When the workload, constraints
+> or priorities change, the same arrangement can become a better or worse fit.
+
+Start with the promise that matters. Recover the reason for the current
+design. Reopen only the part that new evidence calls into question. A routine
+fix can use the existing design and the check that proves the fix.
+
+| Level | Guiding question |
+|---|---|
+| **Evolutionary Design** | Which arrangement best serves the product today? What change would make another one better? |
+| **Modular Design** | Which decisions protect the same invariant? Which responsibilities should evolve independently? |
+| **Compositional Design** | Can we understand, build and check each part on its own? Does each supply what the next assumes? |
+| **Information Hiding** | Which decision can change without callers having to know how it works? |
+| **Change Locality** | Where would we change this rule once? Which unrelated edits would disappear? |
+| **Fault Containment** | If this part fails, what must keep working and what must stop together? |
+| **Software Patterns** | Which known or locally designed mechanism helps here? What does it cost the next caller? |
+| **Verification** | Which assembled case could fail even if each part passes? What evidence would show the new arrangement is better? |
+
+Use the questions that could change the decision. Compare moving a rule,
+changing a representation or reordering work with leaving things alone.
+Include user experience, performance, resources, ease of change, failure
+impact and the cost of switching where they matter. Keep a proven design
+when the gain would not justify the move.
 
 **Before opening a reference**, identify the decision and the observation
-that would change it. Use the [question index](#which-question-is-still-open)
+that would change it. Follow the [question index](#which-question-is-still-open)
 only for an unresolved part. Skip the rest.
 
 ### Example 1 · The game keeps running while the menu is open
@@ -49,23 +73,36 @@ settle that choice before assuming a server exists.
 | **Verify the consequential failure** | What would defeat the purpose even when the ordinary case passes? Exercise it. Required checks survive the end of research. |
 | **Preserve consequential reasoning** | Where would a future maintainer accidentally undo this? Leave the reason there and identify what would reopen the choice. |
 
-## Evolutionary design
+## How to look for a useful pattern
 
-**Keep the guarantees. Reconsider the arrangement.** A design fits a set of
-priorities, workloads and constraints. Those can change independently.
+Start with the work people struggle to do. Search for that problem in the
+relevant field. The [pattern families](references/pattern-families.md) and
+the fields they cover are examples. Define a new area of inquiry or design
+a project-specific pattern when the existing ones miss the problem. Explain
+what recurs, what the parts promise and when the arrangement would fail.
+A direct function may still win.
 
-- **Decompose.** Give each part a job that can be understood and checked
-  locally. Keep decisions together when they protect the same invariant.
-- **Compose.** Check that each part supplies what the next assumes. Exercise
-  the assembled behavior where correct parts could still produce a wrong result.
-- **Reassess.** Compare the current arrangement with a smaller move, a change
-  in data representation or a different order of work. Weigh user experience,
-  performance, resources, ease of change and failure impact as the case demands.
-  Keep a proven solution when a change would cost more than it buys.
+### Example 2 · Easy to extend, easy to assemble incorrectly
 
-Use [a worked comparison](references/evolutionary-design.md) for a real
-trade-off. Explore a named pattern only after identifying the problem it
-would solve. An ordinary local edit needs no design exercise.
+> **Problem** · A communication channel needs new processing steps.
+> Developers also need to combine existing steps in the correct order.
+> Which task would a different arrangement make easier?
+
+| Maintenance task | Decorator | Simpler alternative |
+|---|---:|---:|
+| Add a new encoding step | **28.8 min** | 46.2 min |
+| Assemble compression and encryption | 6.4 min | **3.0 min** |
+| Incorrect assemblies | 6 of 14 | None observed |
+
+[Prechelt et al., sections 3.3.1 and 3.3.3](https://page.mi.fu-berlin.de/prechelt/Biblio/patmain_tse2001.pdf#page=9)
+measured these particular tasks. The figures do not predict another team's
+results.
+
+**Try a third arrangement.** If extensions are frequent, keep the wrappers
+and offer a named, correctly ordered default for common callers. Compare it
+with the direct version. Add a step, assemble a channel, then check the
+actual output order. This proposal still needs testing. If combinations
+rarely change, the simpler alternative may serve both tasks well enough.
 
 ## When an existing choice stops fitting
 
@@ -93,7 +130,7 @@ Challenge the contract, the strongest local adaptation and the replacement.
 A delegate flags the decision to its lead. Routine fixes stay direct. No vote
 authorizes changing an established promise.
 
-### Example 2 · Is a different language worth the migration?
+### Example 3 · Is a different language worth the migration?
 
 > **Field evidence** · [Discord's Read States team](https://discord.com/blog/why-discord-is-switching-from-go-to-rust)
 > measured periodic latency spikes. Shrinking the cache reduced spikes but
@@ -116,8 +153,9 @@ authorizes changing an established promise.
   condition that would make it safe. Preserve these during ordinary fixes.
 - **At the architecture owner** · Name verified patterns, map participants to
   files and symbols, show how they interact and where the next change belongs.
-  Cite the primary source for each accepted pattern. Reuse an accurate existing
-  citation. Never reshape code to earn a label.
+  Cite the primary source for an established pattern. For an original local
+  design, cite the project decision and its checks. Label the design as local.
+  Never invent provenance or reshape code to earn a label.
 - **At the check** · Connect the guarantee to a case that could disprove it.
   When the evidence changes, update the local explanation and the affected
   architecture or operations guide. If decision records exist, link the
@@ -138,7 +176,7 @@ Each row is an independent starting point. A routine edit needs no survey or sco
 | Which responsibility, public interface or module should own the next change? | [Boundaries and ownership](references/architecture.md#where-should-the-boundary-go) |
 | Could another arrangement meet the same guarantees at lower cost? Can correct parts still fail together? | [Composition and trade-offs](references/evolutionary-design.md) |
 | Where does one rule change? Which failures can cross that boundary? | [Change locality and fault containment](references/change-locality.md) |
-| Which established mechanisms address the specific pressure? What evidence supports them? | [Pattern families and evidence](references/pattern-families.md) |
+| What existing or original mechanism fits this problem? What evidence would justify it? | [Pattern families and evidence](references/pattern-families.md) |
 | Can the current language express the guarantees and run on the target? | [Language and runtime](references/stack.md#language-and-runtime) |
 | Which framework, dependency or supported release fits the lifecycle? | [Framework and ecosystem](references/stack.md#framework-and-ecosystem) |
 | Should we buy, adopt, extend, build or extract a domain framework? | [Capability and reuse](references/build-or-adopt.md) |
