@@ -30,7 +30,7 @@ Studies stay at stable paths. Each study has one primary entry.
 
 | Date | Question and revision | Evidence | Decision |
 |---|---|---|---|
-| 2026-12-18 | [Design selection and composition](2026-12-18-design/README.md) · `38638cb` | [Blind comparison](2026-12-18-design/Sehprobe.html) · [80 probes, 12 designs, one timeout and one surface study](2026-12-18-design/study.zip) · [Reference pool](../research/design-references.md) | Check what the host displays before revising triggers. Keep personal preferences out of general rules. Test reading order separately from visual style. |
+| 2026-12-18 | [Design selection and composition](2026-12-18-design/README.md) · `38638cb` | [Blind comparison](2026-12-18-design/Sehprobe.html) · [80 probes, 12 designs, one timeout and one surface study](2026-12-18-design/study.zip) · [Reference pool](../research/design-references.md) | Keep the Design skills unchanged. [Reader feedback](2026-12-18-design/README.md#reader-feedback-and-decision) spans all three conditions. Check catalog visibility before changing triggers. Revisit layout freedom on an existing product. |
 
 ## Adding a study
 

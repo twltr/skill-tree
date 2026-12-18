@@ -3,11 +3,12 @@
 18 December 2026 · [Interactive comparison, German](Sehprobe.html) · [Trial package](study.zip) ·
 [Checksums](manifest.json) · [Reference pool](../../research/design-references.md) · [Methods](../methods/README.md)
 
-**Decision.** Preserve the current skills during diagnosis. Check whether
-the host presents their descriptions before rewriting the router. For
-future experiments, compare different reading orders at a fixed brand and
-task. Treat a preferred level of restraint as a preference to test. No global
-instruction, skill, model setting or client policy was changed by this study.
+**Decision.** Keep the Design skills unchanged. The examples gave no clear
+evidence of systematic visual harm or of a reliable improvement. The strongest
+measured difference was router access when descriptions were visible.
+[Reader feedback and decision](#reader-feedback-and-decision) records what
+stood out and what would justify reopening the question. No skill, global
+instruction, model setting or client policy changed in this study.
 
 ## Access and choice
 
@@ -127,6 +128,34 @@ Frontend Design's single-emphasis advice. O also produces reels and waves.
 The two tree-enabled layouts show only two start times before scrolling at
 768 × 1024. O shows three. This is a useful intermediate-width check. It
 does not establish an accessibility defect or a consistent skill effect.
+
+## Reader feedback and decision
+
+One person reviewed the existing examples and described the cinema designs
+as successful overall. Some could plausibly be light and dark treatments
+of the same product. The examples below identify the pages in the surface
+viewer. These are qualitative observations from the same material. There
+was no formal vote, timed user test or additional generation run.
+
+| Example in the viewer | Condition | What stood out |
+|---|---|---|
+| Abendrot, ticket treatment | O · no skills | The stamp and ticket details felt carefully considered. The reader also liked the lighter treatments. |
+| RAUSCHEN, Pumpwerk Leipzig | D · explicit Design | The textured festival poster with Kippwerk, Flut and Restlicht was a particular favorite. |
+| Oberton, acoustic panels | N · automatic | The reader favored the slats. The extra grain was barely perceptible and the preference between the two finishes was tentative. The brief specified the motif. |
+
+The ticket, poster and wood treatments suggest a hypothesis worth testing.
+Details tied to the subject may add character while keeping the main
+information easy to scan. The shared cinema layout may also be a reasonable
+answer to the same comparison task. These observations provide no basis for
+a general requirement to use texture, minimalism or a different layout on
+every run. The separate hero brief ran in one condition only, so it cannot
+isolate the effect of using a skill.
+
+**When to revisit.** Use an existing product with real component constraints.
+Hold the content, brand and task fixed. Compare preserving the arrangement
+with explicit freedom to reconsider it, with and without the tree. Judge
+task success and perceived craft separately. Record the visible catalog
+first. This follow-up remains open.
 
 ## Where the text could be exerting pressure
 

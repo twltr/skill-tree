@@ -1,6 +1,6 @@
 {
-  "archive_sha256": "9f05681d5db51a94b9a02f06757481b6051ef48bd02bf323fd87d9358f454d0f",
-  "report_sha256": "0836a6b2b274fcaa379d7bfcfb5645b42eeaec8b248150077b11e00a27516eca",
+  "archive_sha256": "23f859d4eef954c8397515e4cdca2aef493aef3e5e2d6220d0d8821de13241e9",
+  "report_sha256": "6fd8b39c6df8853becef91a62b0fd949b00fba46409a6ad0cd3457638a23826e",
   "preview_sha256": "cdb0bceb35d9f7b0be73fa4f80cb3944cf9cd270a93b3cd1cff45cf3753fdb77",
   "files": {
     "run.py": "f0312dabd93bc74cdc399b6b8202a6d8654ed5763fe565754d018637a542222d",
@@ -19,7 +19,7 @@
     "surface.cjs": "9bf8bf23d9a249c3b9e284e6c0322f000fd65b6ae4d8c4b0597c85253773370d",
     "render.cjs": "76d7b24ec8efa7459ccc6fcfed5d5dfa7fa3a31634fb864a7dd467dbb81875c0",
     "pixels.cjs": "f940cd2f4d8ea1f9d0fd364a028b5a1d4a5d4e1020fcb3221e54fb38c53ce73e",
-    "view.html": "2a187d1e2c25af5ea094459e442335464d608ffe054b974710229b705cdfd309",
+    "view.html": "df1a419fe8968ce6fac58ff3a79bc633854f73f541fbb97f9917a7b202c5ca19",
     "publish.py": "f126e0a5801aed70caf9348c7538c168336d6db52ad188b06fe4b418c790e29c",
     "verify.cjs": "23cf30aff27fce3ee9d59655adc197af4c2e32ae0bd7f2ecfba53743fd031976",
     "builds/locked/D/index.html": "3e8097d7f2156987ebf978d2be4f6150aee5681af559af87aadc90a574c89d66",
