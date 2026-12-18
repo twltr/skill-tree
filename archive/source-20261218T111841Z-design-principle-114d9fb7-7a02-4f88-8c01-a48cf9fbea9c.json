@@ -1,0 +1,122 @@
+{
+  "file_count": 22,
+  "archive_sha256": "2912c3a722e8346d1e911fd45fef9dbfaa3c855decde3519c2877d800cee6763",
+  "packages": [
+    "skills/software-engineering/engineering-practices"
+  ],
+  "source_revision": "aee4282ccbbf990c7331ad5a91a85ea46f1c8abc",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Preserve Engineering Practices before promoting the design hierarchy, open-ended pattern search and empirical example into the entry.",
+  "files": [
+    {
+      "path": "skills/software-engineering/engineering-practices/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/NOTICE.md",
+      "size_bytes": 8714,
+      "sha256": "0bbcbbb3629bb9d1e743b99e86adca4be5372fcb84308ab4d278b35df6446e06"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/SKILL.md",
+      "size_bytes": 11197,
+      "sha256": "f034f5339ec70603e5334cf74acc921b1a5ba708ef3d9b6db531a42405b930d2"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/agents/openai.yaml",
+      "size_bytes": 259,
+      "sha256": "0431b552822c91efe2a25673b37ba9dadb5fae84dc04b5415e7915b2e944abb0"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon-small.png",
+      "size_bytes": 4799,
+      "sha256": "332a9c480f3c038daf0cd6f50b17a234cf8c51017b5ad1de9abacdcefb1cc771"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon-small.svg",
+      "size_bytes": 1256,
+      "sha256": "8c0ac38da5631bdc6c95eeadf9e93f0b87c629fcf4caf19ad40701d00f15c487"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon.png",
+      "size_bytes": 9203,
+      "sha256": "91eb445b79cfaa0ac59ae78f4e4ee002bae22bdaf46791c0ddbb7ee429532dfc"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon.svg",
+      "size_bytes": 1256,
+      "sha256": "8c0ac38da5631bdc6c95eeadf9e93f0b87c629fcf4caf19ad40701d00f15c487"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/architecture.md",
+      "size_bytes": 3791,
+      "sha256": "0c6868822b69cdec59d598ec1bd8716a06296409b6a959fa94b322e776242e34"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/build-or-adopt.md",
+      "size_bytes": 4064,
+      "sha256": "23e35fa2e5bfefa8f0a0fd3efa916cc5b7da3f23ee9e6196ca3ac7cbec96d1c9"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/change-locality.md",
+      "size_bytes": 8397,
+      "sha256": "c66868234ddb7be4f25a729c532742f5a81fc7644b9e28d185b8617b347f3e0b"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/communication.md",
+      "size_bytes": 2898,
+      "sha256": "b13527910d8e5d68ac702ad10502dd18e12311efc6e0bb5bc9b95c499ac37803"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/data.md",
+      "size_bytes": 2705,
+      "sha256": "d427c66f80b8fb29c232b6dc02582399778dc1601dda690850c8f59785fb5a7d"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/decision-council.md",
+      "size_bytes": 5003,
+      "sha256": "572b0f5007721fa8a1bf9247b67d8c680585bd655b434981ccda900f24555021"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/design-choices.md",
+      "size_bytes": 3568,
+      "sha256": "a021795e37c7c5b0226a855f36568e9dc3043d5ce130117cefcb6dc33ba17238"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/evolutionary-design.md",
+      "size_bytes": 6134,
+      "sha256": "a016c351a187a4d4e907d015dc8bc4900e0e3cdbbd3ada8df41f0d9bf0e07862"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/operating-changes.md",
+      "size_bytes": 5587,
+      "sha256": "a0a3b05e31ad9d1b432e40108d0c535ca690f0adc418a7adc1c5c9538ac32788"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/pattern-evidence.md",
+      "size_bytes": 4196,
+      "sha256": "5a7a6cd630693083f33a2d155b5723826de1787ec30c8f884c0574c840d87319"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/pattern-families.md",
+      "size_bytes": 7035,
+      "sha256": "6b8b8d1e22ed28b23299d36a84418161bed4e0184b52186352691a48d5f60c41"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/regression-test-bundling.md",
+      "size_bytes": 3395,
+      "sha256": "f815047bfb9958e18aac252f3028e17e444c2dd63e6f8cc6b544ca9d1f5534b7"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/runtime-and-performance.md",
+      "size_bytes": 2927,
+      "sha256": "7d975676abfc3117875da65526301dd14e6bfec3d8a32604a07bf021d4ca254c"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/stack.md",
+      "size_bytes": 4313,
+      "sha256": "2e84f19125bff6face9810790187d7d6408686aee4e9bcc4946b153108a13ee6"
+    }
+  ]
+}
