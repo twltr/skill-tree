@@ -15,11 +15,11 @@ compare the gain with a direct probe and the cost of briefing, repeated
 context, waiting, verification and integration. A long task might have a
 single unresolved dependency. A short change might need independent challenge.
 
-## Findings in the current text
+## Findings in the released text at `d52f406`
 
 | Priority | Location and risk | Proposed change |
 |---|---|---|
-| High | The first [cancellation example](../skills/core/puppeteer/SKILL.md#a-scout-and-a-useful-return) assigns a scout per capability. The [first decision](../skills/core/puppeteer/SKILL.md#1-decide-whether-to-delegate) calls delegation normal for substantial work. This can spend three agents before checking the size and independence of their evidence. | Put the decision first. Show the same cancellation problem at two scales. Preserve the existing direct path, stable boundaries and required independence. |
+| High | The first cancellation example (lines 30–32) assigns a scout per capability. The first decision (lines 62–85) calls delegation normal for substantial work. This can spend three agents before checking the size and independence of their evidence. | Put the decision first. Show the same cancellation problem at two scales. Preserve the existing direct path, stable boundaries and required independence. |
 | High | The brief restricts writes and asks for fresh context. Read access can still include unrelated connected systems. A temporary project alone failed to isolate an earlier evaluation. | State the allowed source and tool boundary. Enforce it at the runtime when available. Fail closed on sensitive access. A read-only filesystem alone cannot constrain a connector. |
 | Medium | The full brief, dependency list and [model guide](../skills/core/puppeteer/references/model-routing.md) can cost more than a narrow lookup. The guide mixes routing preferences, version observations and maintenance instructions. | Keep safe defaults in the lead. Use brief fields proportionally. Resolve the host and relevant preference once per stable route. Recheck on changes. Retain the owner's effort restrictions, role locks and visual requirements. |
 | Medium | An independent context can reduce anchoring but two agents can still share a faulty assumption. A successful spawn proves no result. | Ask for a disconfirming case or an independent source. Verify the decisive result. Record failed, unavailable and completed assignments separately. |
@@ -67,3 +67,31 @@ with a genuinely separate stream while the worker runs.
 The benchmark studies are preprints. Vendor guidance describes particular
 systems. The local comparison varies one section and holds the original
 example in place. It cannot establish the effect of all the suggestions above.
+
+## Follow-up · What should agents disagree about?
+
+[Planning trials](../evaluations/2026-12-18-agent-delegation/planning.md)
+test the implementation separately from the isolated section above.
+The [revised method](../skills/core/puppeteer/SKILL.md) starts with the
+choice and moves the cancellation example below it.
+
+**Spend the first extra effort on a consequential plan.** Can a competing
+approach avoid a failure that every downstream package would otherwise
+inherit? The lead and a fresh challenger form first answers from shared
+constraints. Exchange the strongest objection, find a case where the
+predictions differ and test it. If the evidence favors the original,
+preserve it. Add a perspective when it can expose a different consequential
+assumption. Leave a disagreement visible if the deciding evidence is absent.
+
+Two planning scouts challenged this rule before the revision. One identified
+the anchoring risk in giving a challenger the favorite plan first. The other
+challenged the cost of requiring another reviewer for every scout return.
+The lead kept bounded independent exploration, distinct required review and
+one owner for the decision. [Research on harmful answer changes in debate](https://arxiv.org/abs/2509.05396)
+supports preserving independent first answers. It does not show that debate
+improves every design.
+
+A later independent review exposed two traps in the measurement itself.
+Removing a required leaf can disable the parent, and observing several
+completed agents cannot establish that their starting contexts were
+independent. Both checks are in the [methods guide](../evaluations/methods/README.md).

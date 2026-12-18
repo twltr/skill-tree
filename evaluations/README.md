@@ -4,8 +4,13 @@ Use this history to decide which behavior to preserve, which instruction to
 retire and which question to test next. Start with the decision. Open the
 evidence when it could change that decision.
 
+**[How we evaluate a skill](methods/README.md)** covers paired tasks,
+trigger evidence, independent judgments, time and token accounting,
+code growth, isolation and common measurement errors.
+
 | Date | Scope and revisions | Evidence | Decision |
 |---|---|---|---|
+| 2026-12-18 | [Independent planning challenge](2026-12-18-agent-delegation/planning.md) · `b40cfc9` through `6098cc9` | [15 matched pairs](2026-12-18-agent-delegation/Planning.html) · [Replay](2026-12-18-agent-delegation/planning-trials.zip) | Challenge live alternatives before commitment. Keep required acceptance independent. Do not assume a cheaper plan from a smaller team. |
 | 2026-12-18 | [Puppeteer review](2026-12-18-agent-delegation/README.md) · `d52f406` and an isolated alternative | [11 pairs, one solo control and two access probes](2026-12-18-agent-delegation/Puppeteer.html) · [Replay](2026-12-18-agent-delegation/trials.zip) | Try deciding before assigning one worker per area. Preserve independent review. An explicit skill can be available without a shell read. No deployed change. |
 | 2026-12-18 | [Agent Failure Modes](2026-12-18-agent-failure-modes/README.md) · `90cc7f2` to `4156928` | [12 pairs and 5 named controls](2026-12-18-agent-failure-modes/Vergleich.html) · [Replay](2026-12-18-agent-failure-modes/trials.zip) | Keep selective use. Distinguish reliable conclusions from incidental findings. No general reduction in retained code or uncached input. |
 | 2026-12-18 | [Review depth and context](2026-12-18-review-depth/README.md) · `3f4261e` through `c644627` | [43 runs](2026-12-18-review-depth/Review-Tiefe.html) · [Replay](2026-12-18-review-depth/README.md#replay-the-evidence) | Keep both short review methods. Distinguish an isolated trial from adoption. Recheck cache effects and whether reviewers communicate adjacent cases. |

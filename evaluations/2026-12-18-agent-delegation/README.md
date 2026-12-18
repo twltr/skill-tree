@@ -3,6 +3,10 @@
 18 December 2026 · [Review and research](../../research/agent-delegation.md) ·
 [German results](Puppeteer.html) · [Trial package](trials.zip) · [Inventory](manifest.json)
 
+**Follow-up.** The [planning comparison](planning.md) tests later branch
+revisions and the handoff into active planning. This page records the
+preceding isolated experiment at the released revision.
+
 **Try the decision before the example. Keep the existing rules for required
 review, ownership and checking returns.** A compact cancellation exercise
 consistently spent three agents on evidence that was cheap to read directly.
