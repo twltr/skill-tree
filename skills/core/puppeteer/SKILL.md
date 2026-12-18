@@ -17,10 +17,16 @@ independence and host limits. The lead owns the outcome and the final check.
 
 ## Spend the first extra effort on the plan
 
-**Challenge the choice while changing it is cheap.** When a decision will
-constrain many later changes, be hard to reverse, or a plausible approach
-keeps failing despite new evidence, seek an independent alternative when
-allowed. A single precise objection can save a costly implementation.
+**Challenge the choice while changing it is cheap.** For a consequential
+choice with credible alternatives, or an impasse a fresh hypothesis could
+break, seek an independent plan when allowed. Give priority to choices that
+constrain many later changes or are expensive to reverse.
+
+**What is still open?** High stakes can justify independent verification
+even when the solution is clear. If the contract and a direct check already
+settle the route, put the strongest objection into the required review.
+Reserve a separate planning challenge for an alternative that could actually
+win. Reopen a settled approach if new evidence defeats its assumptions.
 
 **Why planning?** Agent teams can produce better results. On
 [ProgramBench](https://arxiv.org/abs/2610.17471), higher scores came at
