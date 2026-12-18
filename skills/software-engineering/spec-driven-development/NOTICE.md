@@ -10,3 +10,7 @@ for independent journeys, [Kiro](https://kiro.dev/docs/specs/) for separating
 requirements from design, and [OpenSpec](https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md)
 for reconciliation. The local selection rules and examples are independently
 written. No upstream template or tooling is required.
+
+The 2026-12-18 revision distinguishes the changed path from adjacent consumers
+that retain their contract. The two opening examples and scope guidance are
+local work. Missing history elsewhere does not require a repository-wide audit.

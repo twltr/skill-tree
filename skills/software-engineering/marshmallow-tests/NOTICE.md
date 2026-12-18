@@ -14,6 +14,9 @@ test design and diagnosis guidance alongside the decisions for pruning suites.
 The subsequent feedback example favors refining an existing case when that
 preserves its protection and captures the missed distinction.
 
+The revised replay and input compatibility examples are local additions.
+They distinguish test value from preserving accidental historical behavior.
+
 The following sources record the upstream additions and are not mandatory runtime reading.
 
 - https://github.com/mattpocock/skills/blob/3cca18b368ae95cdbdebbff572ccafa662551015/skills/engineering/tdd/SKILL.md

@@ -1,10 +1,12 @@
 # Pattern evidence
 
-## Where does the external contract end?
+## Example 1 · A restricted price is showing as free
 
-In this fictional example, provider response fields have leaked into a
-report's business logic. A maintainer can follow the decision from the
-architecture chapter to the source using two entries.
+> **Failure** · A provider withholds a price. The report treats the missing
+> field as zero. A genuinely free item and a restricted item now look identical.
+>
+> **Trace** · Find the translation at the external boundary, then verify
+> which implementation the application actually supplies to the report.
 
 | Pattern and source | Implementation owner | Responsibility and relationship |
 |---|---|---|

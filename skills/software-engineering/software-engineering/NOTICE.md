@@ -4,6 +4,20 @@ Software Engineering is a repository-owned context router created on 2026-11-10.
 It replaced the separate implicit triggers of Engineering Practices, Golden
 Comments and Vertical Slices. The first version loaded them by role.
 
+## Reassessment and scope, 2026-12-18
+
+An extension can unintentionally apply a new rule to unchanged consumers.
+A local import exercise exposed that failure when a new format was added.
+The entry now checks scope and changed assumptions before choosing a method.
+The findings guidance separates local correction, reporting and approval for
+a larger change. A reviewer's agreement grants no additional authority.
+
+The separation between selection, observed reading and behavioral evidence
+follows [OpenAI's skill evaluations](https://developers.openai.com/blog/eval-skills).
+[Research on repository context](https://arxiv.org/abs/2602.11988)
+motivates checking the cost of extra instructions. It evaluates context
+files, so it cannot establish a causal effect for this router.
+
 ## Adaptive routing checks, 2026-12-18
 
 The current entry selects specialists by the affected promise, uncertainty and

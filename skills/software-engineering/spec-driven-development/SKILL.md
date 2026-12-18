@@ -18,11 +18,14 @@ which it holds and the invariant that must survive changes of implementation.
 Use the smallest example where plausible interpretations disagree. Keep the
 product decision distinct from a convenient implementation detail.
 
-**Fictional example.** Pausing freezes the match clock. A defect lets the
-clock advance while the settings menu is open. If the agreed rule already
-covers this menu, use that example to verify the fix. If multiplayer must
-now keep running, settle which clock controls expiry. Amend the pause rule
-and demonstrate both outcomes. The size of the diff tells you neither answer.
+### Example 1 · Does the pause rule still apply?
+
+> **Existing contract** · Opening Settings freezes a solo match. A ticking
+> clock behind that menu is a defect. The existing promise already settles it.
+>
+> **Changed contract** · In a shared match the other players keep playing.
+> State which clock controls expiry. Show both the changed multiplayer outcome
+> and the unchanged solo outcome. A broader pause rule would change both.
 
 | Evidence | Decision |
 |---|---|
@@ -31,11 +34,13 @@ and demonstrate both outcomes. The size of the diff tells you neither answer.
 | Several outcomes remain defensible | Bound the change to settled behavior or expose the missing decision and its consequence. Preserve alternatives as open. |
 | Only implementation, layout or wording changes | Leave the behavioral contract alone unless a quality guarantee changes. |
 
-**Example.** A design system promises keyboard access to every primary action.
-A new color using an approved token only needs a rendered check of the
-affected states. Changing when the action is reachable alters the interaction
-contract. Update that promise and its keyboard example at the shared owner.
-Avoid a spec for each button.
+### Example 2 · Does a button need its own spec?
+
+> **Appearance** · A new approved color needs a rendered check of the affected states.
+>
+> **Behavior** · The design system promises keyboard access to every primary
+> action. Changing when an action is reachable affects that shared contract.
+> Update the promise and keyboard example at their existing owner.
 
 In analysis or review, return findings or proposed text only. A spec-only
 request ends with that spec. It grants no implementation or publication
@@ -52,21 +57,24 @@ the current file for later decisions, including decisions made in conversation.
 1. **Find the owner.** Search by feature, old names, IDs and behavior before
    adding a file. A copy edit, refactor or command change with unchanged
    product behavior usually needs no spec.
-2. **Backfill gaps within scope.** Derive missing or incomplete
-   specs from accepted decisions, existing contracts, real behavior, tests
-   and examples. Trace the decisive evidence. Mark inferred behavior as
+2. **Fill only a gap that affects this decision.** A routine fix that
+   restores a settled rule needs no backfill. For a relevant gap, use accepted
+   decisions, existing contracts, real behavior, tests and examples. Trace the decisive evidence. Mark inferred behavior as
    **Observed** until confirmed. A passing test can encode an old bug.
 3. **Settle the change before implementing it.** Write the user's latest
    authorized decision into the affected rule and acceptance example. Preserve
    scope, reason if known and a durable source or concise decision note.
+   For an extension, identify which consumers or inputs gain the new rule
+   and which keep the previous one. Preserve an explicit compatibility
+   promise when wording about the new path is ambiguous.
    Distinguish current behavior from the target while they differ. Surface
    conflicts with binding constraints. Ask only about unresolved choices
    that would change the outcome.
 4. **Prove the rule.** Trace the acceptance example to the cheapest reliable
    check, including the boundary or failure that could distinguish a wrong
    implementation. Name the evidence needed for external guarantees.
-5. **Reconcile on completion.** Update code, tests and affected links within
-   scope. Remove resolved questions and stale wording. Preserve the reason for
+5. **Reconcile only what changed.** For an amended promise, update affected
+   code, tests and links within scope. Remove resolved questions and stale wording. Preserve the reason for
    consequential changes through a decision reference or history. Keep pending
    delivery in its issue. In a review-only task, report the gap and proposed edit.
 

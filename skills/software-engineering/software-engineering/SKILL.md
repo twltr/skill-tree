@@ -43,8 +43,14 @@ Apply these questions even when a short edit needs no additional skill.
 - What could fail for whom? Check reach, severity and whether actual effects
   can be reversed. Pay particular attention to the project's defining
   scenarios, including quality under load or failure. A small edit can change one.
-- Is the intended behavior settled? Does the evidence still cover this version,
-  configuration and use? Which unknown would change the choice or the proof?
+- Which behavior changes and which nearby case must stay different?
+  When adding a variant, scope new rules to it unless the old contract also
+  changes. If an existing path could be affected, compare a nearby accepted
+  input and a rejected one against the original. Check the boundary the new
+  rule could accidentally move. Flag any ambiguity before claiming compatibility.
+- Does the reason for the current design still hold for this spec, workload
+  and environment? Reopen a choice when a changed assumption could defeat
+  the outcome, even if the request sounds like routine implementation.
 - Which owners must act in sequence? Reassess when a fact changes the answer.
   A resumed task first needs a state check.
 - Which new fact could change the decision or the check? When none is
@@ -73,7 +79,7 @@ a missing method or skip a required gate.
 | `all-or-nothing` | Carry an agreed replacement or model correction through its affected declarations, consumers, data and documentation, retiring the old implementation. Use when an authorized change supersedes an existing model, responsibility, contract or code path. |
 | `domain-modeling` | Clarify concepts, relationships and lifecycles when introducing or untangling domain terms or technical roles. Choose names from folders to variables that match actual behavior and wiring. Reuse settled vocabulary for routine edits. |
 | `engineering-documentation` | Maintain a repository's human quick start, agent instructions and technical guides. Verify commands and explain design or operational choices that span components or serve external users. |
-| `engineering-practices` | Choose between technical options when architecture, implementation, debugging, refactoring or review exposes a real trade-off. Compare the consequences for a concrete scenario, test the decisive assumption and preserve the reasons and verified pattern relationships. Reuse an established solution directly when it still meets the requirement. |
+| `engineering-practices` | Choose between technical options or revisit a language, framework, pattern or boundary when a new spec, workload or failure challenges an assumption. Compare keeping, adapting and replacing it against the same guarantee. Test the deciding assumption and preserve the reasons. |
 | `engineering-review` | Independently assess a change against requirements, affected consumers, test evidence, architecture, complexity and rendered UI. Use for code and PR reviews, substantial features or consequential risk. Choose a reviewer or a council based on the distinct checks needed. |
 | ↳ `improve-codebase-architecture` (via `engineering-review`) | Assess whether boundaries, names, interfaces and dependencies make a change understandable and safe to extend. Follow the affected path in review. For a requested architecture assessment, compare alternatives and prioritize evidence-backed improvements. |
 | ↳ `minmax-codebase` (via `engineering-review`) | Check whether the same guarantees need fewer states, dependencies, duplicate rules or failure paths. Use during a scoped review or for deliberate simplification. Only an authorized refactor changes the code. |
@@ -92,9 +98,11 @@ a missing method or skip a required gate.
   for a changed lasting promise, even a small one. A migration with unchanged
   behavior can need a plan and no new spec. Use `engineering-documentation`
   for explanations of the verified system.
-- **Decision vs research.** Choose `engineering-practices` for a real choice
-  between mechanisms. Use `state-of-the-art` when fresh evidence can change
-  an answer. Either can apply alone. A known local fix usually needs neither.
+- **Decision vs research.** Use `engineering-practices` for competing
+  mechanisms or a challenged design assumption. A new latency target may
+  reopen a runtime choice. A renamed setting rarely does. Use
+  `state-of-the-art` when fresh evidence could change the answer. Either
+  can apply alone.
   For changes to protected data exposure, trust boundaries or security controls,
   use `state-of-the-art` for the affected security check even when the solution is prescribed.
   Reuse verified evidence still applicable to the affected version and deployment.
@@ -117,6 +125,20 @@ a missing method or skip a required gate.
   complementary first opinions when consequences warrant a council. Bring
   the two lenses in directly only for a separately requested assessment
   or simplification. A review does not authorize implementation.
+
+## When the work reveals a problem
+
+- **Confirmed local defect** · During authorized implementation, fix a clear,
+  directly related defect within scope. Reproduce it, verify the correction
+  and say what changed. A review or investigation stays read-only.
+- **Unrelated or uncertain finding** · Report the affected path, consequence,
+  evidence and uncertainty. Severity determines urgency. It grants no extra
+  authority to edit, publish or file an external issue.
+- **The current approach endangers a guarantee** · Flag credible harm early.
+  Test the smallest alternative. For consequential contested choices, use
+  `engineering-review` to challenge the proposal independently where permitted.
+  Reuse that evidence. Before an unapproved migration or change to a product
+  promise, pause only the dependent work and ask for the decision that matters.
 
 ## What survives a handoff?
 

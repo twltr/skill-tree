@@ -18,12 +18,15 @@ When a real bug escapes, find the distinction the suite missed. Prefer
 sharpening an existing example if it can protect both outcomes. A bug
 history need not become a growing list of near-identical tests.
 
-**Example.** A payment of 30 arrives twice for an invoice of 100. In one
-replay case, expect one ledger entry and a balance of 70. Two entries reveal
-duplicate storage. A balance of 40 reveals double application. Drop a check
-that counts calls to a private helper. Keep a second case across a restart
-if the promise includes durable deduplication. An in-memory guard could pass
-the first case and lose the payment history on restart.
+### Example 1 · A payment of 30 arrives twice on an invoice of 100
+
+> **Keep** · One replay case checks one ledger entry and a balance of 70.
+> Two entries reveal duplicate storage. A balance of 40 reveals double application.
+>
+> **Cut** · Counting calls to a private helper adds no protection here.
+>
+> **Add only if promised** · Replay across a restart when deduplication
+> must outlive the process. A memory-only guard could pass the first case.
 
 ## Find the unit and its boundaries
 
@@ -44,6 +47,19 @@ the first case and lose the payment history on restart.
    A double must preserve the relevant distinctions, such as a missing record,
    an empty result and an unavailable service. Resolve unclear requirements
    before encoding them.
+
+### Example 2 · Can an extension silently accept an invalid record?
+
+> **Compatibility claim** · A new input path shares normalization with an
+> existing importer. Compare a previously accepted case and the nearest
+> rejected case when the change could erase that distinction.
+>
+> **Observable check** · A missing required value must still fail. A successful
+> response with the incomplete record silently dropped is a different result.
+
+Use the current contract to judge intentional changes. Historical behavior
+alone cannot turn an old bug into a requirement. Keep a regression case only
+when it protects a distinct promise.
 
 ## Decide what stays
 
@@ -89,8 +105,9 @@ refactor. For an audit or a design request, give the decisions without editing.
 
 Run the affected cases and necessary integration checks after edits. For each
 removed group, name the surviving evidence or explain why no replacement is
-needed. For significant cuts, compare both suites against the same known
-failures. Restore any lost protection for a live requirement. State what
+needed. When an authorized reduction could remove distinct protection,
+compare the affected checks before and after against the same known failures.
+Restore any lost protection for a live requirement. State what
 remains unverified.
 
 For a suite reduction or a test budget question, use the

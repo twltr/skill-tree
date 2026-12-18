@@ -71,3 +71,25 @@ The two prioritization questions draw on the [SEI ATAM utility tree](https://www
 The stopping question adapts [value of information for research decisions](https://www.valueinhealthjournal.com/article/S1098-3015%2820%2930027-9/fulltext)
 qualitatively from decision analysis. This is a local engineering heuristic.
 It requires neither a formal ATAM workshop nor a numerical value estimate.
+
+## Reassessing decisions, 2026-12-18
+
+The current question index separates product goals, operating conditions,
+architecture, stack, reuse, data and communication. The game and field recorder
+are authored scenarios. The language example draws on
+[Discord's account of Read States](https://discord.com/blog/why-discord-is-switching-from-go-to-rust).
+The module example draws on [Shopify's account of its monolith](https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity).
+Both describe historical workloads. The proposed owner message is illustrative.
+
+[Nygard](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
+informs supersession of existing decision records. [Fowler](https://martinfowler.com/bliki/MonolithFirst.html)
+and [Tilkov](https://martinfowler.com/articles/dont-start-monolith.html)
+disagree on starting architecture. [Harvested Platform](https://martinfowler.com/bliki/HarvestedPlatform.html)
+informs the question of when to generalize an internal framework. These are
+practitioner perspectives. Standards, product documentation and measurement
+guides linked in the individual references support narrower questions.
+
+The selective entry draws on [SkillsBench v4](https://arxiv.org/abs/2602.12670v4)
+and [OpenAI's skill guidance](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
+The benchmark studies curated skills across other tasks. It establishes no
+optimal count of references or effectiveness for this collection.

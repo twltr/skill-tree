@@ -15,10 +15,14 @@ before relying on its guarantees.
 | A credential or other protected value | Establish the authorized consumer, protected source and lifecycle. Configuration may reference the value. Keep real secrets out of tracked examples. |
 | A business identity, operation input, migration selection or test case | Use the corresponding record, invocation, migration or fixture. A settings file can become an accidental second database. |
 
-For example, “move these orders” gives no reason to put order IDs in YAML.
-A one-off selection belongs to the invocation, imported identities to the
-data records and fixed test IDs to fixtures. A routing identifier that varies by
-environment may belong in configuration.
+### Example 1 · Where does the order ID belong?
+
+> **One migration** · Pass the selected order IDs to the invocation.
+> Keep imported identities in their records and fixed test IDs in fixtures.
+>
+> **Every deployment** · A routing identifier that varies by environment
+> may belong in configuration. Reusing the same type does not imply the
+> same owner.
 
 ## How does a change take effect?
 
