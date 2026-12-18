@@ -1,6 +1,6 @@
 ---
 name: engineering-practices
-description: Choose between technical options or revisit a language, framework, pattern or boundary when a new spec, workload or failure challenges an assumption. Compare keeping, adapting and replacing it against the same guarantee. Test the deciding assumption and preserve the reasons.
+description: Choose or revisit a language, framework, pattern or boundary when a spec, workload or failure challenges a design. Use when one rule is scattered or one fault breaks unrelated work. Compare keeping, adapting and replacing the mechanism against the same guarantee. Test the deciding assumption and preserve the reasons.
 metadata:
   short-description: "Leaf: Choose and revisit technical decisions as requirements change"
   skill-type: leaf
@@ -48,6 +48,14 @@ settle that choice before assuming a server exists.
 | **Invest where uncertainty matters** | Which measurement, contract or bounded experiment could change the choice or the proof? End optional research when another answer would no longer justify its cost. |
 | **Verify the consequential failure** | What would defeat the purpose even when the ordinary case passes? Exercise it. Required checks survive the end of research. |
 | **Preserve consequential reasoning** | Where would a future maintainer accidentally undo this? Leave the reason there and identify what would reopen the choice. |
+
+### Change locality and fault containment
+
+**Where would you change the rule, and what else would fail if it broke?**
+When one decision is scattered or one failure spreads, compare rearranging
+the existing logic with introducing a pattern. Check the next change and
+a failing neighbor separately. [Choose a mechanism](references/change-locality.md)
+when the boundary is unclear.
 
 ## When an existing choice stops fitting
 
@@ -115,6 +123,7 @@ Each row is an independent starting point. A routine edit needs no survey or sco
 | Which latency, throughput, reliability or cost limit binds? | [Workload and measurement](references/runtime-and-performance.md#which-limit-binds) |
 | Can replicas meet the load? Would separate services buy isolation or independence? | [Architecture and scale](references/architecture.md#which-unit-must-scale-or-deploy) |
 | Which responsibility, public interface or module should own the next change? | [Boundaries and ownership](references/architecture.md#where-should-the-boundary-go) |
+| Would an Observer, factory, state machine or store make one change local? What would still fail together? | [Change locality and fault containment](references/change-locality.md#which-mechanism-buys-the-boundary) |
 | Can the current language express the guarantees and run on the target? | [Language and runtime](references/stack.md#language-and-runtime) |
 | Which framework, dependency or supported release fits the lifecycle? | [Framework and ecosystem](references/stack.md#framework-and-ecosystem) |
 | Should we buy, adopt, extend, build or extract a domain framework? | [Capability and reuse](references/build-or-adopt.md) |

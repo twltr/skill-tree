@@ -112,3 +112,7 @@ The PR-review gap of the first round no longer appears, and the domain catches
 every request without the six remaining leaves competing, so they became
 explicit-only. The one pack miss was a typo fix whose agent searched the code
 before reading the pack.
+
+The 2026-12-18 update routes scattered rules and failures that cross
+responsibilities to a focused decision check. The module layout and the
+runtime behavior require separate evidence.

@@ -59,3 +59,7 @@ Its specific internal directories are not a framework requirement.
 The export and scheduling exercises are original examples developed from
 local design trials. They illustrate extension choices and hypothetical
 failures. They are separate from the four inspected upstream codebases.
+
+The 2026-12-18 monitoring example now distinguishes locating a rule in a
+module from containing its failures during execution. The provider and
+credential scenarios are illustrative and define no universal retry policy.

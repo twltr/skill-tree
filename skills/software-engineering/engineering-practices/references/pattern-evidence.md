@@ -29,6 +29,9 @@ or its consumers change.
 
 ## Which pattern fits the code?
 
+For a proposed rearrangement, first [test the change and failure boundaries](change-locality.md).
+Use the mapping below to check a pattern the system actually implements.
+
 Inspect existing and newly introduced relationships during ordinary work.
 Follow the actual dependency, registration or transition path. Compare
 translation behind a domain interface with Adapter or Gateway. To distinguish

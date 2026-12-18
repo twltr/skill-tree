@@ -93,3 +93,17 @@ The selective entry draws on [SkillsBench v4](https://arxiv.org/abs/2602.12670v4
 and [OpenAI's skill guidance](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
 The benchmark studies curated skills across other tasks. It establishes no
 optimal count of references or effectiveness for this collection.
+
+## Change locality and fault containment, 2026-12-18
+
+The [decision guide](references/change-locality.md) combines the owner's
+request to group logic with Parnas's information hiding and evidence on
+co-change. The scoreboard and recorder are original examples. The linked
+pattern definitions and runtime contracts inform the alternatives. No
+pattern or directory structure by itself establishes failure isolation.
+The two checks are a local design method, not a validated defect metric.
+
+The [Node.js event contract](https://nodejs.org/api/events.html#asynchronous-vs-synchronous)
+illustrates synchronous dispatch. The older [Java Observable contract](https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Observable.html)
+leaves ordering unspecified. These differences are reasons to inspect the
+actual delivery mechanism before drawing conclusions from a pattern name.

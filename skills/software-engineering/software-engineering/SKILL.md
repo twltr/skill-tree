@@ -79,7 +79,7 @@ a missing method or skip a required gate.
 | `all-or-nothing` | Carry an agreed replacement or model correction through its affected declarations, consumers, data and documentation, retiring the old implementation. Use when an authorized change supersedes an existing model, responsibility, contract or code path. |
 | `domain-modeling` | Clarify concepts, relationships and lifecycles when introducing or untangling domain terms or technical roles. Choose names from folders to variables that match actual behavior and wiring. Reuse settled vocabulary for routine edits. |
 | `engineering-documentation` | Maintain a repository's human quick start, agent instructions and technical guides. Verify commands and explain design or operational choices that span components or serve external users. |
-| `engineering-practices` | Choose between technical options or revisit a language, framework, pattern or boundary when a new spec, workload or failure challenges an assumption. Compare keeping, adapting and replacing it against the same guarantee. Test the deciding assumption and preserve the reasons. |
+| `engineering-practices` | Choose or revisit a language, framework, pattern or boundary when a spec, workload or failure challenges a design. Use when one rule is scattered or one fault breaks unrelated work. Compare keeping, adapting and replacing the mechanism against the same guarantee. Test the deciding assumption and preserve the reasons. |
 | `engineering-review` | Independently assess a change against requirements, affected consumers, test evidence, architecture, complexity and rendered UI. Use for code and PR reviews, substantial features or consequential risk. Choose a reviewer or a council based on the distinct checks needed. |
 | ↳ `improve-codebase-architecture` (via `engineering-review`) | Assess whether boundaries, names, interfaces and dependencies make a change understandable and safe to extend. Follow the affected path in review. For a requested architecture assessment, compare alternatives and prioritize evidence-backed improvements. |
 | ↳ `minmax-codebase` (via `engineering-review`) | Check whether the same guarantees need fewer states, dependencies, duplicate rules or failure paths. Use during a scoped review or for deliberate simplification. Only an authorized refactor changes the code. |
@@ -99,8 +99,10 @@ a missing method or skip a required gate.
   behavior can need a plan and no new spec. Use `engineering-documentation`
   for explanations of the verified system.
 - **Decision vs research.** Use `engineering-practices` for competing
-  mechanisms or a challenged design assumption. A new latency target may
-  reopen a runtime choice. A renamed setting rarely does. Use
+  mechanisms, a challenged assumption, a scattered rule or a failure that
+  crosses responsibilities. Ask where the rule changes and what must keep
+  working. A new latency target may reopen a runtime choice. A renamed
+  setting rarely does. Use
   `state-of-the-art` when fresh evidence could change the answer. Either
   can apply alone.
   For changes to protected data exposure, trust boundaries or security controls,

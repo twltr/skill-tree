@@ -295,12 +295,21 @@ moves; a behavior change is its own decision.
 
 ## Patterns serve the architecture
 
-Use established patterns when they reduce places to look, centralize enforcement
-or make evolution safer: a state machine, registry, factory, adapter,
-repository, event log, outbox or process manager can each earn a place. A
-pattern that adds a layer without reducing the search or error surface is
-decoration. Bounded contexts, ports, events and invariants matter through the
-boundaries they express; do not rename a system after a methodology.
+Group the logic that enforces one promise. Put independent choices behind
+named operations. Keep the shared mechanism where its callers can find it.
+Trace both the next edit and the path an error takes. A directory can make
+the first obvious while doing nothing to contain the second.
+
+> **Example · A probe fails and every check disappears.** Start in
+> `monitoring/pipeline/run.py` for the rule that ends the run. Start inside
+> `stages/website/` for an HTTP mapping error. A new provider should change
+> its own stage and registration, leaving its peers alone.
+
+If providers may fail independently, simulate one unavailable provider.
+Check that its result stays unknown and its peers still report. If the run
+depends on one common credential, failure there may correctly stop every
+stage. Keep that decision explicit in the pipeline. Separate directories
+cannot isolate work that still shares an exhausted connection pool.
 
 Consequential language, framework, provider, security, persistence, protocol or
 runtime choices are decisions of their own, not a by-product of the layout.
