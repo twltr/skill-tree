@@ -83,10 +83,13 @@ side. The backlog cost 14.7 versus 18.8 seconds and the lookup 9.3 versus
 11.9 seconds, A then D. D describes the outcome and current data limits
 without specifying a future CSV schema.
 
-**Decision.** Keep the planning comparison on the branch. A repeated
-independent design and acceptance check can be costly. Test new decisions
-with realistic downstream rework and long-lived handoffs before promoting
-a global default. Do not optimize the wording for this one codec.
+**Adoption decision, 18 December 2026.** Adopt D. The owner accepts extra
+planning time for a chance to prevent expensive downstream rework. The
+codec remains a case of high cost with little demonstrated gain. Leave
+the current wording in place. Further tuning of extra rounds and proof of
+first-pass independence are deferred. To test total savings later, compare
+planning, implementation, review, rework and final polish through the same
+verified outcome. These trials measured planning only.
 
 ## What we measured
 
