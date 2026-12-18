@@ -7,6 +7,8 @@ licenses and provenance — that works on its own, and the collection defines ho
 the skills route to each other so an agent loads only what a task needs.
 
 - Find a skill, its type and its provenance in [SKILLS.md](SKILLS.md).
+- See [how we decide what belongs here](#what-earns-a-place-in-the-tree)
+  and [the research and local comparisons behind those choices](research/README.md).
 - Read [AGENTS.md](AGENTS.md) before changing anything in this repository.
 - The authoring method for new skills, including the full rules summarized
   below, is [Skill Issue](skills/core/skill-issue/SKILL.md) and its
@@ -26,9 +28,10 @@ down that tree and nowhere else.
 
 ### Why trees
 
-- **Routing saves context.** Only the roots and the core skills compete for
-  selection. A coding request loads the Software Engineering root and the
-  branch it needs, not every skill whose description mentions code.
+- **Routing can save context.** Only the roots and core skills compete for
+  implicit selection. The engineering root exposes each method's selection
+  cues so the agent can choose which full instructions to read. Whether the
+  extra lookup pays for itself depends on the client and the task.
 - **Flows define order and roles.** Multi-step work — especially with several
   agents — needs one place that says what happens in which order and who does
   it. The orchestrating agent follows the flow; delegates take single branches.
@@ -39,6 +42,40 @@ The alternative this replaced was a mesh: in November 2026 the 30 skills formed 
 mutually referencing pairs, the three most important engineering methods were loaded in
 none of 20 realistic coding requests in a trigger test, and a small task could
 pull in half the collection.
+
+### What earns a place in the tree?
+
+**What would a capable agent miss without this skill?** Start with a task
+where that omission matters. Try the smallest intervention first.
+An import can pass every ordinary test while
+silently discarding a malformed record. A reminder to replay inputs that
+used to fail earns its place if it catches that loss. “Be thorough” gives
+the agent no way to tell when it has done enough.
+
+These are design guidelines for maintainers. Use the ones that bear on
+the change. The [research notes](research/README.md) separate measurements,
+field experience and our own judgments.
+
+| Guideline | When editing this collection |
+|---|---|
+| **Make selection cheap** | Describe the decision, the signal to act and a nearby case that belongs elsewhere. Check what the agent actually sees. A menu entry proves discovery alone. |
+| **Keep the first useful step close** | Put the decisive question, one worked example and a stopping point in the entry. Move specialized evidence behind a link that says when to open it. Keep detail that changes a decision. |
+| **Give each method a distinct job** | Add another skill when it supplies a missing decision, capability or check. Let the router choose it. A useful pair may be worth loading together. A universal skill count would miss that distinction. |
+| **Leave room for a simpler answer** | Show a case where the familiar pattern loses. Preserve a direct path for small work. Make clear what evidence would justify more process or a different design. |
+| **Shape what gets copied** | When a mistake recurs, inspect the example, default or instruction that taught it. Fix that source. Retire a workaround once its reason has gone. Keep the hard case that caught the error. |
+| **Compare the outcome and the cost** | Try the same input with the previous version and a new case it has never seen. Check guarantees, scope and the next edit, then compare time, tokens and extra reviewers. A higher invocation count alone earns no credit. |
+
+**Example · Steering a codebase over time.** The [bonsai analogy](research/README.md#the-bonsai-analogy)
+suggests guiding what grows, pruning competing paths and removing temporary
+support once it has served its purpose. A new keyboard shortcut in a
+timeline editor should move a clip with one undo step. [Engineering Practices](skills/software-engineering/engineering-practices/SKILL.md#evolutionary-design)
+chooses the path future tools should follow.
+[Improve Codebase Architecture](skills/software-engineering/improve-codebase-architecture/SKILL.md#assess-where-the-design-is-heading)
+checks whether the examples and dependencies actually lead there.
+[MinMax Codebase](skills/software-engineering/minmax-codebase/SKILL.md#prune-what-the-next-change-would-copy)
+identifies a duplicate writer that can go and an old macro entry point that
+must stay. These are complementary questions. This example adds no required
+sequence, cleanup permission or automatic loading.
 
 ### Five types
 
@@ -240,6 +277,7 @@ skills/software-engineering/   Software Engineering, its flow, parent and leaves
 skills/design/                 Design, its leaves and the Design Review parent
 skills/extras/                 Manually selected skills outside every tree
 figures/                       Editable SVG maps of the collection, light and dark
+research/                      Evidence for maintainers, outside installed skill packages
 archive/                       Complete previous package snapshots (ZIP + manifest)
 ```
 

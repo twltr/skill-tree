@@ -19,34 +19,33 @@ trace one affected entry through its ownership, dependencies and failure
 behavior. Can the next variant use the same contract without modifying its
 peers? Can the next operation be found without searching a catch-all file?
 Check actual dependencies. A single file in a meaningful module is fine.
-Compare the smallest sound alternative. Return only evidence, consequences
-and any concrete correction, then stop. The broader investigation,
-delegation and planning below require a separate request.
+Look at the example a developer would copy. Would repeating this change
+spread a rule or bypass its owner? Compare the smallest sound alternative.
+Return only evidence, consequences and any concrete correction, then stop.
+The broader investigation, delegation and planning below require a separate request.
 
-## A worked assessment
+## Assess where the design is heading
 
-Fictional request: reassess a growing operations backend made from several scripts.
+Compare the intended direction with what recent changes actually made easy.
+Look at a second caller, a repeated workaround or a completed migration.
+Use the spec, decision history and real dependencies to distinguish drift
+from a legitimate exception. If history is missing, label the trend a hypothesis.
 
-```text
-Broad question: Does the current language/runtime fit its lifespan, workload,
-maintenance team and operating environment?
-Evidence: actual deployment constraints, recurring defects, ownership, supported
-SDKs and the costs of both staying and migrating.
+> **Example · A growing scheduling backend**
+>
+> Both the dispatch UI and a nightly import now check shift overlaps.
+> The integration guide tells new partners to copy the import script.
+> A third caller would copy the overlap check again.
 
-Next: compare system shape and communication; then domain meanings and lifecycle
-owners; then public interfaces; finally module names and file organization.
+| Question | Assessment |
+|---|---|
+| What should get easier? | Add an input channel without reimplementing overlap rules. Keep parsing and error reporting local to each channel. |
+| Which change would steer growth? | Let the booking operation enforce overlap and show it in the guide. Another script or a new runtime would leave the repeated decision in place. |
+| What would prove progress? | Trace a proposed partner request to `schedule/booking`. A change to the overlap rule should have one owner. Verify that every channel rejects a conflicting booking and accepts adjacent shifts where the spec permits them. |
+| What would change the advice? | A simulation may intentionally show conflicts without booking anything. If it needs a read-only query, forcing it through the write path would be a defect. |
 
-Recommendation: first consolidate the duplicated scheduling policy at one owner.
-Do not propose a language rewrite just because the scripts are untidy. A rewrite
-needs evidence that the target improves the problem enough to pay its migration cost.
-
-Handoff: one verifiable roadmap outcome, its accepted decisions, actual blockers,
-checks and cleanup. Add an issue only when a remote tracker is part of the workflow.
-```
-
-The conclusion can be a full language change when the evidence supports it. It
-can equally be a smaller correction or retaining the current system. Do not
-predetermine the answer from the review's name.
+Recommend the first useful correction, its owner and the evidence to revisit
+when the next caller arrives. Broader changes need evidence of their own.
 
 ## 1. Establish the assessment boundary
 

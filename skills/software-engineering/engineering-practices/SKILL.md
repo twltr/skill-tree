@@ -40,6 +40,21 @@ Include user experience, performance, resources, ease of change, failure
 impact and the cost of switching where they matter. Keep a proven design
 when the gain would not justify the move.
 
+**Guide the next change.** When a feature sets a precedent, ask what the
+next contributor will copy. Which change should become routine? Which
+shortcut should become harder to repeat? Make the preferred route easier
+to find and use in the code you touch. Revisit it when another variant
+arrives, a workaround recurs or a migration ends.
+
+> **Example** · Dragging a clip and nudging it with a key should each undo
+> in one step. Let both commit through `timeline/edits/move`. Keep pointer
+> previews local so one drag leaves one history entry. Would someone adding
+> “snap to beat” find that path and get undo for free?
+
+Use an existing check or example to preserve the direction where useful.
+Keep unrelated cleanup out of scope. See [how to steer a change over time](references/evolutionary-design.md#guide-growth-over-time)
+if the current example is leading new work astray.
+
 **Before opening a reference**, identify the decision and the observation
 that would change it. Follow the [question index](#which-question-is-still-open)
 only for an unresolved part. Skip the rest.

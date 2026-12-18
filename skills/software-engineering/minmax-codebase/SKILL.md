@@ -28,14 +28,36 @@ maintenance cost. Name the behavior that must survive a simpler alternative.
 Return a substantiated finding or no finding, then stop. Deletion, migration,
 implementation and workboard updates require separate authority.
 
-## A concrete gain
+## Prune what the next change would copy
 
-Fictional before: an HTTP endpoint and an import worker separately enforce the
-same invoice-payment rule. An authorized refactor puts that rule at the invoice
-capability's command boundary; each entrypoint keeps its transport concerns.
-A payable invoice still accepts payment, and a void invoice still rejects it
-without changing the ledger. Preserve evidence of both outcomes through the
-affected paths. The improvement is one enforcement owner, not fewer lines.
+Start where a second workaround appears or a migration finishes. Identify
+the path future callers should use and the guarantee it provides. Look for
+the example, export, registration or default that still directs people to
+the old path. An obsolete subsystem may be worth removing in full. An
+adapter with one live consumer may still be essential.
+
+**Keep a working route for existing consumers.** Stored identifiers, job
+payloads and external callers can outlive every reference in the repository.
+Preserve the promised result for each supported entry point. Forward an
+old name to the current implementation only if their contracts agree.
+Otherwise keep the necessary translation or versioned behavior. Replay
+an unchanged original input through the real loader. Rewriting the fixture
+to use the new path would hide a break.
+
+> **Example · Paying an invoice**
+>
+> HTTP and import each decide whether a void invoice can be paid. A new
+> partner integration copies the HTTP check. The next policy change would
+> now need three edits.
+
+| Decision | Evidence |
+|---|---|
+| **Keep** the transport adapters | HTTP responses, rejected input rows and partner retries have different contracts. |
+| **Consolidate** the payment decision at the invoice command | Every entry can pay an eligible invoice. A void invoice leaves the ledger untouched through each path. |
+| **Retire** the superseded policy copies and stale sample | Verify all entry points use the command. Following the updated sample should require no local copy of the rule. |
+
+Stop when the authorized gain is proved. A smaller diff can leave the
+original maintenance burden intact. A larger deletion can lose a guarantee.
 
 ## Define the Min-Max gain
 

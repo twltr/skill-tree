@@ -27,3 +27,9 @@ The bounded review entry evaluates only the affected architecture and ends
 with findings. Broad assessment and planning keep their own authorization.
 The local extension check follows the next operation or variant through
 actual dependencies, including a module with one file.
+
+## 2026-12-18 design direction
+
+The scheduling assessment and the check for what a future contributor
+would copy are local additions. They distinguish evidence of repeated
+architectural drift from a legitimate exception in a single change.

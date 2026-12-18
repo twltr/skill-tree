@@ -37,6 +37,34 @@ new public API, process, framework or separate test suite by default.
    arrangement when the gain is too small to justify moving. Stop once more
    exploration is unlikely to change the decision. Verify the outcome.
 
+## Guide growth over time
+
+A bonsai grower guides a living branch, prunes competing growth and removes
+the wire once it has served its purpose. In software, the direction comes
+from a product promise and the way the system actually changes. A pattern
+is useful while it makes that direction easier to follow.
+
+### Example · One undo per edit in a timeline
+
+> A drag previews dozens of positions. A keyboard nudge goes straight to
+> its destination. Both commit one move. Undo must restore the exact
+> previous position. Cancelling a drag must leave history untouched.
+
+| Moment | What guides the next contributor | What would expose drift |
+|---|---|---|
+| Add keyboard movement | Keep the gesture in `timeline/input/`. Put the final position change and its history entry together in `timeline/edits/move`. Show that call in the simplest working example. | Would copying the example bypass undo or require a second history writer? |
+| Add snapping | Calculate the destination in the snapping code. Pass the result through the same move operation. Let its existing contract do the work. | Snap, then undo once. Is the clip back at the position before the snap? |
+| Retire the old drag writer | Check shortcuts, plug-ins and persisted macros. When authorized, remove the redundant write and its registration once the last consumer moves. Keep a required public adapter. | Replay an old macro. Check one committed move, one undo and no history entry on cancel. |
+| Remove temporary support | During the migration a temporary check compared the two writers. Once the old writer is retired, remove the comparison and its flag. | Keep an independent check of the undo guarantee. Would a new writer that skips history still fail it? |
+| Introduce collaborative editing | Reopen the assumption that one local history owns every change. | Can undoing my move erase another person's edit? Settle ownership before extending the old mechanism. |
+
+If a bypass keeps coming back, find out why. A caller may lack an operation
+it needs, the best example may still show the old path, or the boundary may
+be wrong. Fix the cause within scope. When an important dependency keeps
+creeping back, an existing boundary check can reject new violations while
+the agreed migration retires old ones. Reassess the check when the contract
+changes. A new directory, rule or recurring cleanup job needs its own reason.
+
 ## Example 1 · A waveform that lies at a cut
 
 > A multitrack editor draws a waveform for a visible time range. It must

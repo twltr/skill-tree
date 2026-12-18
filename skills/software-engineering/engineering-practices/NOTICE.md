@@ -134,3 +134,12 @@ design priorities. They do not claim a standard taxonomy. The channel
 figures in the entry come from the cited maintenance experiment. The
 suggested default assembly is a design hypothesis. No study result is
 claimed for it.
+
+## Guiding the next change, 2026-12-18
+
+The timeline and editing scenarios are original. The owner's bonsai analogy
+and [Rody Davis's account of reviewing agent changes](https://cloud.google.com/blog/topics/developers-practitioners/agent-factory-recap-100x-engineering-with-ai-agents-in-google-antigravity-20?hl=en)
+inform the emphasis on a visible path for future work. The idea of checking
+new boundary violations during a migration is illustrated by
+[ArchUnit's freezing mechanism](https://www.archunit.org/userguide/html/000_Index.html#_freezing_arch_rules).
+These are options to evaluate in the project.
