@@ -120,3 +120,9 @@ scenarios and architecture search informs distinct parts of this method.
 the source catalogs, practitioner survey, source analysis, maintenance
 experiment, replication and systematic review. Its selection questions
 are original. The examples describe trade-offs, not universal rankings.
+
+The [decision council](references/decision-council.md) adapts the existing
+agent questioning method to one unresolved engineering decision. Three
+independent challenges are the owner's preferred working method. No claim
+is made that three reviewers are empirically optimal. The ticket scenario
+is an original example with explicitly limited information at the gates.

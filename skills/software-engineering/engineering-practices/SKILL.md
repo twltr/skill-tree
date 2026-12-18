@@ -1,6 +1,6 @@
 ---
 name: engineering-practices
-description: Choose how to arrange logic, state and work to meet product guarantees. Revisit architecture, languages, frameworks or patterns when requirements, load, scattered rules or cascading failures challenge the design. Compare keeping, adapting and replacing it on the same scenarios. Preserve the reasons.
+description: Choose how to arrange logic, state and work to meet product guarantees. Revisit architecture, languages, frameworks or patterns when requirements, load, scattered rules or cascading failures challenge the design. Test competing options on the same scenarios. Challenge conflicting specs and major replacements before committing.
 metadata:
   short-description: "Leaf: Choose and revisit technical decisions as requirements change"
   skill-type: leaf
@@ -85,10 +85,13 @@ would solve. An ordinary local edit needs no design exercise.
 | Plausible mismatch with missing evidence | Run the smallest permitted check that separates the explanations. State what remains unknown. |
 | Major replacement, irreversible data change or new commitment outside the agreed scope | Pause the dependent step. Show the evidence, best alternative, migration cost and reversible trial. Ask for the specific decision needed. Continue independent work. |
 
-For a consequential contested proposal, seek an independent challenge when
-available and permitted. Ask what could make the present solution win. Report
-actual findings and disagreement. A review supplies evidence, never authority
-to expand the assignment.
+**Before choosing between incompatible active specs or proposing to displace
+a major accepted mechanism**, check authority, scope and explicit supersession.
+For a real unresolved conflict or consequential replacement, the lead runs
+[a three-agent decision council](references/decision-council.md) when permitted.
+Challenge the contract, the strongest local adaptation and the replacement.
+A delegate flags the decision to its lead. Routine fixes stay direct. No vote
+authorizes changing an established promise.
 
 ### Example 2 · Is a different language worth the migration?
 

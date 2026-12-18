@@ -14,3 +14,6 @@ written. No upstream template or tooling is required.
 The 2026-12-18 revision distinguishes the changed path from adjacent consumers
 that retain their contract. The two opening examples and scope guidance are
 local work. Missing history elsewhere does not require a repository-wide audit.
+
+The 2026-12-18 revision compares the scope and authority of overlapping
+promises before an edit. Chronology alone cannot establish supersession.

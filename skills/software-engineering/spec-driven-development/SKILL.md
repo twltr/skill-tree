@@ -34,6 +34,14 @@ product decision distinct from a convenient implementation detail.
 | Several outcomes remain defensible | Bound the change to settled behavior or expose the missing decision and its consequence. Preserve alternatives as open. |
 | Only implementation, layout or wording changes | Leave the behavioral contract alone unless a quality guarantee changes. |
 
+**Two specs disagree.** Compare their owners, authority, scope, conditions
+and any explicit supersession. Give one input for which they require
+incompatible outcomes. A higher number or newer date alone settles nothing.
+If both still apply, retain both rules and surface the conflict to the lead
+before editing either one. State the smallest choice needed, who would lose
+which guarantee and which acceptance case would change. Continue independent
+work. A confirmed scope distinction can preserve both rules.
+
 ### Example 2 · Does a button need its own spec?
 
 > **Appearance** · A new approved color needs a rendered check of the affected states.

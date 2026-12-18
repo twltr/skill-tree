@@ -79,7 +79,7 @@ a missing method or skip a required gate.
 | `all-or-nothing` | Carry an agreed replacement or model correction through its affected declarations, consumers, data and documentation, retiring the old implementation. Use when an authorized change supersedes an existing model, responsibility, contract or code path. |
 | `domain-modeling` | Clarify concepts, relationships and lifecycles when introducing or untangling domain terms or technical roles. Choose names from folders to variables that match actual behavior and wiring. Reuse settled vocabulary for routine edits. |
 | `engineering-documentation` | Maintain a repository's human quick start, agent instructions and technical guides. Verify commands and explain design or operational choices that span components or serve external users. |
-| `engineering-practices` | Choose how to arrange logic, state and work to meet product guarantees. Revisit architecture, languages, frameworks or patterns when requirements, load, scattered rules or cascading failures challenge the design. Compare keeping, adapting and replacing it on the same scenarios. Preserve the reasons. |
+| `engineering-practices` | Choose how to arrange logic, state and work to meet product guarantees. Revisit architecture, languages, frameworks or patterns when requirements, load, scattered rules or cascading failures challenge the design. Test competing options on the same scenarios. Challenge conflicting specs and major replacements before committing. |
 | `engineering-review` | Independently assess a change against requirements, affected consumers, test evidence, architecture, complexity and rendered UI. Use for code and PR reviews, substantial features or consequential risk. Choose a reviewer or a council based on the distinct checks needed. |
 | ↳ `improve-codebase-architecture` (via `engineering-review`) | Assess whether boundaries, names, interfaces and dependencies make a change understandable and safe to extend. Follow the affected path in review. For a requested architecture assessment, compare alternatives and prioritize evidence-backed improvements. |
 | ↳ `minmax-codebase` (via `engineering-review`) | Check whether the same guarantees need fewer states, dependencies, duplicate rules or failure paths. Use during a scoped review or for deliberate simplification. Only an authorized refactor changes the code. |
@@ -137,11 +137,14 @@ a missing method or skip a required gate.
 - **Unrelated or uncertain finding** · Report the affected path, consequence,
   evidence and uncertainty. Severity determines urgency. It grants no extra
   authority to edit, publish or file an external issue.
-- **The current approach endangers a guarantee** · Flag credible harm early.
-  Test the smallest alternative. For consequential contested choices, use
-  `engineering-review` to challenge the proposal independently where permitted.
-  Reuse that evidence. Before an unapproved migration or change to a product
-  promise, pause only the dependent work and ask for the decision that matters.
+- **Competing specs or a major replacement** · Check the active owner,
+  scope and any explicit successor first. For incompatible live promises
+  or a serious proposal to overturn an established mechanism, the lead
+  uses `engineering-practices` and its three-agent decision council before
+  choosing. Use Puppeteer for delegation when available and permitted.
+  Verify the objections. Implement within existing authority. Ask before
+  displacing a commitment the user has not authorized changing. Continue
+  independent work. Review the resulting implementation separately as needed.
 
 ## What survives a handoff?
 
@@ -169,8 +172,9 @@ why a shortcut would miss an important risk. Never require a cue to act.
 Use **Puppeteer** for useful, permitted delegation. Pass each implementer,
 reviewer or documenter the relevant methods, scope, contract, revision and
 required evidence. A delegate returns results to the lead without restarting
-coordination. For unresolved design work you may suggest `grilling` or
-`grilling-with-agents`. Only a person starts either method.
+coordination. For a broader design interview you may suggest `grilling` or
+`grilling-with-agents`. Only a person starts either full method. Reuse an
+existing decision round when it already covers the same question.
 
 Check the affected behavior and meaningful failure, including rendered UI
 when relevant. If evidence overturns an assumption, correct the affected
