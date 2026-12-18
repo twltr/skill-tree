@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Assess an existing system from language and architecture choices down to interfaces, domain names, modules and files. Research alternatives, prioritize evidence-backed improvements and turn accepted recommendations into a coordinated plan.
+description: Assess whether boundaries, names, interfaces and dependencies make a change understandable and safe to extend. Follow the affected path in review. For a requested architecture assessment, compare alternatives and prioritize evidence-backed improvements.
 metadata:
   skill-type: leaf
   skill-tree: software-engineering
@@ -13,6 +13,12 @@ metadata:
 Reassess an existing system deliberately, from broad choices to local structure.
 Produce a grounded recommendation and executable planning handoff. An assessment
 does not by itself authorize a rewrite, language migration or product implementation.
+
+**Bounded review.** When assigned a change for independent assessment,
+trace one affected entry through its ownership, dependencies and failure
+behavior. Compare the smallest sound alternative. Return only evidence,
+consequences and any concrete correction, then stop. The broader investigation,
+delegation and planning below require a separate request.
 
 ## A worked assessment
 
@@ -121,6 +127,6 @@ finishing the migration.
 Return the assessment, recommendation, actual planning artifacts and open gates.
 This skill does not apply itself during ordinary development; its native metadata
 keeps direct selection explicit. A targeted request for architecture reassessment
-is the intentional entry, not a consequence of encountering an unfamiliar codebase.
+opens the full method. A bounded review uses only the scope described above.
 
 Source influences are recorded in [NOTICE.md](NOTICE.md).

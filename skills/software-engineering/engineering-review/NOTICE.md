@@ -36,3 +36,11 @@ so their license file is not included. Not adopted: their fixed agent roster and
 model assignments, the 0-100 confidence score with a reporting threshold, the
 restriction to guideline-file and obvious-bug issues, a "strengths" section and
 automatic simplification after review.
+
+## Review selection
+
+The current [Council example](https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md)
+informed the optional target wording. This adaptation uses independent
+first judgments, complementary evidence and scoped corrections. A requested
+rating is descriptive. It cannot certify the result or start a scoring loop.
+Both structural methods are now required in bounded review scope.

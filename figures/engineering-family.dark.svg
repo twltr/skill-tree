@@ -1,137 +1,135 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 799 706" width="799" height="706" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 754" width="840" height="754" role="img" aria-labelledby="t d">
 <title id="t">Software Engineering tree references</title>
-<desc id="d">Rows refer to columns. The 14 engineering skills include separate leaves for Marshmallow Tests and Mutation Testing. Five shared and core skills appear alongside them. Filled squares show required children, outlines show other references and a dot marks a boundary mention.</desc>
+<desc id="d">Rows refer to columns. The first 15 skills form the engineering tree. Solid squares mark the two required review methods. Outlines include catalog mentions. The dot marks a boundary note.</desc>
 <defs><style>.l{font:500 12.5px system-ui,-apple-system,Segoe UI,sans-serif;fill:#e5e7eb}</style></defs>
-<rect x="201" y="201" width="24" height="24" fill="#334155"/>
-<rect x="200" y="226" width="26" height="26" fill="#231419"/>
-<rect x="227" y="227" width="24" height="24" fill="#334155"/>
-<rect x="200" y="252" width="52" height="26" fill="#231419"/>
-<rect x="253" y="253" width="24" height="24" fill="#334155"/>
-<rect x="200" y="278" width="78" height="26" fill="#231419"/>
-<rect x="279" y="279" width="24" height="24" fill="#334155"/>
-<rect x="200" y="304" width="104" height="26" fill="#231419"/>
-<rect x="305" y="305" width="24" height="24" fill="#334155"/>
-<rect x="200" y="330" width="130" height="26" fill="#231419"/>
-<rect x="331" y="331" width="24" height="24" fill="#334155"/>
-<rect x="200" y="356" width="156" height="26" fill="#231419"/>
-<rect x="357" y="357" width="24" height="24" fill="#334155"/>
-<rect x="200" y="382" width="182" height="26" fill="#231419"/>
-<rect x="383" y="383" width="24" height="24" fill="#334155"/>
-<rect x="200" y="408" width="208" height="26" fill="#231419"/>
-<rect x="409" y="409" width="24" height="24" fill="#334155"/>
-<rect x="200" y="434" width="234" height="26" fill="#231419"/>
-<rect x="435" y="435" width="24" height="24" fill="#334155"/>
-<rect x="200" y="460" width="260" height="26" fill="#231419"/>
-<rect x="461" y="461" width="24" height="24" fill="#334155"/>
-<rect x="200" y="486" width="286" height="26" fill="#231419"/>
-<rect x="487" y="487" width="24" height="24" fill="#334155"/>
-<rect x="200" y="512" width="312" height="26" fill="#231419"/>
-<rect x="513" y="513" width="24" height="24" fill="#334155"/>
-<rect x="200" y="538" width="338" height="26" fill="#231419"/>
-<rect x="539" y="539" width="24" height="24" fill="#334155"/>
-<rect x="200" y="564" width="364" height="26" fill="#231419"/>
-<rect x="565" y="565" width="24" height="24" fill="#334155"/>
-<rect x="200" y="590" width="390" height="26" fill="#231419"/>
-<rect x="591" y="591" width="24" height="24" fill="#334155"/>
-<rect x="200" y="616" width="416" height="26" fill="#231419"/>
-<rect x="617" y="617" width="24" height="24" fill="#334155"/>
-<rect x="200" y="642" width="442" height="26" fill="#231419"/>
-<rect x="643" y="643" width="24" height="24" fill="#334155"/>
-<rect x="200" y="668" width="468" height="26" fill="#231419"/>
-<rect x="669" y="669" width="24" height="24" fill="#334155"/>
-<path d="M200 200H694M200 200V694" stroke="#1f2937"/>
-<path d="M200 226H694M226 200V694" stroke="#1f2937"/>
-<path d="M200 252H694M252 200V694" stroke="#1f2937"/>
-<path d="M200 278H694M278 200V694" stroke="#475569"/>
-<path d="M200 304H694M304 200V694" stroke="#1f2937"/>
-<path d="M200 330H694M330 200V694" stroke="#1f2937"/>
-<path d="M200 356H694M356 200V694" stroke="#1f2937"/>
-<path d="M200 382H694M382 200V694" stroke="#1f2937"/>
-<path d="M200 408H694M408 200V694" stroke="#1f2937"/>
-<path d="M200 434H694M434 200V694" stroke="#1f2937"/>
-<path d="M200 460H694M460 200V694" stroke="#1f2937"/>
-<path d="M200 486H694M486 200V694" stroke="#1f2937"/>
-<path d="M200 512H694M512 200V694" stroke="#1f2937"/>
-<path d="M200 538H694M538 200V694" stroke="#1f2937"/>
-<path d="M200 564H694M564 200V694" stroke="#475569"/>
-<path d="M200 590H694M590 200V694" stroke="#1f2937"/>
-<path d="M200 616H694M616 200V694" stroke="#475569"/>
-<path d="M200 642H694M642 200V694" stroke="#1f2937"/>
-<path d="M200 668H694M668 200V694" stroke="#1f2937"/>
-<path d="M200 694H694M694 200V694" stroke="#1f2937"/>
-<text x="190" y="218" text-anchor="end" class="l">Software Engineering</text>
-<text x="218" y="190" transform="rotate(-50 218 190)" class="l">Software Engineering</text>
-<text x="190" y="244" text-anchor="end" class="l">Road to Glory</text>
-<text x="244" y="190" transform="rotate(-50 244 190)" class="l">Road to Glory</text>
-<text x="190" y="270" text-anchor="end" class="l">Engineering Review</text>
-<text x="270" y="190" transform="rotate(-50 270 190)" class="l">Engineering Review</text>
-<text x="190" y="296" text-anchor="end" class="l">Engineering Practices</text>
-<text x="296" y="190" transform="rotate(-50 296 190)" class="l">Engineering Practices</text>
-<text x="190" y="322" text-anchor="end" class="l">Golden Comments</text>
-<text x="322" y="190" transform="rotate(-50 322 190)" class="l">Golden Comments</text>
-<text x="190" y="348" text-anchor="end" class="l">Vertical Slices</text>
-<text x="348" y="190" transform="rotate(-50 348 190)" class="l">Vertical Slices</text>
-<text x="190" y="374" text-anchor="end" class="l">Engineering Docs</text>
-<text x="374" y="190" transform="rotate(-50 374 190)" class="l">Engineering Docs</text>
-<text x="190" y="400" text-anchor="end" class="l">Domain Modeling</text>
-<text x="400" y="190" transform="rotate(-50 400 190)" class="l">Domain Modeling</text>
-<text x="190" y="426" text-anchor="end" class="l">All or Nothing</text>
-<text x="426" y="190" transform="rotate(-50 426 190)" class="l">All or Nothing</text>
-<text x="190" y="452" text-anchor="end" class="l">Marshmallow Tests</text>
-<text x="452" y="190" transform="rotate(-50 452 190)" class="l">Marshmallow Tests</text>
-<text x="190" y="478" text-anchor="end" class="l">Mutation Testing</text>
-<text x="478" y="190" transform="rotate(-50 478 190)" class="l">Mutation Testing</text>
-<text x="190" y="504" text-anchor="end" class="l">State of the Art</text>
-<text x="504" y="190" transform="rotate(-50 504 190)" class="l">State of the Art</text>
-<text x="190" y="530" text-anchor="end" class="l">Improve Architecture</text>
-<text x="530" y="190" transform="rotate(-50 530 190)" class="l">Improve Architecture</text>
-<text x="190" y="556" text-anchor="end" class="l">MinMax Codebase</text>
-<text x="556" y="190" transform="rotate(-50 556 190)" class="l">MinMax Codebase</text>
-<text x="190" y="582" text-anchor="end" class="l">Grilling</text>
-<text x="582" y="190" transform="rotate(-50 582 190)" class="l">Grilling</text>
-<text x="190" y="608" text-anchor="end" class="l">Grilling with Agents</text>
-<text x="608" y="190" transform="rotate(-50 608 190)" class="l">Grilling with Agents</text>
-<text x="190" y="634" text-anchor="end" class="l">Unslop</text>
-<text x="634" y="190" transform="rotate(-50 634 190)" class="l">Unslop</text>
-<text x="190" y="660" text-anchor="end" class="l">Diagram Design</text>
-<text x="660" y="190" transform="rotate(-50 660 190)" class="l">Diagram Design</text>
-<text x="190" y="686" text-anchor="end" class="l">Puppeteer</text>
-<text x="686" y="190" transform="rotate(-50 686 190)" class="l">Puppeteer</text>
-<rect x="232" y="206" width="14" height="14" rx="2" fill="#2dd4bf"/>
-<rect x="258" y="206" width="14" height="14" rx="2" fill="#2dd4bf"/>
-<rect x="284" y="206" width="14" height="14" rx="2" fill="#2dd4bf"/>
-<rect x="310" y="206" width="14" height="14" rx="2" fill="#2dd4bf"/>
-<rect x="336" y="206" width="14" height="14" rx="2" fill="#2dd4bf"/>
-<rect x="362" y="206" width="14" height="14" rx="2" fill="#2dd4bf"/>
-<rect x="389" y="207" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="415" y="207" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="441" y="207" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="467" y="207" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="493" y="207" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="519" y="207" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="545" y="207" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="571" y="207" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="597" y="207" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="675" y="207" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="363" y="233" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="597" y="233" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="623" y="233" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="649" y="233" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="675" y="233" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="519" y="259" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="545" y="259" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="649" y="259" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="675" y="259" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="597" y="285" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="675" y="285" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="675" y="337" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="649" y="363" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="675" y="389" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="675" y="415" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="675" y="493" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="675" y="519" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="597" y="571" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="675" y="597" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<rect x="649" y="623" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
-<circle cx="265" cy="681" r="3" fill="#94a3b8"/>
+<rect x="221" y="221" width="24" height="24" fill="#334155"/>
+<rect x="220" y="246" width="26" height="26" fill="#231419"/>
+<rect x="247" y="247" width="24" height="24" fill="#334155"/>
+<rect x="220" y="272" width="52" height="26" fill="#231419"/>
+<rect x="273" y="273" width="24" height="24" fill="#334155"/>
+<rect x="220" y="298" width="78" height="26" fill="#231419"/>
+<rect x="299" y="299" width="24" height="24" fill="#334155"/>
+<rect x="220" y="324" width="104" height="26" fill="#231419"/>
+<rect x="325" y="325" width="24" height="24" fill="#334155"/>
+<rect x="220" y="350" width="130" height="26" fill="#231419"/>
+<rect x="351" y="351" width="24" height="24" fill="#334155"/>
+<rect x="220" y="376" width="156" height="26" fill="#231419"/>
+<rect x="377" y="377" width="24" height="24" fill="#334155"/>
+<rect x="220" y="402" width="182" height="26" fill="#231419"/>
+<rect x="403" y="403" width="24" height="24" fill="#334155"/>
+<rect x="220" y="428" width="208" height="26" fill="#231419"/>
+<rect x="429" y="429" width="24" height="24" fill="#334155"/>
+<rect x="220" y="454" width="234" height="26" fill="#231419"/>
+<rect x="455" y="455" width="24" height="24" fill="#334155"/>
+<rect x="220" y="480" width="260" height="26" fill="#231419"/>
+<rect x="481" y="481" width="24" height="24" fill="#334155"/>
+<rect x="220" y="506" width="286" height="26" fill="#231419"/>
+<rect x="507" y="507" width="24" height="24" fill="#334155"/>
+<rect x="220" y="532" width="312" height="26" fill="#231419"/>
+<rect x="533" y="533" width="24" height="24" fill="#334155"/>
+<rect x="220" y="558" width="338" height="26" fill="#231419"/>
+<rect x="559" y="559" width="24" height="24" fill="#334155"/>
+<rect x="220" y="584" width="364" height="26" fill="#231419"/>
+<rect x="585" y="585" width="24" height="24" fill="#334155"/>
+<rect x="220" y="610" width="390" height="26" fill="#231419"/>
+<rect x="611" y="611" width="24" height="24" fill="#334155"/>
+<rect x="220" y="636" width="416" height="26" fill="#231419"/>
+<rect x="637" y="637" width="24" height="24" fill="#334155"/>
+<rect x="220" y="662" width="442" height="26" fill="#231419"/>
+<rect x="663" y="663" width="24" height="24" fill="#334155"/>
+<rect x="220" y="688" width="468" height="26" fill="#231419"/>
+<rect x="689" y="689" width="24" height="24" fill="#334155"/>
+<rect x="220" y="714" width="494" height="26" fill="#231419"/>
+<rect x="715" y="715" width="24" height="24" fill="#334155"/>
+<path d="M220 220H740M220 220V740" stroke="#1f2937"/>
+<path d="M220 246H740M246 220V740" stroke="#1f2937"/>
+<path d="M220 272H740M272 220V740" stroke="#1f2937"/>
+<path d="M220 298H740M298 220V740" stroke="#475569"/>
+<path d="M220 324H740M324 220V740" stroke="#1f2937"/>
+<path d="M220 350H740M350 220V740" stroke="#1f2937"/>
+<path d="M220 376H740M376 220V740" stroke="#1f2937"/>
+<path d="M220 402H740M402 220V740" stroke="#1f2937"/>
+<path d="M220 428H740M428 220V740" stroke="#1f2937"/>
+<path d="M220 454H740M454 220V740" stroke="#1f2937"/>
+<path d="M220 480H740M480 220V740" stroke="#1f2937"/>
+<path d="M220 506H740M506 220V740" stroke="#1f2937"/>
+<path d="M220 532H740M532 220V740" stroke="#1f2937"/>
+<path d="M220 558H740M558 220V740" stroke="#1f2937"/>
+<path d="M220 584H740M584 220V740" stroke="#1f2937"/>
+<path d="M220 610H740M610 220V740" stroke="#475569"/>
+<path d="M220 636H740M636 220V740" stroke="#1f2937"/>
+<path d="M220 662H740M662 220V740" stroke="#475569"/>
+<path d="M220 688H740M688 220V740" stroke="#1f2937"/>
+<path d="M220 714H740M714 220V740" stroke="#1f2937"/>
+<path d="M220 740H740M740 220V740" stroke="#1f2937"/>
+<text x="210" y="238" text-anchor="end" class="l">Software Engineering</text>
+<text x="238" y="210" transform="rotate(-50 238 210)" class="l">Software Engineering</text>
+<text x="210" y="264" text-anchor="end" class="l">Road to Glory</text>
+<text x="264" y="210" transform="rotate(-50 264 210)" class="l">Road to Glory</text>
+<text x="210" y="290" text-anchor="end" class="l">Engineering Review</text>
+<text x="290" y="210" transform="rotate(-50 290 210)" class="l">Engineering Review</text>
+<text x="210" y="316" text-anchor="end" class="l">Spec-Driven Development</text>
+<text x="316" y="210" transform="rotate(-50 316 210)" class="l">Spec-Driven Development</text>
+<text x="210" y="342" text-anchor="end" class="l">Engineering Practices</text>
+<text x="342" y="210" transform="rotate(-50 342 210)" class="l">Engineering Practices</text>
+<text x="210" y="368" text-anchor="end" class="l">Golden Comments</text>
+<text x="368" y="210" transform="rotate(-50 368 210)" class="l">Golden Comments</text>
+<text x="210" y="394" text-anchor="end" class="l">Vertical Slices</text>
+<text x="394" y="210" transform="rotate(-50 394 210)" class="l">Vertical Slices</text>
+<text x="210" y="420" text-anchor="end" class="l">Engineering Docs</text>
+<text x="420" y="210" transform="rotate(-50 420 210)" class="l">Engineering Docs</text>
+<text x="210" y="446" text-anchor="end" class="l">Domain Modeling</text>
+<text x="446" y="210" transform="rotate(-50 446 210)" class="l">Domain Modeling</text>
+<text x="210" y="472" text-anchor="end" class="l">All or Nothing</text>
+<text x="472" y="210" transform="rotate(-50 472 210)" class="l">All or Nothing</text>
+<text x="210" y="498" text-anchor="end" class="l">Marshmallow Tests</text>
+<text x="498" y="210" transform="rotate(-50 498 210)" class="l">Marshmallow Tests</text>
+<text x="210" y="524" text-anchor="end" class="l">Mutation Testing</text>
+<text x="524" y="210" transform="rotate(-50 524 210)" class="l">Mutation Testing</text>
+<text x="210" y="550" text-anchor="end" class="l">State of the Art</text>
+<text x="550" y="210" transform="rotate(-50 550 210)" class="l">State of the Art</text>
+<text x="210" y="576" text-anchor="end" class="l">Improve Architecture</text>
+<text x="576" y="210" transform="rotate(-50 576 210)" class="l">Improve Architecture</text>
+<text x="210" y="602" text-anchor="end" class="l">MinMax Codebase</text>
+<text x="602" y="210" transform="rotate(-50 602 210)" class="l">MinMax Codebase</text>
+<text x="210" y="628" text-anchor="end" class="l">Grilling</text>
+<text x="628" y="210" transform="rotate(-50 628 210)" class="l">Grilling</text>
+<text x="210" y="654" text-anchor="end" class="l">Grilling with Agents</text>
+<text x="654" y="210" transform="rotate(-50 654 210)" class="l">Grilling with Agents</text>
+<text x="210" y="680" text-anchor="end" class="l">Unslop</text>
+<text x="680" y="210" transform="rotate(-50 680 210)" class="l">Unslop</text>
+<text x="210" y="706" text-anchor="end" class="l">Diagram Design</text>
+<text x="706" y="210" transform="rotate(-50 706 210)" class="l">Diagram Design</text>
+<text x="210" y="732" text-anchor="end" class="l">Puppeteer</text>
+<text x="732" y="210" transform="rotate(-50 732 210)" class="l">Puppeteer</text>
+<rect x="461" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="435" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="409" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="331" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="279" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="357" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="617" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="643" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="565" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="487" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="591" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="513" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="721" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="253" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="305" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="539" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="383" y="227" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="695" y="279" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="564" y="278" width="14" height="14" rx="2" fill="#2dd4bf"/>
+<rect x="590" y="278" width="14" height="14" rx="2" fill="#2dd4bf"/>
+<rect x="721" y="279" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="721" y="383" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="695" y="409" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="721" y="435" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="721" y="461" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="721" y="565" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="643" y="617" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="721" y="643" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<rect x="695" y="669" width="12" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="285" cy="727" r="3" fill="#94a3b8"/>
 </svg>

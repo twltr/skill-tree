@@ -6,6 +6,9 @@ Selected techniques are adapted from Matt Pocock's skills, reviewed at revision
 
 - https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/domain-modeling/SKILL.md
 
+The factory and invitation examples are local additions. They extend naming
+guidance to technical roles and check those names against the actual wiring.
+
 The local method preserves existing project ownership and conditional dependencies.
 It does not adopt the upstream host tool names, fixed vocabulary, artifact layout
 or automatic authority. The included MIT notice applies to the adapted upstream

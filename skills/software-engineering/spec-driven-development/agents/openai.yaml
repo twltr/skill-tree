@@ -1,0 +1,8 @@
+interface:
+  display_name: Spec-Driven Development
+  short_description: "Leaf: Settle behavior and trace acceptance to evidence"
+  default_prompt: Use $spec-driven-development to reconcile the affected requirement and its acceptance example with the current evidence.
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon.png"
+policy:
+  allow_implicit_invocation: false

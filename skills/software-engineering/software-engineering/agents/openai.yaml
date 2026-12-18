@@ -2,6 +2,6 @@ interface:
   icon_large: "./assets/icon.png"
   icon_small: "./assets/icon-small.png"
   display_name: "Software Engineering"
-  short_description: "Domain: Pick your engineering role and load its methods"
+  short_description: "Domain: Assess the change and choose engineering methods"
 policy:
   allow_implicit_invocation: true

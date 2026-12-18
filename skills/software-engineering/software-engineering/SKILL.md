@@ -1,116 +1,128 @@
 ---
 name: software-engineering
-description: Entry point for all software engineering work in a code repository; use it before acting. Covers building, fixing, debugging and refactoring code; reviewing a diff, branch or PR; diagnosing failing tests, builds or CI; planning a multi-step change; and updating requirements, a feature spec, README or architecture doc to match the code — including quick asks like "fix this quickly", "review my branch" or "why does the build fail", even when no method is named. Picks your role (implementer, reviewer, orchestrator, documenter) and loads that role's method pack. Not for explaining programming concepts without a codebase, or for non-software engineering.
+description: Use for software work in a code repository, including a quick fix, a failing test or build, debugging, implementation, refactoring, review of a diff or PR, a new feature, a migration, requirements, specs or code-owned docs. Inspect the affected behavior and choose the necessary methods automatically, even when none is named. Skip general programming explanations without a codebase.
 metadata:
   skill-type: domain
   skill-tree: software-engineering
-  skill-requires: engineering-practices golden-comments vertical-slices road-to-glory engineering-review engineering-documentation
+  short-description: "Domain: Assess the change and choose engineering methods"
 ---
 
 # Software Engineering
 
-**Domain skill** for Software Engineering. Requires: engineering-practices, golden-comments, vertical-slices, road-to-glory, engineering-review, engineering-documentation. If one is missing, stop and say this skill is incomplete without it.
+**Domain skill** for Software Engineering. Choose methods from the work and
+its consequences. Users can describe the outcome in ordinary language.
 
-Engineering methods only help when they are applied together and at the right
-moment: the reason behind a construction is written while the code is fresh,
-ownership is decided before files are cut, and review checks both. Loaded one by
-one through their own triggers, they fire unevenly — a quick fix gets none, a
-large change gets several that each restate the others. This router replaces
-that with one decision: **which role are you in right now?** Each role has a
-fixed pack of methods that always applies, plus a few that apply when the
-situation calls for them.
+**Example.** “Make this button blue.” Inspect the control and the project's
+design rules. Use the existing token, render the affected states and finish.
+If the token also changes every destructive action, check the consumers
+before editing. A local variant may solve the request without changing the
+shared contract. A new system-wide rule needs a decision and broader proof.
 
-## A quick fix, routed
+## Understand and assess
 
-**Request:** "fix the double charge when users click pay twice, quickly pls"
+First establish the requested outcome, authority and stopping point. Read
+local instructions, the narrowest relevant code, one caller and the applicable
+contract or example where available. Respect established design systems,
+naming and module boundaries. Reuse current evidence.
 
-The role is **implementer**: the task changes behavior in a known place. Load
-the implementer pack, scaled to a small change. Engineering Practices picks the
-mechanism (an idempotency key on the payment intent, not a disabled button
-alone). Vertical Slices keeps the guard inside the payment capability instead of
-the click handler. Golden Comments records the reason for the guard.
-Use Marshmallow Tests to choose a regression case for the actual double
-charge. Reproduce the defect before the fix and check the same case after it.
+On every change, consider the promise, who enforces it, how the next developer
+will find it and what would prove it wrong. Scale the design to the change.
+For UI, check the actual component, tokens, interaction states and accessibility
+rules before inventing a variant. For an API, check callers and failure behavior.
+Apply these questions even when a short edit needs no additional skill.
 
-## Choose the role
+- What could fail for whom? Check reach, severity and whether actual effects
+  can be reversed. Pay particular attention to the project's defining
+  scenarios, including quality under load or failure. A small edit can change one.
+- Is the intended behavior settled? Does the evidence still cover this version,
+  configuration and use? Which unknown would change the choice or the proof?
+- Which owners must act in sequence? Reassess when a fact changes the answer.
+  A resumed task first needs a state check.
+- Which new fact could change the decision or the check? When none is
+  plausible, end optional exploration. Still verify the promised outcome.
 
-| You are… | Typical request | Load always | Load when the situation needs it |
-|---|---|---|---|
-| **Implementer** — including every delegated worker | Build, fix, debug, refactor, migrate | `engineering-practices`, `golden-comments`, `vertical-slices` | `domain-modeling` when names or lifecycle are ambiguous; `all-or-nothing` when a change supersedes an existing owner; the test method below for test work; `state-of-the-art` for a consequential current-practice question |
-| **Orchestrator** — the lead of substantial work | A feature across capabilities, a cross-system investigation, work that needs resumable state | `road-to-glory` | `puppeteer` to delegate; for ownership, concept or technology decisions, take the implementer role |
-| **Reviewer** | Review a diff, PR, finished package or test suite | `engineering-review` | For test work choose the method below. Apply relevant criteria from `engineering-practices`, `golden-comments`, `vertical-slices`, `domain-modeling`, `all-or-nothing` and `engineering-documentation`. Engineering Review adds its lenses. |
-| **Documenter** | Spec-driven development, numbered specs, README, agent instructions, architecture or SDK docs maintained with code | `engineering-documentation` | — |
+Decide silently for routine work. Explain consequential trade-offs. No score,
+questionnaire, mode command or separate classification document is needed.
 
-**Implementers and reviewers choose the test method here.**
-
-| Task | Load | Pass in and return |
+| Work | Choose automatically | Action |
 |---|---|---|
-| Deliberately break working code to see whether tests notice, even by hand in a copy. Configure a mutation runner or explain survivors. | `mutation-testing` | Give the rule, revision and tests. Return detected faults, survivors and limits. |
-| Design, add, review or cut tests. Choose boundaries or reproduce an actual bug. | `marshmallow-tests` | Give the behavior at risk, scope and any size target. Identify the smallest useful cases and justify deletions. |
-| Only run existing checks | Neither | Report the result. |
+| **Direct** | Clear, local, low impact, easily checked | Follow the established solution. Implement and verify the actual outcome. Finish without planning records or independent review unless required. |
+| **Standard** | A bounded change needs a decision, a new rule or stronger evidence | Select the relevant specialists. Use independent review for substantial features, consequential risks or requested review. |
+| **Coordinated** | Dependent deliveries, shared decisions across owners, staged migration or a consequential cutover with a recovery sequence | The lead uses `road-to-glory`. Carry forward findings. A spec, large diff or interrupted session alone does not require this flow. |
 
-An injected fault is a mutation experiment even when it changes just one
-operator. Load both methods only for combined work, such as pruning a suite
-and replaying deliberate faults to compare protection.
+## Choose the next method
 
-When a feature or accepted requirement changes, load `engineering-documentation`
-before planning the change. Find the affected spec, fill any missing decision
-from evidence and reconcile its acceptance example when verifying the change.
-Treat unconfirmed behavior as an observation. Small edits with unchanged
-behavior need no new spec.
+These are available options. Read a selected specialist before the work it
+guides. Use explicit lookup or open its sibling `<name>/SKILL.md` relative
+to the installed skill root. Reuse a method already read in this context.
+If unavailable, name the gap and do the checks still possible. Never claim
+a missing method or skip a required gate.
 
-Pick the role from what you will do next, not from the size of the repository.
-A one-line request can need an orchestrator when it crosses capabilities or
-public contracts; a large repository can need only an implementer. Roles change
-during work: Road to Glory moves the lead from orchestrating to reviewing to
-documenting, and each switch loads that role's pack.
+<!-- catalog:start -->
+| Method | When it helps |
+|---|---|
+| `all-or-nothing` | Carry an agreed replacement or model correction through its affected declarations, consumers, data and documentation, retiring the old implementation. Use when an authorized change supersedes an existing model, responsibility, contract or code path. |
+| `domain-modeling` | Clarify concepts, relationships and lifecycles when introducing or untangling domain terms or technical roles. Choose names from folders to variables that match actual behavior and wiring. Reuse settled vocabulary for routine edits. |
+| `engineering-documentation` | Maintain a repository's human quick start, agent instructions and technical guides. Verify commands and explain design or operational choices that span components or serve external users. |
+| `engineering-practices` | Choose between technical options when architecture, implementation, debugging, refactoring or review exposes a real trade-off. Compare the consequences for a concrete scenario, test the decisive assumption and preserve the reasons and verified pattern relationships. Reuse an established solution directly when it still meets the requirement. |
+| `engineering-review` | Independently assess a change against requirements, affected consumers, test evidence, architecture, complexity and rendered UI. Use for code and PR reviews, substantial features or consequential risk. Choose a reviewer or a council based on the distinct checks needed. |
+| ↳ `improve-codebase-architecture` (via `engineering-review`) | Assess whether boundaries, names, interfaces and dependencies make a change understandable and safe to extend. Follow the affected path in review. For a requested architecture assessment, compare alternatives and prioritize evidence-backed improvements. |
+| ↳ `minmax-codebase` (via `engineering-review`) | Check whether the same guarantees need fewer states, dependencies, duplicate rules or failure paths. Use during a scoped review or for deliberate simplification. Only an authorized refactor changes the code. |
+| `golden-comments` | Keep the reasons for business rules, defaults, pattern relationships, configuration limits and verified failure guards beside their implementation. Use when adding or reviewing these decisions. An obvious edit needs no new comment. |
+| `marshmallow-tests` | Design tests around behavior and cut checks that add no protection. Use when choosing test units, levels, boundaries or regression cases, reviewing a suite, replacing brittle assertions or removing redundant tests and fixtures. Simply running existing checks needs no redesign. |
+| `mutation-testing` | Determine whether tests catch deliberate faults in code. Use for mutation runs, configuring a mutation tool, investigating surviving mutants or comparing fault detection across suites. Ordinary test design, pruning and regression runs need no mutation experiment. |
+| `road-to-glory` | Coordinate substantial engineering work when several owners, dependent changes or a staged rollout need a shared plan and verified handoffs. Use to plan, resume or deliver that work. A simple edit or an existing spec alone needs no flow. |
+| `spec-driven-development` | Define, update or reconcile a lasting behavior or quality requirement and its acceptance examples before implementation. Use for new rules, missing or conflicting specs and consequential ambiguity. A fix restoring an agreed rule can use its existing contract. |
+| `state-of-the-art` | Verify a current engineering claim or investigate a technical choice when external evidence could change the answer. Use a focused lookup for version support, deprecations, protocol behavior or advisories, and deeper research for contested alternatives or an explicit request. Return cited findings, applicability and remaining uncertainty. |
+| `vertical-slices` | Locate ownership and make module, folder and dependency structure navigable when introducing, moving or crossing responsibilities. Keep coordination, state, domain logic and adapters visible inside each capability. A local edit can follow its established owner. |
+<!-- catalog:end -->
 
-Two methods are never loaded by this router on its own initiative:
-`improve-codebase-architecture` and `minmax-codebase` run when the user asks for
-an architectural reassessment or deliberate simplification, or when Engineering
-Review selects them as lenses.
+## Resolve overlaps
 
-Two shared leaves are suggested, never loaded. When the goal, requirements or a
-consequential design decision are still unclear before you change code, suggest
-that the user start `grilling-with-agents` (specialist agents question your
-plan) or `grilling` (you interview the user). Name the open question so they can
-decide; continue only with what is settled.
+- **Behavior vs coordination.** Use `spec-driven-development` before design
+  for a changed lasting promise, even a small one. A migration with unchanged
+  behavior can need a plan and no new spec. Use `engineering-documentation`
+  for explanations of the verified system.
+- **Decision vs research.** Choose `engineering-practices` for a real choice
+  between mechanisms. Use `state-of-the-art` when fresh evidence can change
+  an answer. Either can apply alone. A known local fix usually needs neither.
+  For changes to protected data exposure, trust boundaries or security controls,
+  use `state-of-the-art` for the affected security check even when the solution is prescribed.
+  Reuse verified evidence still applicable to the affected version and deployment.
+- **Names and structure.** Load `domain-modeling` when introducing concepts,
+  roles or externally visible names. Pair it with `vertical-slices` when
+  creating or moving responsibilities. Follow one real call from the named
+  entrypoint through state and policy. Fix misleading names within scope.
+- **Reasons.** Use `golden-comments` when implementing a new business rule,
+  changing a public default or preserving an invariant across a failure.
+  Explain why a tempting alternative would be wrong at the point where it
+  could be introduced. In particular, keep the reason for distinguishing an
+  omitted option from an explicit choice. Preserve existing reasons on
+  routine edits. An obvious expression needs no narration.
+- **Tests.** Select `marshmallow-tests` to design or prune checks. Select
+  `mutation-testing` to introduce faults deliberately. Use both for a
+  combined experiment. Running existing tests needs neither.
+- **Review.** The author verifies. Use `engineering-review` for independent
+  judgment. Its two lenses always apply within review scope. Ask for
+  complementary first opinions when consequences warrant a council. Bring
+  the two lenses in directly only for a separately requested assessment
+  or simplification. A review does not authorize implementation.
 
-## Load a pack
+## Hand off and finish
 
-Read the role's pack right after choosing the role, before you explore the
-code — also for a one-line fix. The methods decide where to look and what to
-record, so reading them after exploring is too late; and quick fixes are
-exactly where reasons go unrecorded and ownership erodes. The pack's
-methods are explicit-only, so they do not compete for selection; this router
-loads them deliberately. Use the host's skill tool where it accepts an
-explicit-only skill by name; otherwise read the files from the installed skill
-root, for example:
+Treat explicit cues such as `direct`, `council 9` or `deep` as preferences
+for this task only. Preserve scope, project rules and required evidence. Say
+why a shortcut would miss an important risk. Never require a cue to act.
 
-```bash
-cat ~/.claude/skills/{engineering-practices,golden-comments,vertical-slices}/SKILL.md
-```
+Use **Puppeteer** for useful, permitted delegation. Pass each implementer,
+reviewer or documenter the relevant methods, scope, contract, revision and
+required evidence. A delegate returns results to the lead without restarting
+coordination. For unresolved design work you may suggest `grilling` or
+`grilling-with-agents`. Only a person starts either method.
 
-Read each method completely before claiming it was applied. If one is
-unavailable, say which, and keep its intent through your own direct check
-rather than skipping the concern.
-
-For implementation across independently changing responsibilities, complete
-the module ownership preflight in Vertical Slices before the first edit.
-This includes changes introduced as a small extension to an existing host
-when the extension adds its own UI, state, lifecycle or vendor seam.
-
-Scaling applies to what you do with the methods, not to whether you read them.
-A one-line fix still gets its reason comment where the mechanism is not
-obvious, but no plan, no new module and no research.
-
-When you delegate, put the delegate's role pack in the brief's `Skills:` field,
-so the delegate loads the methods itself instead of receiving your paraphrase.
-
-## Stay in the flow
-
-Return each method's result to the role that loaded it. Methods do not call this
-router back and do not load each other's packs; when one method needs another
-role's work — an implementer who finds a review question, a reviewer who finds
-missing docs — hand it to the lead, which switches role. That keeps every load
-a step down the tree rather than a loop.
+Check the affected behavior and meaningful failure, including rendered UI
+when relevant. If evidence overturns an assumption, correct the affected
+rule, name, implementation, test or explanation at its owner within scope.
+Reuse valid checks. Report what changed, what was verified and any gap.
+Human acceptance is requested only when explicitly wanted. Remote writes
+and releases require their own authority.

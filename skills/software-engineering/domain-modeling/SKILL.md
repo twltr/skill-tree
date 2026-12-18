@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Clarify domain concepts, names, relationships and lifecycle rules while designing or changing software. Resolve overloaded terms through concrete scenarios and actual behavior, and keep the agreed vocabulary with its canonical owner.
+description: Clarify concepts, relationships and lifecycles when introducing or untangling domain terms or technical roles. Choose names from folders to variables that match actual behavior and wiring. Reuse settled vocabulary for routine edits.
 metadata:
   skill-type: leaf
   skill-tree: software-engineering
@@ -10,9 +10,8 @@ metadata:
 
 **Leaf skill** in Software Engineering; reached through its domain or by name.
 
-Make the system's language express the actual concepts. Use this method when a
-design or change introduces meanings, relationships or names; an ordinary edit
-with already-settled vocabulary only needs to follow that vocabulary.
+Choose names that let a reader predict what a component does, which value
+a rule uses and where to make a change. Check those predictions in the code.
 
 ## A worked distinction
 
@@ -62,11 +61,32 @@ user for facts available in code, records or documentation. Escalate only a real
 business-policy or preference ambiguity; do not silently turn a recommendation
 into a fact the user supplied.
 
-Choose honest, specific names in the repository's language and idiom. Reject
-generic manager/helper/account labels when they hide several jobs, but do not
-rename established public contracts simply because another word sounds nicer.
-Check consumers, stored forms and migration cost when the change affects identity
-or external vocabulary.
+## Name the role, then check the wiring
+
+Follow a real call to identify the participants in a pattern. Use their
+roles to name them in the project's idiom. Then work backwards. Starting
+from the names alone, predict where a new variant belongs and check the
+registration, caller and result. If the prediction fails, find out whether
+the name misleads or the implementation has strayed from the design.
+
+Suppose a configurator selects a factory by vehicle type. The `CarFactory`
+interface promises `create(spec)`. The `SportsCarFactory` class constructs a
+sports car. Verify that the sports option selects it and that the caller
+uses the contract. Name the type that registers and looks up those factories
+`CarFactoryRegistry`. A shared base earns its place when it enforces a
+construction sequence several factories must follow. A single constructor
+can suffice when there is no variation.
+
+| Where | What the name should tell a reader |
+|---|---|
+| Folder, module and file | `invitations/expiry.ts` locates the expiry rule. Use the surrounding context to keep local names short. |
+| Method and event | `acceptInvitation` can fail if the invitation has expired. Emit `InvitationAccepted` only after successful acceptance. |
+| Parameter, variable and field | `inviterId` and `inviteeId` keep the two people distinct at the call site. |
+| Configuration and defaults | `INVITATION_TTL_HOURS` sets a duration. Check that omission uses `DEFAULT_INVITATION_TTL_HOURS`, that zero follows its own validation rule and that the consumer converts hours correctly. |
+
+Replace vague names like `Manager` or `Helper` when they hide distinct jobs.
+Check consumers, stored forms and migration cost before proposing a public
+rename. Preserve established contracts when the benefit is only cosmetic.
 
 ## Record the resolved model at its owner
 

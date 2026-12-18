@@ -39,3 +39,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+The navigation examples draw on [Spring Boot's code structure](https://docs.spring.io/spring-boot/reference/using/structuring-your-code.html)
+and [Spring Modulith's boundaries](https://docs.spring.io/spring-modulith/reference/fundamentals.html).
+The Angular example follows the NgRx guides to [Store](https://ngrx.io/guide/store/),
+[feature creators](https://ngrx.io/guide/store/feature-creators) and
+[effects](https://ngrx.io/guide/effects). The match and order layouts and
+the refresh policy are original illustrations. They introduce no framework
+dependency or mandatory directory depth.

@@ -1,14 +1,18 @@
 ---
 name: engineering-review
-description: Independently review software changes and their documentation against requirements, behavior, architecture and rendered UI. Resolve material questions with the implementer, record evidence-backed findings and recheck corrections on the current revision.
+description: Independently assess a change against requirements, affected consumers, test evidence, architecture, complexity and rendered UI. Use for code and PR reviews, substantial features or consequential risk. Choose a reviewer or a council based on the distinct checks needed.
 metadata:
   skill-type: parent
+  short-description: "Parent: Review changes independently or with a council"
+  skill-requires: minmax-codebase improve-codebase-architecture
   skill-tree: software-engineering
 ---
 
 # Engineering Review
 
-**Parent skill** in Software Engineering; applies its lenses together where they are relevant.
+**Parent skill** in Software Engineering. Requires: minmax-codebase, improve-codebase-architecture.
+If either is missing, stop this review and identify the missing method. Report
+any existing author checks separately.
 
 Review a concrete change against its intended result and actual evidence. Two
 things make a review worth having. It is **independent**: the reviewer did not
@@ -53,27 +57,38 @@ dropped candidate did not survive checking, so it cost the implementer nothing.
 Severity and confidence are stated separately, and the recheck names what it did
 not cover.
 
-## Establish an independent reviewer
+## Choose the reviewers automatically
 
-Establish who authored each affected part, including material design and
-composition decisions, not only who holds which job title. The main agent can
-review a subagent's implementation when it has the capability and evidence
-access; if the main agent implemented the change, another agent reviews it. An
-agent who fixes a disputed part becomes an author of that part, so its
-correction needs an independent check too.
+The author verifies every change. An independent reviewer did not author the
+work or its material design. The lead may review a delegate’s work under that
+condition. If a reviewer fixes part of it, someone else checks that part.
+Human review is included only by explicit request. Required permissions remain
+in force.
 
-If **Puppeteer** is available, use its model routing to arrange suitable
-independent reviewers, scope their access and coordinate responses; reuse an
-existing assignment that meets these requirements. A separate context on the
-same model can be independent. If no independent reviewer is available, perform
-honest author verification and report independent review as open; do not
-simulate a second opinion or call self-checks approval.
+| Scope | Review arrangement |
+|---|---|
+| A focused change or one decisive question | **Independent**. One capable reviewer inspects the affected behavior end to end. |
+| A consequential risk with complementary ways to falsify the result, or a request for a council | **Council**. Use at least two independent reviewers with distinct questions. For deletion, one traces tenant identity from the caller, another checks which records the dry run would actually select. |
+| An assigned review inside an existing review | Answer the assigned question and return evidence. The lead arranges coverage. Never recruit another council. |
 
-Give reviewers the requirements, accepted decisions, baseline and current
-revision, the relevant diff, the author's verification and runnable or rendered
-access. State the change's intent, but do not prime reviewers with the
-implementer's conclusion that it works. Review the current state, not an earlier
-screenshot or a summary of what was supposed to change.
+Use **Puppeteer** when available. Give each reviewer the same requirement,
+baseline, revision, diff, existing checks and runnable or rendered access.
+Separate read-only contexts on one provider or model are sufficient. Keep
+initial judgments separate from each other and the author's conclusion.
+If capacity is limited, run isolated reviews in sequence. Missing independent
+coverage remains open. Report the checks possible without it.
+
+The lead verifies decisive findings against the actual change. Collect all
+first reports before editing. A single demonstrated defect matters even if
+every other reviewer missed it. Settle disagreements with a discriminating
+check. Shared model assumptions can survive a unanimous vote.
+
+**Optional wording.** Interpret `independent` or `council` as a choice for
+this review only. In an explicit request like `council 9` the number is a
+target out of ten. Ask each reviewer for a rating and the evidence behind
+any gap. Report missing scores and unmet targets honestly. An unresolved
+defect still blocks acceptance regardless of score. A low rating alone never
+justifies another round or extra work. Omit ratings by default.
 
 ## Select the actual change
 
@@ -89,29 +104,27 @@ explicitly broader assessment. For a branch, resolve the intended target and its
 verified upstream, then diff from the merge base to HEAD; comparing two branch
 tips attributes the target branch's work to the proposal. Do not guess an
 unavailable reference. For local work, include staged, unstaged and relevant new
-files, and preserve unrelated changes. If the same revision was already reviewed
-and nothing changed, say so rather than reviewing it again; scale the depth of a
-trivial or generated change to its risk.
+files, and preserve unrelated changes. Reuse a prior judgment only for the same
+revision, requirements, evidence and requested coverage. If a council, a new
+lens or rendered evidence adds coverage, obtain the missing checks. Preserve
+valid earlier findings. Scale the depth of a trivial change to its risk.
 
 Read the complete scoped diff and enough callers, contracts and tests to
 establish the affected behavior. Finding one defect does not finish the review.
 Distinguish a regression introduced here from an existing issue; a broader
 assessment may address existing problems, but label them as such.
 
-For a behavior change, check that the spec reflects the latest accepted
-decision and has a useful acceptance example. Flag missing rules and
-distinguish unconfirmed observations from decisions. For important
-boundaries, assess whether relevant mutants would be caught by the tests
-under the existing review policy.
-Keep this check proportional to the risk and report gaps as verification limits.
+For changed behavior, compare the accepted rule and its boundary example
+with the evidence. Would a plausible wrong result still pass? Identify the
+gap precisely. Return test design, pruning or deliberate fault injection as
+separate assignments only when needed. A review does not start a mutation run.
 
 ## Review the result and its explanation
 
-Substantial work is reviewed in two phases: first the implementation, then,
-separately, the documentation updated to match the accepted result. Accepting
-phase 1 is not permission to merge before phase 2. Review source comments with
-the code and durable README and documentation in phase 2; if the latter exposes a
-behavior defect, reopen the implementation review.
+For substantial work assess implementation and source comments first. When
+maintained explanations change, review those against the accepted behavior
+once reconciled. Skip an empty documentation phase. A contradiction can reopen
+the affected implementation finding.
 
 Trace the changed behavior through the affected boundaries: correctness,
 regressions, contract compatibility, data ownership and verification. Give
@@ -124,7 +137,8 @@ Apply these criteria where relevant, from the methods the domain loaded for the
 reviewer role:
 
 - **Technology choices:** justified language, pattern, protocol, framework and
-  dependency choices, with current evidence where the choice is consequential.
+  dependency choices. Verify current evidence for consequential choices and
+  changed exposure of protected data or trust boundaries, even on an existing stack.
 - **Domain language:** meanings and names tested against actual scenarios and
   lifecycles.
 - **Ownership and placement:** coherent ownership, public boundaries and
@@ -138,17 +152,23 @@ reviewer role:
 - **Complete replacement:** whether an agreed replacement reached its consumers,
   or a purported completion leaves the retired owner active.
 
-Add this skill's own lenses when the change calls for them:
+### Apply both methods in every engineering review
 
-- **MinMax Codebase:** system complexity, redundant owners and preserved
-  behavior, in review mode; a finding does not become a refactoring assignment.
-- **Improve Codebase Architecture:** for an explicitly broader assessment,
-  language and architecture choices down to interfaces, names, modules and
-  files, reported as prioritized, evidence-backed findings.
+The review lead reads `minmax-codebase` and `improve-codebase-architecture`
+once each through explicit skill lookup or their sibling `SKILL.md` files.
+Pass the relevant criteria to delegates. Verify both questions were answered
+against the change before reporting coverage. In a council, assign each
+question once and combine the read-only findings.
 
-Read each lens or loaded method once for its contribution. Without one, apply
-the criteria above directly and disclose the limit. Do not start a chain of new
-workflows or ask a caller to invoke itself again.
+| Method | Question for the actual change |
+|---|---|
+| MinMax Codebase | What unnecessary state, parallel rule, dependency or operational step did the change introduce? Which simpler construction preserves the behavior? |
+| Improve Codebase Architecture | Can a maintainer follow the entry, decisions, state and public boundary? Does the chosen structure keep ownership and failure behavior coherent for consumers? |
+
+Pass the scope, behavior to preserve and diff. Obtain a specific consequence
+and smallest alternative for each finding. A sound change can pass both with
+no findings. A focused review never expands into a whole-repository assessment,
+planning exercise or refactor unless separately requested.
 
 ## Inspect rendered UI and graphics
 
@@ -233,7 +253,7 @@ requirements are. Do not pad a review with speculative defects, rewrites of
 taste or inventories of unaffected code. When nothing actionable is established,
 say so and report the verification limits.
 
-For remote work, post code findings on the relevant PR lines when supported, and
+When remote posting is authorized, post code findings on the relevant PR lines when supported, and
 cross-cutting or UI findings in the review body:
 
 - One comment per distinct issue; an issue that recurs names its other locations
@@ -255,6 +275,11 @@ blocked on specified evidence, or reviewed with stated checks and limits. After
 corrections, recheck the affected behavior and any newly exposed risk; an earlier
 approval does not cover new edits. Resolve a discussion only once its
 disposition and evidence are recorded.
+
+Compare the retained code and test diff with the previous round. Drop
+speculative additions. When the same concern repeats without new evidence,
+isolate the deciding check or report the gap. Reopen only when a correction
+or fresh evidence invalidates an assumption. Do not iterate for consensus.
 
 Return the outcome to whoever owns the work. That owner handles cleanup,
 changelog, issue closure and merge sequencing; this skill neither deletes plans

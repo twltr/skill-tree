@@ -1,6 +1,6 @@
 ---
 name: vertical-slices
-description: Use whenever adding, changing, debugging, refactoring or reviewing behavior in a repository, feature or module. Locate capability and coordination owners, expose the chosen patterns' participants and relationships, and keep coherent code and its explanation together. Apply within ordinary implementation, not only architecture tasks.
+description: Locate ownership and make module, folder and dependency structure navigable when introducing, moving or crossing responsibilities. Keep coordination, state, domain logic and adapters visible inside each capability. A local edit can follow its established owner.
 metadata:
   skill-type: leaf
   skill-tree: software-engineering
@@ -159,6 +159,56 @@ Do not create tiny packages or numbered file chunks to hit a size target. A larg
 coherent file is a signal to examine its responsibilities, not permission to
 scatter one state machine. Judge the blast radius and the implicit knowledge a
 future change needs.
+
+### Make the path legible to a maintainer
+
+Start at the feature, then show its internal roles. Reuse the repository’s
+vocabulary and casing across neighboring capabilities. In a Spring service
+a small `orders/` package might contain `OrderController`, `OrderService`
+and `OrderRepository`. Put business decisions where they can be reused by
+a job as well as a controller. A game may name its execution and state
+owners directly instead of adopting service terminology.
+
+| A reader wants to change… | Small feature | Once these concerns evolve separately |
+|---|---|---|
+| Turn ordering and retries | `match/TurnLoop` | `match/orchestration/TurnLoop` |
+| Authoritative turn state | `match/MatchState` | `match/state/MatchState` |
+| Move legality | `match/MoveRules` | `match/domain/MoveRules` |
+| How a move arrives | `match/MoveEndpoint` | `match/api/MoveEndpoint` |
+
+These are alternative fictional layouts. Give related parts a folder when
+that helps navigation. Keep comparable roles in predictable places across
+features. Avoid a layer per file or a miscellaneous `utils` directory.
+
+### Find the state and the next change in an Angular feature
+
+Suppose the app already uses NgRx Store. Follow one request through its
+registered feature. Here the orders page shows the last successful list
+and warns when a refresh fails.
+
+```text
+orders/
+  orders.routes.ts          provideState(ordersFeature), provideEffects(OrdersEffects)
+  orders-page.ts            dispatches refreshRequested, reads selectOrdersView
+  orders-api.ts             OrdersApi.list() sends the HTTP request
+  store/
+    orders.actions.ts       refreshRequested, refreshSucceeded, refreshFailed
+    orders.feature.ts       ordersFeature — initial state and reducer
+    orders.effects.ts       OrdersEffects.refresh$ calls list() and emits the result action
+    orders.selectors.ts     selectOrdersView derives what the page displays
+```
+
+In the Store, `orders` starts with `{ items: [], status: 'idle' }`. The
+reducer sets `status` to `'loading'` on request. Success replaces `items`
+and sets `'ready'`. Failure sets `'failed'` and keeps the previous items.
+Check a failed refresh after a successful load and a later successful retry.
+An empty successful response must clear the list.
+
+Add a count of open orders in `orders.selectors.ts` using the existing items.
+Change request overlap or retry behavior in `OrdersEffects.refresh$`.
+Trace the route providers and dispatched actions to verify those owners.
+Follow the project's existing registration and file conventions. A feature
+with only local state can keep it in its component.
 
 ## Make the composition visible
 

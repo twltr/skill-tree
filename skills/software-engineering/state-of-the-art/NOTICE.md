@@ -1,11 +1,10 @@
 # Sources and adaptation
 
-This skill is a new local research method. Its engineering decision boundary
-was first aligned with the local Engineering Practices skill, and earlier
-versions handed delegation, decision challenges, domain questions and planning to
-named sibling skills. Since the collection became a tree, the body names only
-the core skill Puppeteer and returns everything else to whoever loaded it. No
-source skill is copied or replaced.
+This is an original local research method. Earlier versions named related
+methods for engineering decisions, delegation, challenge and planning.
+The 2026-12-18 revision distinguishes a direct lookup from deeper investigation,
+returns open decisions to the current task and keeps any authorized independent
+investigation scoped to the question. No source skill is copied or replaced.
 
 Changes on 2026-11-10: the description now says when to use the skill; the
 example ends in a filled handoff; the handoff shape, source selection and

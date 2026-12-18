@@ -22,3 +22,6 @@ provider count or automatic rewrite.
 "Shared Machinery" is now glossed where it is used, so the method reads without
 another skill's vocabulary, and the agent challenge is named a council before
 later sentences refer to it.
+
+The bounded review entry evaluates only the affected architecture and ends
+with findings. Broad assessment and planning keep their own authorization.

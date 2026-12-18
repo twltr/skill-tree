@@ -1,6 +1,6 @@
 ---
 name: minmax-codebase
-description: "Improve codebase structure and architecture to reduce system complexity while preserving agreed capability and behavior. Use for deliberate refactoring and architectural simplification."
+description: "Check whether the same guarantees need fewer states, dependencies, duplicate rules or failure paths. Use during a scoped review or for deliberate simplification. Only an authorized refactor changes the code."
 disable-model-invocation: true
 metadata:
   skill-type: leaf
@@ -21,6 +21,12 @@ for a bounded review; that does not authorize refactoring. A reference
 in another skill does not by itself authorize implementation. An analysis-only
 assignment ends with findings and a proposal. Once the human has authorized the improvement,
 complete the ordinary steps within that scope without asking again for each edit.
+
+**Bounded review.** Follow the changed path and its consumers. Use the
+gain questions below to identify avoidable state, parallel owners or new
+maintenance cost. Name the behavior that must survive a simpler alternative.
+Return a substantiated finding or no finding, then stop. Deletion, migration,
+implementation and workboard updates require separate authority.
 
 ## A concrete gain
 

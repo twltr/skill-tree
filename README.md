@@ -46,24 +46,24 @@ pull in half the collection.
 |---|---|---|---|---|
 | **Core** | Standalone method on the agent's surface, useful in any context | Implicitly | Nothing | Unslop, Diagram Design, MinMax Tokens, Puppeteer, Skill Issue, Workspace Management |
 | **Domain** | Root of a tree; establishes the context and routes | Implicitly | Its children | Good Writing, Software Engineering, Design |
-| **Parent** | Inner node that applies its children together | Through its parent | Its children | Engineering Review over its lenses; Design Review over critique and accessibility |
-| **Flow** | Runs steps left to right, with roles, inside a tree | Through its domain | Its step skills | Road to Glory |
-| **Leaf** | Self-contained method, always invoked manually | Through a routing skill or by a person | Nothing | Golden Comments, Customer Writing, Grilling, Grilling with Agents, … |
+| **Parent** | Inner node that applies its children together | Through its domain or by name | Its children | Engineering Review over its lenses; Design Review over critique and accessibility |
+| **Flow** | Runs steps left to right, with roles, inside a tree | Through its domain or by name | Coordinates the selected methods by role | Road to Glory |
+| **Leaf** | Self-contained method with explicit selection | Through a routing skill or by a person | Nothing | Golden Comments, Customer Writing, Grilling, Grilling with Agents, … |
 
-Domain, parent and flow skills are **routing skills**: nodes that have
-children. Every skill has exactly one type, and the type fixes how it is
-selected: core and domain are implicit; parent, flow and leaf are explicit-only.
+Domain, parent and flow skills are **routing skills**. A flow can
+sequence the domain's selected methods through role handoffs. Every skill
+has exactly one type.
 
-**Selection decides the type.** What lies on the agent's surface — what it may
-select by itself — is a core skill or a domain root. Everything else is invoked
-manually: by a routing skill above it, or by a person. There is no
-manual core skill. Grilling, the interview you start with "grill me", is a leaf
-whose root is you: you call it, it loads nothing, and it works on its own.
+**Selection decides the type.** Core skills and domain roots are eligible
+for implicit selection. Parents, flows and leaves need explicit selection.
+A router can select a specialist without the person naming it. A person can
+also ask for it directly. The shared leaf Grilling is an exception to router
+selection. The person starts that interview.
 
-A domain routes in one of two ways. Good Writing **selects** the one
-specialist that owns the result. Software Engineering selects by **role** —
-implementer, orchestrator, reviewer, documenter — and loads that role's
-**pack**, the methods that always apply together in that role.
+Good Writing selects the specialist for a reader's task. Software Engineering
+first inspects the affected behavior and selects methods by consequence,
+uncertainty and coordination needs. A reviewer can need different evidence
+from an implementer, even on the same change.
 
 ### Why there is no core flow
 
@@ -95,24 +95,23 @@ itself.
    goes back to the middle, and the agent opens the second domain itself.
 4. **Do not reconnect branches.** When two siblings need the same child, their
    common parent loads it; when every tree needs it, it is core.
-5. **Read flows left to right.** A flow orders skills that remain usable
-   without it; it adds the order, the hand-offs and conditions such as "only as
-   the orchestrating agent".
+5. **Read flows left to right.** A lead coordinates dependent work and
+   preserves necessary checks. Delegates take their assigned roles without
+   restarting the sequence.
 
 ### Four walks through the profile
 
-**A quick fix.** "Fix the double charge when users click pay twice." The agent
-enters Software Engineering, takes the implementer role and reads its pack:
-Engineering Practices chooses an idempotency key, Vertical Slices keeps the
-guard inside the payment capability, Golden Comments records why the key
-exists. No flow, no delegation.
+**A quick fix.** “Shipping should be free at exactly €50.” Compare the
+existing rule with the cutoff and its tests. Correct the comparison and
+verify the values around it. The direct path needs no new spec, planning
+records or review ceremony.
 
-**Substantial work.** "Add cancellation across ordering, inventory and billing."
-Software Engineering assigns the orchestrator role, which runs Road to Glory:
-plan, delegate, review, document, close. Each delegate receives the implementer
-pack by name in its brief through Puppeteer's `Skills:` field. The review step
-loads Engineering Review, a parent that applies its lenses; the documentation
-step switches the lead to the documenter role.
+**Substantial work.** “Add cancellation across ordering, inventory and
+billing.” Settle refund behavior on timeout before designing recovery.
+The lead coordinates dependent changes through Road to Glory. A reviewer
+checks the change using both structural methods. Reconcile the accepted
+behavior with tests, the spec and affected operating instructions before
+closing the work.
 
 **Two trees, one task.** "Update the README for the new event bus, and write a
 customer email announcing it." The README is documentation maintained with
@@ -126,6 +125,40 @@ Marshmallow Tests to choose the smallest set of cases that protects a rule.
 To find out whether the suite catches a deliberately introduced fault, either
 role can use Mutation Testing. The domain selects each leaf independently.
 
+### Automatic engineering decisions
+
+Start with the outcome in ordinary language. The [engineering entry](skills/software-engineering/software-engineering/SKILL.md)
+contains the descriptions of the available methods. It compares alternatives
+before loading their bodies. Treat the stages below as decisions, not a
+requirement to produce twelve artifacts.
+
+| Work | What happens |
+|---|---|
+| Understand and assess | Read the affected contract and callers. Check impact, reversibility, knowledge gaps and coordination. |
+| Specify, scout and decide | Settle any changed promise, inspect options and gather evidence that could change the choice. |
+| Plan and track | Use Road to Glory for dependent deliveries, coordinated rollout or recovery. Reuse existing records within authority. |
+| Implement and verify | Keep ownership and reasons discoverable. Test the actual risk, including UI states where applicable. |
+| Review | Request an independent check for substantial work or material risk. Review applies both architecture and simplification criteria. |
+| Reconcile and complete | Compare the verified result with its promises, checks and explanations. Close only what the evidence supports. |
+
+**Direct** handles local, low-risk work. **Standard** can use a spec,
+technical comparison, research or review separately. **Coordinated** adds
+the flow. For example, a small change to a public rule may need a spec
+without a project plan. A staged migration can need a plan without changing
+the rule.
+
+Optional cues are ordinary text for one task. “Check this independently”
+requests a reviewer. “Council 9” asks for separate first opinions with a
+target of nine out of ten. A score cannot erase a defect or justify another
+round by itself. “Deep” on a research question requests stronger scrutiny.
+The host's invocation syntax varies. No command parser, hook, session state
+or additional provider is required.
+
+After changing a specialist's frontmatter description or the review parent's
+required children, run `python3 scripts/engineering_catalog.py` with PyYAML
+and commit the refreshed table. `python3 scripts/engineering_catalog.py --check`
+detects drift. The shipped entry works without Python or runtime generation.
+
 ### Declaring types and dependencies
 
 The [Agent Skills specification](https://agentskills.io/specification) has no
@@ -134,9 +167,9 @@ strings. Each skill therefore declares its place in `metadata`:
 
 ```yaml
 metadata:
-  skill-type: flow
+  skill-type: parent
   skill-tree: software-engineering
-  skill-requires: engineering-review puppeteer
+  skill-requires: minmax-codebase improve-codebase-architecture
 ```
 
 The agent reads the same facts in the first line of the body, after it has
@@ -153,14 +186,11 @@ together, for example as one plugin, is the planned distribution unit.
 
 ## Status
 
-The type system and the two existing domains are in place:
+The three domains have different selection mechanisms.
 
-- **Software Engineering** is live as a role-based domain. In windowed trigger
-  tests with `claude -p` it loaded on 20 of 20 coding requests, 16 of 16 unseen
-  ones and 12 of 12 unseen PR-review and quick-fix requests, with no false
-  positives; every other engineering skill is explicit-only and loaded through
-  it. The evidence is in
-  [its notice](skills/software-engineering/software-engineering/NOTICE.md).
+- **Software Engineering** is the sole implicit engineering entry. The
+  [notice](skills/software-engineering/software-engineering/NOTICE.md) distinguishes
+  the earlier role-based router's trigger measurements from the adaptive version.
 - **Good Writing** routes to explicit-only writing specialists. It loaded on 19
   of 20 writing requests and 12 of 12 unseen ones, with no false positives
   ([its notice](skills/writing/good-writing/NOTICE.md)).
@@ -221,13 +251,51 @@ the folders above group ownership and routing, not installation paths.
 Copy a complete skill folder — never only `SKILL.md` — into your client's skill
 root, for example `~/.claude/skills/` for Claude Code or `~/.codex/skills/` for
 Codex. Install a routing skill together with the children it lists in
-`skill-requires`. Explicit-only skills declare that in `agents/openai.yaml`
+`skill-requires`. To cover every engineering route, install the complete
+engineering family as siblings. The catalog describes optional methods even
+when a local installation lacks them. Explicit-only skills declare that in
+`agents/openai.yaml`
 (`policy.allow_implicit_invocation: false`); for Claude Code, set
 `disable-model-invocation: true` in the frontmatter of the installed copy.
 Tools, MCP servers and accounts a skill mentions are not installed by copying it.
 In Codex Desktop, type `$` in the composer to select a skill by name, for
 example `$grilling-with-agents`. Its explicit-only policy controls automatic
 selection. [Codex skill invocation](https://learn.chatgpt.com/docs/reference/slash-commands#use-a-slash-command)
+
+### Check what the agent can actually see
+
+A name in a menu proves discovery. For automatic selection, inspect the
+initial model input in a fresh session. The domain entry should include its
+authored description. A path alone loses the cues for a quick fix, a review
+or an unfamiliar request. In a Codex CLI build with `debug prompt-input`,
+compare the `software-engineering` entry with its frontmatter. In versions
+with `features.omit_skill_descriptions`, setting it to `true` hid the text
+in our [controlled check](skills/software-engineering/software-engineering/NOTICE.md).
+Check the effective client and profile separately. Keep raw prompts private.
+
+Then try a plain-language request without naming a method. Inspect what the
+agent actually read and what it did. A boundary bug should reach the domain,
+an existing rule and a distinguishing test. A request to change a lasting
+rule should reach the spec method. A general explanation outside a project
+should need neither. Report discovery, visible description, selection and
+application separately. Seeing a specialist in the domain's table proves
+only that the choice was available after the entry loaded.
+
+### What should survive a finished task?
+
+A useful feedback loop leaves evidence where the next change will find it.
+Suppose a provider accepted a shipment and the caller timed out. The spec
+states that a retry must not create another shipment. One implementation
+owner keeps the same request ID, a comment explains why it must outlive
+the retry, and a test drops the reply after acceptance. An operational
+guide earns its place if someone must reconcile an unknown external result.
+The next review can exercise the same failure without reconstructing the
+conversation. Reopen the choice if the provider guarantee changes.
+
+Keep a second explanation only when it answers a different question.
+Preserve existing evidence when it still proves the claim. A discovery
+can justify a scoped correction to the work. It does not authorize edits
+to global instructions, skill packages or personal memory.
 
 ## License
 

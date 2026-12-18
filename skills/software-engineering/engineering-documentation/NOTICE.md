@@ -66,3 +66,13 @@ The numbered Markdown convention, 300-word aim, 500-word review signal
 and optional trend per 1,000 production lines are local choices. These
 sources provide no universal ratio. The method uses existing files and
 checks. It requires no generator, new CLI or multi-file process per change.
+
+## Ownership change
+
+The numbered requirements method and its example moved to Spec-Driven
+Development. The sources above document their original provenance.
+This package maintains technical explanations and operating instructions.
+The current revision separates the human quick start from local agent actions,
+keeps configuration facts at their declarations and uses reader needs to
+decide when a longer guide is useful. Earlier size measures remain historical.
+The payment recovery example is fictional.

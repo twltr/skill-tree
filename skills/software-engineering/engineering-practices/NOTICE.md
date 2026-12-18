@@ -47,7 +47,7 @@ Configuration and operating-lifecycle influences reviewed on 2026-11-05:
 
 The 2026-11-08 revision adds explicit persistence of accepted design reasons and
 named pattern mappings. Fowler's Gateway and Seemann's Composition Root pages,
-and the pinned MCP 2025-11-25 architecture section linked in SKILL.md, were read
+and the pinned MCP 2025-11-25 architecture section linked in [Pattern evidence](references/pattern-evidence.md), were read
 for those examples. The examples are fictional applications, not verified product
 implementations or a recommendation of that MCP version. The user's reference
 `twltr/agent-orchestration-backend` at `0215f3cee4bc29dc611729b79044b05422454bd9`
@@ -57,10 +57,17 @@ Source inspection does not establish that a skill caused that repository's quali
 The shared capability practice synthesizes boundary separation from
 [Ports and Adapters](https://alistair.cockburn.us/hexagonal-architecture/) and
 read/write distinctions from [CQRS](https://martinfowler.com/bliki/CQRS.html).
-The name and catalog example are local guidance.
+The catalog example is local guidance.
 
-These links record inspected influences, not a mandatory live reading list or
-current technology catalogue. State of the Art owns fresh discovery and evidence.
-The ten initial practices are original synthesis; the actual choice must be
-supported by the task's constraints and current sources. No source was copied
-as a complete manual, and no current product version is frozen into this skill.
+The 2026-12-18 revision groups detailed practices by the question at hand.
+[Design choices](references/design-choices.md) covers mechanisms and trade-offs.
+[Operating changes](references/operating-changes.md) covers lifecycle decisions.
+[Pattern evidence](references/pattern-evidence.md) shows how to follow a decision
+through code and checks. The ten initial practices remain the basis of this
+original synthesis. The links document influences and examples. Verify any
+current product claim in its actual context.
+
+The two prioritization questions draw on the [SEI ATAM utility tree](https://www.sei.cmu.edu/library/file_redirect/2000_005_001_13706.pdf#page=30).
+The stopping question adapts [value of information for research decisions](https://www.valueinhealthjournal.com/article/S1098-3015%2820%2930027-9/fulltext)
+qualitatively from decision analysis. This is a local engineering heuristic.
+It requires neither a formal ATAM workshop nor a numerical value estimate.

@@ -1,8 +1,42 @@
 # Sources and evidence
 
 Software Engineering is a repository-owned context router created on 2026-11-10.
-It replaces separate implicit triggers of Engineering Practices, Golden Comments
-and Vertical Slices, which became explicit-only and are loaded by role.
+It replaced the separate implicit triggers of Engineering Practices, Golden
+Comments and Vertical Slices. The first version loaded them by role.
+
+## Adaptive routing checks, 2026-12-18
+
+The current entry selects specialists by the affected promise, uncertainty and
+coordination needs. In Codex CLI 0.178.0-alpha.5, `debug prompt-input` showed
+the domain name and path without its description when
+`features.omit_skill_descriptions=true`. The same fixture with `false` showed
+the authored description. This concerns model input in that client build.
+The entry includes the shipped descriptions for the next selection step.
+
+A small Python checkout had a shipping threshold, three boundary tests and one
+delivery spec. Runs used project-local packages, the user-level engineering
+entry disabled for each process, descriptions enabled and `gpt-6.3-astra` at
+high reasoning effort. Five paired probes compared `297058b` with the first
+adaptive draft. Times are elapsed seconds for the main process including waits.
+
+| Request | Previous | Draft | Observation |
+|---|---:|---:|---|
+| Fix an inclusive threshold | 39.6 | 19.9 | Both changed only the comparison. The draft skipped the implementation pack. |
+| Amend an existing acceptance rule | 34.7 | 20.8 | The draft selected the new spec method. Neither edited code. |
+| Review a local pickup diff | 47.3 | 34.6 | Both found a wrong fee and a blank station. The draft read both structural methods. |
+| Plan three dependent releases | 127.6 | 77.2 | Both coordinated a plan and kept unknown delivery guarantees open. |
+| Explain test types without a project | 5.6 | 6.4 | Neither selected the domain. |
+
+Follow-up probes included isolated fault injection, a review without mode
+keywords, a scored council and three implementations of a new pickup option.
+All three implementations requested independent review. The first two lacked
+the local rationale for invalid input. After refining the trigger, the third
+preserved the reason at the guard. A separate timeout probe left both the
+reproduction and the explanation beside the affected mechanism.
+
+These are development observations across changing drafts, not an estimate of
+selection rates, model cost or typical speed. The earlier Claude measurements
+below describe the previous router. They were not repeated for this revision.
 
 ## Trigger evidence
 
