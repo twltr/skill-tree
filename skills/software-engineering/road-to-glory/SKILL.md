@@ -1,9 +1,10 @@
 ---
 name: road-to-glory
-description: Coordinate substantial engineering work when several owners, dependent changes or a staged rollout need a shared plan and verified handoffs. Use to plan, resume or deliver that work. A simple edit or an existing spec alone needs no flow.
+description: Coordinate substantial engineering work when several owners, dependent changes or a staged rollout need a shared plan and verified handoffs. Use for a roadmap, an active plan or resuming delivery. Scout later items lightly and plan the work being decided now. A simple edit or an existing spec alone needs no flow.
 metadata:
   skill-type: flow
   skill-tree: software-engineering
+  short-description: "Flow: Plan active work and coordinate verified handoffs"
 ---
 
 # Road to Glory
@@ -45,26 +46,47 @@ resolved. Skip this step when no behavior decision needs it.
 
 ## Scout
 
-Trace the affected behavior to its owners, consumers and tests. Check live
-dependencies where they determine the choice. Give scouts independent questions
-when useful and allowed. Reconcile conflicting evidence at its source. For
-future work, establish the need and likely blockers, then defer detailed
-investigation until the work becomes active.
+**Investigate to the depth of the next commitment.** Start with the affected
+behavior, owners, consumers and tests. Reuse verified findings. Check current
+dependencies when they can change the choice.
+
+| What is being decided? | Useful depth now |
+|---|---|
+| A possible later item | Capture the outcome, likely owner, material dependency or blocker and the event that would make it active. Stop before choosing files, APIs or work packages. |
+| A choice today could foreclose later work | Investigate just that constraint now. Preserve the option or surface the trade-off before committing. |
+| A plan someone will use now, including a planning-only request | Trace the actual path and failure cases. Resolve consequential choices and plan the next executable change even if coding comes later. |
+| Work resumes | Compare the agreed plan with current code, contracts, decisions and pending changes. Reopen only affected assumptions. |
 
 ## Decide
 
-Have the implementer evaluate consequential design choices. Record the chosen
-approach, evidence, rejected alternatives that mattered and what would reopen
-the decision. Block only work that depends on a missing fact or decision.
-Continue the rest.
+**Challenge the plan before its costs spread.** When a hard-to-reverse
+choice shapes dependent work or progress stalls on a disputed assumption,
+use **Puppeteer** for a permitted independent alternative. Give the same
+constraints without the preferred answer. Have the implementer and the
+challenger test each other's strongest objection against one concrete
+failure. A missing measurement calls for that measurement.
+
+The lead checks the decisive evidence, records the choice, material rejected
+alternative and reopening condition. Reuse an applicable decision council.
+A participant in the design cannot supply its independent acceptance.
+Block only work that depends on a missing fact or decision.
 
 ## Plan
 
-Group work by observable outcome. Give each package an owner, inputs, verified
-paths, constraints, actual dependencies and a check that distinguishes success
-from likely failure. For migrations, identify valid intermediate states,
-recovery and how to prove the combined result. Review consequential plan
-decisions before implementation.
+Group active work by observable outcome. Give each package an owner,
+verified paths, inputs, constraints, dependencies and a check that separates
+success from likely failure. For migrations, include valid intermediate
+states, recovery and a combined check. Have consequential decisions reviewed
+independently before implementation relies on them. Stop at the requested
+deliverable. A reviewed plan grants no implementation authority.
+
+> **Example · Later exports, today's retention decision**
+>
+> A CSV export is on the roadmap. Leave its columns and writer open.
+> Today's migration would discard previous invoice revisions. If the agreed
+> export must reproduce an issued invoice, check a corrected invoice now.
+> Preserve the issued revision through backfill, cutover and rollback.
+> Plan the exporter in detail when that becomes the active assignment.
 
 ## Track
 

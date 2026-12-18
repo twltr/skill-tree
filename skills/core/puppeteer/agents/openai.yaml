@@ -2,7 +2,7 @@ interface:
   icon_large: "./assets/icon.png"
   icon_small: "./assets/icon-small.png"
   display_name: "Puppeteer"
-  short_description: "Core: Split work across agents and check what returns"
-  default_prompt: "Use $puppeteer to divide this work into accountable, verifiable tasks."
+  short_description: "Core: Challenge important plans and coordinate independent work"
+  default_prompt: "Use $puppeteer to decide where an independent plan or parallel work would help, then check the result."
 policy:
   allow_implicit_invocation: true

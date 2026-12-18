@@ -10,7 +10,8 @@ the skills route to each other so an agent loads only what a task needs.
 - See [how we decide what belongs here](#what-earns-a-place-in-the-tree)
   and [the research behind those choices](research/README.md).
 - Open [Evaluations](evaluations/README.md) for the comparison history, test
-  projects, setup and results. The [first study](evaluations/2026-12-18-engineering/README.md)
+  projects, setup and results. The [methods guide](evaluations/methods/README.md)
+  explains how to measure selection, quality and cost. The [first study](evaluations/2026-12-18-engineering/README.md)
   includes offline replay and records which decisions survived testing.
 - Read [AGENTS.md](AGENTS.md) before changing anything in this repository.
 - The authoring method for new skills, including the full rules summarized
@@ -185,6 +186,22 @@ requirement to produce twelve artifacts.
 | Implement and verify | Keep ownership and reasons discoverable. Test the actual risk, including UI states where applicable. |
 | Review | Request an independent check for substantial work or material risk. Review applies both architecture and simplification criteria. |
 | Reconcile and complete | Compare the verified result with its promises, checks and explanations. Close only what the evidence supports. |
+
+**Spend planning effort where a choice can still change.** A future
+item usually needs an outcome, an owner and a blocker. An active plan
+needs a credible next step and a way to prove it. Check a future constraint
+now if today's choice could eliminate it.
+
+| Method | Where it makes a difference |
+|---|---|
+| Software Engineering | Decide which work is active and which specialists can help. |
+| Engineering Practices | Test competing designs on the same guarantees and failure cases. |
+| [Puppeteer](skills/core/puppeteer/SKILL.md) | Bring in an independent alternative before a costly commitment, or split work that can progress independently. |
+| Grilling with Agents | When explicitly started, let specialists question the lead in rounds and settle dependencies without interviewing the user. |
+| Road to Glory | Coordinate active packages, dependencies, recovery and verified handoffs. |
+| Engineering Review | Independently assess what the next owner will rely on. |
+| Agent Failure Modes | Reconsider whether a new finding deserves work at all. |
+| MinMax Tokens | Reduce repeated reading while preserving the evidence that matters. |
 
 **Direct** handles local, low-risk work. **Standard** can use a spec,
 technical comparison, research or review separately. **Coordinated** adds
