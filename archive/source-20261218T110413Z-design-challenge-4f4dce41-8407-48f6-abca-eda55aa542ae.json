@@ -1,0 +1,219 @@
+{
+  "file_count": 41,
+  "archive_sha256": "899114f1fdcdae18285883c7bce4c427592a48960852f32b3371825f08a8c53e",
+  "packages": [
+    "skills/software-engineering/software-engineering",
+    "skills/software-engineering/engineering-practices",
+    "skills/software-engineering/spec-driven-development"
+  ],
+  "source_revision": "80cb8e7d4f31c5947ea526ce99af385efffda3b4",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Preserve decision routing and specification guidance before adding an independent design challenge.",
+  "files": [
+    {
+      "path": "skills/software-engineering/engineering-practices/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/NOTICE.md",
+      "size_bytes": 8346,
+      "sha256": "49a74cee1bed1e0f6273bb060ab356c41422570c82dc96db5180f925dfd9ee6a"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/SKILL.md",
+      "size_bytes": 10915,
+      "sha256": "b8b48388665e3d1bfd7f4ca15dc9c075cf96dcff53b2b6746f50d6122f14e3c7"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/agents/openai.yaml",
+      "size_bytes": 259,
+      "sha256": "0431b552822c91efe2a25673b37ba9dadb5fae84dc04b5415e7915b2e944abb0"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon-small.png",
+      "size_bytes": 4799,
+      "sha256": "332a9c480f3c038daf0cd6f50b17a234cf8c51017b5ad1de9abacdcefb1cc771"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon-small.svg",
+      "size_bytes": 1256,
+      "sha256": "8c0ac38da5631bdc6c95eeadf9e93f0b87c629fcf4caf19ad40701d00f15c487"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon.png",
+      "size_bytes": 9203,
+      "sha256": "91eb445b79cfaa0ac59ae78f4e4ee002bae22bdaf46791c0ddbb7ee429532dfc"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon.svg",
+      "size_bytes": 1256,
+      "sha256": "8c0ac38da5631bdc6c95eeadf9e93f0b87c629fcf4caf19ad40701d00f15c487"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/architecture.md",
+      "size_bytes": 3791,
+      "sha256": "0c6868822b69cdec59d598ec1bd8716a06296409b6a959fa94b322e776242e34"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/build-or-adopt.md",
+      "size_bytes": 4064,
+      "sha256": "23e35fa2e5bfefa8f0a0fd3efa916cc5b7da3f23ee9e6196ca3ac7cbec96d1c9"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/change-locality.md",
+      "size_bytes": 8397,
+      "sha256": "c66868234ddb7be4f25a729c532742f5a81fc7644b9e28d185b8617b347f3e0b"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/communication.md",
+      "size_bytes": 2898,
+      "sha256": "b13527910d8e5d68ac702ad10502dd18e12311efc6e0bb5bc9b95c499ac37803"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/data.md",
+      "size_bytes": 2705,
+      "sha256": "d427c66f80b8fb29c232b6dc02582399778dc1601dda690850c8f59785fb5a7d"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/design-choices.md",
+      "size_bytes": 3568,
+      "sha256": "a021795e37c7c5b0226a855f36568e9dc3043d5ce130117cefcb6dc33ba17238"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/evolutionary-design.md",
+      "size_bytes": 6134,
+      "sha256": "a016c351a187a4d4e907d015dc8bc4900e0e3cdbbd3ada8df41f0d9bf0e07862"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/operating-changes.md",
+      "size_bytes": 5587,
+      "sha256": "a0a3b05e31ad9d1b432e40108d0c535ca690f0adc418a7adc1c5c9538ac32788"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/pattern-evidence.md",
+      "size_bytes": 4196,
+      "sha256": "5a7a6cd630693083f33a2d155b5723826de1787ec30c8f884c0574c840d87319"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/pattern-families.md",
+      "size_bytes": 7035,
+      "sha256": "6b8b8d1e22ed28b23299d36a84418161bed4e0184b52186352691a48d5f60c41"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/regression-test-bundling.md",
+      "size_bytes": 3395,
+      "sha256": "f815047bfb9958e18aac252f3028e17e444c2dd63e6f8cc6b544ca9d1f5534b7"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/runtime-and-performance.md",
+      "size_bytes": 2927,
+      "sha256": "7d975676abfc3117875da65526301dd14e6bfec3d8a32604a07bf021d4ca254c"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/stack.md",
+      "size_bytes": 4313,
+      "sha256": "2e84f19125bff6face9810790187d7d6408686aee4e9bcc4946b153108a13ee6"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/NOTICE.md",
+      "size_bytes": 7071,
+      "sha256": "6c0ad8856e7f4d221e5a6c810d78255cc9dbd135a347e986ced1b4538c568f53"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/SKILL.md",
+      "size_bytes": 14063,
+      "sha256": "68b712e6a5d685c958f2ca25afcc9ec5bb5a2f7ab63353f49d07e1b1151fe8ef"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/agents/openai.yaml",
+      "size_bytes": 246,
+      "sha256": "b4220c981b12dbefffae8f16f2368bf35c1eea68c8a9126a5acf6e18ab55eaf3"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon-small.png",
+      "size_bytes": 5451,
+      "sha256": "25a12b4d7ea3b786347c5b2cda681091d61175fb853164a7b3e8108ed52a8be0"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon-small.svg",
+      "size_bytes": 1366,
+      "sha256": "82d7dbdd43c1229f31f2c5ca8809aaccb4b275041c6253a9b6b8c00d3107fad4"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon.png",
+      "size_bytes": 11252,
+      "sha256": "04ece9e3fdc462fba8c438fc556ef9e3d7ace073e25282061bd84628c5771914"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon.svg",
+      "size_bytes": 1366,
+      "sha256": "82d7dbdd43c1229f31f2c5ca8809aaccb4b275041c6253a9b6b8c00d3107fad4"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/holdout-review.json",
+      "size_bytes": 945,
+      "sha256": "131df8a5e7cb14a0fbae2b1dad35b2d8ac5cdf101ddc3cab17694be85ba60f91"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/holdout.json",
+      "size_bytes": 1531,
+      "sha256": "9b55dc43e0fa87ccc3bf9b0925fab229756b90fdcb95641bf8bf2cca7122dcce"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/train-review.json",
+      "size_bytes": 801,
+      "sha256": "21c9517252523212e4ff392e9430fba214de341fd52ed739571d92358bdb3098"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/train.json",
+      "size_bytes": 2944,
+      "sha256": "fad9c939ce853128ce75f1b4509353c05d1e5453ead3a197f915d409d3312688"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/NOTICE.md",
+      "size_bytes": 977,
+      "sha256": "776325fc60404b568ef49957fef71b08b1adfb833844c7dd30137ddd7548480b"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/SKILL.md",
+      "size_bytes": 7857,
+      "sha256": "4474e73d7588db504039c83cb8e7f4b2ee3db5d84f869f73847c99315e1928f0"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/agents/openai.yaml",
+      "size_bytes": 385,
+      "sha256": "ffcca57c83050b2560c2e07e62f061ae415cc7a6ef286ca7e4fc89624c0d5dfa"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/assets/icon-small.png",
+      "size_bytes": 4684,
+      "sha256": "ccc6fa5c6042ac0a79e44fde87ad63313fb5f656d425e576af36f1eeec5212a9"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/assets/icon-small.svg",
+      "size_bytes": 519,
+      "sha256": "eade3eb17556b8b9048f93cc0ac6fc010b512c072755eb4771d899dbec0299a8"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/assets/icon.png",
+      "size_bytes": 9865,
+      "sha256": "212bc2681466d27d966ba8afa06e9a569d899c2808dc077d8e248933c3ecb27e"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/assets/icon.svg",
+      "size_bytes": 528,
+      "sha256": "214845bbc9487ce29e4cf6825948322cd60d50204dded72a19196dea3d317acf"
+    }
+  ]
+}
