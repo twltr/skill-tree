@@ -4,6 +4,7 @@
 [Skill studies](#what-the-studies-measured) ·
 [Review depth and context](review-depth.md) ·
 [Agent delegation](agent-delegation.md) ·
+[Visual design references](design-references.md) ·
 [Design direction](#how-code-teaches-the-next-change) ·
 [Local comparisons](#what-we-observed-in-this-tree) ·
 [How to challenge a change](#how-to-challenge-a-change)
