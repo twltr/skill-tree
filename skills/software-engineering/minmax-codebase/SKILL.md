@@ -13,7 +13,7 @@ metadata:
 
 **Which part can disappear while every required behavior stays intact?**
 Compare the proposed construction with reusing the present owner. Count
-states, dependencies, failure paths and work left for the next maintainer.
+states, fallbacks, operational steps, dependencies and failure paths.
 For equally clear solutions with the same guarantees, prefer less code.
 
 | Trace the change | Check before recommending a cut |
@@ -36,5 +36,6 @@ to assess a change grants no authority to refactor it.
 For **deliberate simplification, deletion or migration**, read the
 [full method](references/simplification.md) before proposing a plan or
 changing code. Only an explicit human request for the improvement authorizes
-structural changes. Preserve unrelated work and carry an authorized change
-through its consumers.
+structural changes. Analysis ends with a proposal. Check that authority covers
+each migration, deletion and workboard update. Preserve unrelated work and
+carry the agreed change through its consumers.

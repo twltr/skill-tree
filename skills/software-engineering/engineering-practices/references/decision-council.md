@@ -36,10 +36,12 @@ answer, sources and uncertainty. Where a current technical claim is decisive,
 check the relevant version against primary evidence within access limits.
 Use local evidence for local facts. Respect offline assignments.
 
-The lead verifies decisive claims and answers the questions. Seek a focused
-rebuttal only if an unresolved objection could change the choice and the
-challenger can check it. Reopen only for new material evidence. Stop when the
-decision is supported or the remaining issue needs an owner or measurement. Preserve dissent and missing coverage.
+The lead verifies decisive claims and answers the questions. Return the
+provisional decision to the affected challenger if it changes the design,
+adds a material assumption or leaves a consequential objection they can test.
+Ask for a focused rebuttal on that point. Stop when the decision is supported
+or the remaining issue needs the owner or a measurement. Reopen only for
+new material evidence. Preserve dissent and missing coverage.
 A demonstrated counterexample outweighs a vote. If capacity or permission
 prevents three independent checks, report the actual coverage, run available
 checks and keep unmet requirements open. Never simulate agents.

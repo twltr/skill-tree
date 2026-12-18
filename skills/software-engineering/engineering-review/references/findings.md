@@ -89,8 +89,3 @@ blocked on specified evidence, or reviewed with stated checks and limits. After
 corrections, recheck the affected behavior and any newly exposed risk; an earlier
 approval does not cover new edits. Resolve a discussion only once its
 disposition and evidence are recorded.
-
-For a confirmed defect, check what would let the same mistake slip through
-again. A misleading name may need clarification, an ambiguous contract a
-decision, or a missed boundary a better example. Recommend the smallest
-effective correction. If the fix already closes that path, stop there.

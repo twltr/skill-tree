@@ -57,8 +57,11 @@ rating request, use [independent opinions](references/council.md).
    and verified upstream, then compare its merge base with HEAD. For local
    work include staged, unstaged and relevant new files. Preserve unrelated
    edits. Report missing references. Separate pre-existing issues.
+   Reuse a verdict only for the same revision, requirements, evidence and
+   requested coverage. Reuse individual checks where their inputs still hold.
 2. **Trace the promise.** Read the complete scoped diff and necessary callers,
-   contracts, comments and tests. Check a meaningful counterexample, including
+   contracts, comments and tests. Compare the accepted boundary example
+   with actual results. Check a meaningful counterexample, including
    swallowed errors, misleading defaults and partial success. Could a broken
    result pass the checks? Finish the scope even after finding a defect.
    Assess test evidence here. Test design, pruning and fault injection are
@@ -80,7 +83,7 @@ overlapping findings. A sound change may need no comment.
 
 | Required method | Question to answer with evidence |
 |---|---|
-| `minmax-codebase` | What state, duplicate rule or dependency could disappear while preserving the promised result? |
+| `minmax-codebase` | What state, duplicate rule, dependency or operational step could disappear while preserving the promised result? |
 | `improve-codebase-architecture` | Can a maintainer find the owner, follow failure propagation and add the next caller without bypassing the rule? |
 
 > **Example · CSV importer** · A second tax rule under the importer creates
@@ -108,6 +111,8 @@ follows from a recommendation alone.
   one duplicate dispatch, ask which guarantee the existing dispatch cannot
   meet. Pause disproportionate growth before requesting more edits. A larger
   patch can earn its cost with a demonstrated benefit.
+- For a confirmed defect, ask what would let it recur. Recommend the smallest
+  effective correction. Stop adding work if the fix already closes that path.
 - After correction, recheck the affected path and newly exposed risks at the
   new revision. Reuse unaffected evidence. If a concern repeats with no new
   evidence, identify the deciding check or leave the gap explicit. Stop

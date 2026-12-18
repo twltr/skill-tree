@@ -34,6 +34,10 @@ and stderr. A pipeline or successful cleanup can hide a failure.
 | API or table | Count and validate fields locally. Return exceptions, totals and stable IDs. | A cursor remains, a value is missing or filtering could hide a counterexample. |
 | Web | Find the owner, relevant passage, version and date. | Sources disagree or a more recent change would matter. |
 
+An empty or truncated search establishes only what the inspected inputs
+show. Recover missing evidence before claiming absence. Disclose any gaps
+that remain.
+
 ## Reduce data before it enters the conversation
 
 > **Example 2 · Missing is different from passing**

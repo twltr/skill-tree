@@ -121,8 +121,8 @@ its consumers and operating parts. A smaller helper beside unchanged parallel
 logic has not completed the consolidation. Keep the source explanations of
 models, reasons and invariants current where the construction changed.
 
-Update the owning workboard and outcome record, remove completed temporary plans
-and artifacts, and finish cleanup in the same work. Preserve evidence still needed
+Within the authorized scope, update the owning workboard and outcome record.
+Remove completed temporary plans and artifacts. Preserve evidence still needed
 by open work. Report what became simpler, what behavior was preserved, the checks
 and their limits, and any remaining authorized migration step. Passing local tests
 does not establish that a live deployment or migration happened.
