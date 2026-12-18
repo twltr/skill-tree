@@ -40,9 +40,10 @@ These figures mix causes and include churn. They cannot establish net growth
 or a cost per report.
 
 > **Fictional import queue.** A rare supported import erases settings while
-> dozens of reports describe odd spacing in unsupported input. Reproduce
-> the loss on a disposable copy. Preserve the evidence and flag its impact
-> even if your current assignment only covers a keyboard shortcut. Group
+> dozens of reports describe odd spacing in unsupported input. If triage
+> is in scope, reproduce the loss on a disposable copy. If the assignment
+> covers only a keyboard shortcut, report the existing evidence, potential
+> loss and any uncertainty. Leave further investigation to its owner. Group
 > duplicate reports by cause before proposing changes.
 
 ## When a different move helps
