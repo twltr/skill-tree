@@ -55,3 +55,7 @@ The examples describe selected paths and behavior in original prose. The
 Angular layout is a local design choice within a feature, informed by the
 [Angular style guide](https://angular.dev/style-guide#organize-your-project-by-feature-areas).
 Its specific internal directories are not a framework requirement.
+
+The export and scheduling exercises are original examples developed from
+local design trials. They illustrate extension choices and hypothetical
+failures. They are separate from the four inspected upstream codebases.

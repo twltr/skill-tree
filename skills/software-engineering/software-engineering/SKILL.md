@@ -118,6 +118,23 @@ a missing method or skip a required gate.
   the two lenses in directly only for a separately requested assessment
   or simplification. A review does not authorize implementation.
 
+## What survives a handoff?
+
+**Example.** A calendar showed stale appointments because it treated an empty
+result as a failed request. The first change distinguishes them at the guard
+and tests each outcome. The next request asks for duplicate removal.
+
+| Input | Guarantee the next edit must preserve |
+|---|---|
+| `None` | The request failed. Keep the previous list exactly as it was, even if it contains duplicates. |
+| `[]` | The request succeeded. Clear the old list. |
+| `["b", "a", "b"]` | A successful refresh now keeps the first occurrence of each ID in order. |
+
+Apply the new rule only to successful results. Strengthen the existing failure
+example with a duplicate in the previous list. A future reader can now see why
+deduplicating every return value would be a regression. The contract, local
+reason and executable examples travel with the project. No handoff log is needed.
+
 ## Hand off and finish
 
 Treat explicit cues such as `direct`, `council 9` or `deep` as preferences

@@ -4,6 +4,81 @@ Four production examples inspected at the linked revisions. The trees are
 selected paths. Follow the links to see the actual code. The proposed changes
 are navigation exercises, not claims about the upstream projects' roadmaps.
 
+## Two ways to grow
+
+These examples adapt two design exercises. They show how the next change
+selects a boundary. The production paths below illustrate related choices.
+
+### Add a format with its own failure behavior
+
+CSV output is one function. A signed PDF has templates, rendering and a
+signing failure that must never produce an apparently valid unsigned result.
+
+```text
+exports/
+  __init__.py          export(request) selects the format
+  contract.py          accepted input, result and errors
+  csv/
+    export.py
+  pdf/
+    export.py          coordinates rendering and signing
+    signing.py
+    templates/
+      report.html
+```
+
+Keeping `csv_export.py` beside `pdf/` would make size decide which format
+gets a module. Give both the same address pattern. The CSV implementation
+can stay one function. A common abstract class adds nothing here.
+
+**Try the next change.** A new archive format bundles signed documents.
+Add `archive/` when that work starts. Reuse the PDF operation through its
+supported interface. Fail the archive if a required signature fails. The
+archive owns the bundle, the PDF module owns signing, and CSV stays untouched.
+Check that a failed signature cannot publish a partial bundle as complete.
+
+### Add an operation to a scheduling screen
+
+The list and detail views share one schedule. The server may reject a
+cancellation if an assignment started after the page loaded.
+
+```text
+scheduling/
+  schedule-page.ts
+  assignment.ts
+  routes/
+    schedule.routes.ts
+  list/
+    assignment-list.ts
+  details/
+    assignment-details.ts
+  api/
+    list-assignments.ts
+    get-assignment.ts
+    cancel-assignment.ts
+  rules/
+    can-cancel.ts
+  store/
+    schedule.actions.ts
+    schedule.effects.ts
+    schedule.feature.ts
+    schedule.selectors.ts
+```
+
+Follow the identity through the call. The page requests cancellation for one
+assignment. The effect sends that ID to the cancellation endpoint. The local
+rule controls the offered action. The server still owns the transition. On a
+conflict, refresh that assignment and explain the rejection. A late reply must
+not update whichever item happens to be selected now.
+
+**Try the next change.** A reschedule operation belongs beside cancellation
+in `api/`. Give it its own eligibility rule where the conditions differ.
+Reuse the schedule state. If rescheduling later acquires a multi-step
+availability search, reservation expiry and confirmation, keep that
+lifecycle in a `rescheduling/` module with its own relevant roles. Neither
+a giant API client nor an empty directory for a speculative workflow helps
+the first change.
+
 ## Playwright · One launch path, different browser protocols
 
 **Question.** A Firefox connection needs different handling. Where can you

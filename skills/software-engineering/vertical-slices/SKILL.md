@@ -183,8 +183,10 @@ the feature and its variants only when that level distinguishes a real
 responsibility from another family in the feature. Avoid repeating a
 single role as a namespace at every level.
 
-See [production examples](references/module-boundaries.md) for the actual
-paths in Playwright, Grafana, Medusa and Django, and where these choices differ.
+When choosing between one module per variant and one module per operation,
+compare [a signed export and a scheduling screen](references/module-boundaries.md#two-ways-to-grow).
+For an existing system, the same reference traces real extension points in
+Playwright, Medusa, Grafana and Django.
 
 ## Make the composition visible
 
