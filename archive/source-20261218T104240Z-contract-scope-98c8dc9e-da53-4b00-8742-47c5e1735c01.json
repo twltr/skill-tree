@@ -1,0 +1,98 @@
+{
+  "file_count": 17,
+  "archive_sha256": "7bd8f5df9410d301715c441a6f25bbafc7b64ccd788e3bf740a6fa057cd0af4d",
+  "packages": [
+    "skills/software-engineering/spec-driven-development",
+    "skills/software-engineering/marshmallow-tests"
+  ],
+  "source_revision": "558f53421b0c90a22b225444a00a742ea22bc014",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Preserve both complete packages before refining the scope of changed rules and compatibility tests.",
+  "files": [
+    {
+      "path": "skills/software-engineering/marshmallow-tests/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/NOTICE.md",
+      "size_bytes": 2440,
+      "sha256": "a9d0b4b624bf7dabe9aad490e6dd643b88e03bb7b893c7f2e411c7b0e2069a7e"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/SKILL.md",
+      "size_bytes": 5851,
+      "sha256": "910d52b3bbc5baa1f4a6e739c5c051955ff0262cee6a4ad7376fa389dd9acb63"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/agents/openai.yaml",
+      "size_bytes": 242,
+      "sha256": "1ed4401ea9a5d29198fbb64530f4d4bedd530cbbc130f0cdb93f49566cf245b4"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/assets/icon-small.png",
+      "size_bytes": 5779,
+      "sha256": "1ac06cae5ad9c5da854e2f22b183a015f111f9ec47f56075ec13218b0ba842de"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/assets/icon-small.svg",
+      "size_bytes": 3274,
+      "sha256": "00aec9f67d475a6f880124d3ac26e7f563418533aa9c9abd99459eb7d6c97d65"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/assets/icon.png",
+      "size_bytes": 13168,
+      "sha256": "e31ca63d7be440306626864f0863d410e65febce4f7fafda278507596992deea"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/assets/icon.svg",
+      "size_bytes": 3523,
+      "sha256": "36bede38e487f0bcb21d46559b6edebcc11470a9e5b6c8f6421f9b31bc1c3659"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/references/test-volume.md",
+      "size_bytes": 997,
+      "sha256": "b80736b85f05c71fcc7f1da3284f5cdd2821af1d1c8300530493f346ff00aae6"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/NOTICE.md",
+      "size_bytes": 741,
+      "sha256": "2e946c552fe35f509463022f29c1318d87c8052fc4a192b784257c799257c59f"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/SKILL.md",
+      "size_bytes": 7474,
+      "sha256": "799c9f2b39bfa8aeb50d3b4921476478c30bd7a5b49956977cf8233994ab1eab"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/agents/openai.yaml",
+      "size_bytes": 385,
+      "sha256": "ffcca57c83050b2560c2e07e62f061ae415cc7a6ef286ca7e4fc89624c0d5dfa"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/assets/icon-small.png",
+      "size_bytes": 4684,
+      "sha256": "ccc6fa5c6042ac0a79e44fde87ad63313fb5f656d425e576af36f1eeec5212a9"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/assets/icon-small.svg",
+      "size_bytes": 519,
+      "sha256": "eade3eb17556b8b9048f93cc0ac6fc010b512c072755eb4771d899dbec0299a8"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/assets/icon.png",
+      "size_bytes": 9865,
+      "sha256": "212bc2681466d27d966ba8afa06e9a569d899c2808dc077d8e248933c3ecb27e"
+    },
+    {
+      "path": "skills/software-engineering/spec-driven-development/assets/icon.svg",
+      "size_bytes": 528,
+      "sha256": "214845bbc9487ce29e4cf6825948322cd60d50204dded72a19196dea3d317acf"
+    }
+  ]
+}
