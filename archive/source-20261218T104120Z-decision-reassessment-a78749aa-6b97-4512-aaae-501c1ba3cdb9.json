@@ -1,0 +1,133 @@
+{
+  "file_count": 24,
+  "archive_sha256": "a11d1f74846b1cd5dd858c26f28e4e38be539e11159a4bba02557fc0d351ac84",
+  "packages": [
+    "skills/software-engineering/software-engineering",
+    "skills/software-engineering/engineering-practices"
+  ],
+  "source_revision": "928e0487b294c9f4e2608f8923092b91f97e7de7",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Preserve both complete packages before revising decision examples, technical selection and reassessment guidance.",
+  "files": [
+    {
+      "path": "skills/software-engineering/engineering-practices/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/NOTICE.md",
+      "size_bytes": 5215,
+      "sha256": "e990650d4c14f421c13cca9bbb360b82b5dcca1a33282b42ae3651361f5fb22a"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/SKILL.md",
+      "size_bytes": 5552,
+      "sha256": "74eb6c0636252b4f12497669f744c5275349d27a2d8c9503486a83d85b94a77d"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/agents/openai.yaml",
+      "size_bytes": 248,
+      "sha256": "d3aed4c7a2c11d11e2293270b4f2fa0c359ddeed8b2e8d7548a3661b50821e64"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon-small.png",
+      "size_bytes": 4799,
+      "sha256": "332a9c480f3c038daf0cd6f50b17a234cf8c51017b5ad1de9abacdcefb1cc771"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon-small.svg",
+      "size_bytes": 1256,
+      "sha256": "8c0ac38da5631bdc6c95eeadf9e93f0b87c629fcf4caf19ad40701d00f15c487"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon.png",
+      "size_bytes": 9203,
+      "sha256": "91eb445b79cfaa0ac59ae78f4e4ee002bae22bdaf46791c0ddbb7ee429532dfc"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/assets/icon.svg",
+      "size_bytes": 1256,
+      "sha256": "8c0ac38da5631bdc6c95eeadf9e93f0b87c629fcf4caf19ad40701d00f15c487"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/design-choices.md",
+      "size_bytes": 10614,
+      "sha256": "ab68d7b99a71c323bfa47d11f80081acc267c988787c2ebb9ce61797f8a05183"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/operating-changes.md",
+      "size_bytes": 5504,
+      "sha256": "dce72213bd3e434c34dee089f17cb2ccef4e5e0839e6e4b8273d89aa95de9534"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/pattern-evidence.md",
+      "size_bytes": 3901,
+      "sha256": "68495fb22cdef90265d8189026d6cc312743d5083166a8185e20735aac8921af"
+    },
+    {
+      "path": "skills/software-engineering/engineering-practices/references/regression-test-bundling.md",
+      "size_bytes": 3395,
+      "sha256": "f815047bfb9958e18aac252f3028e17e444c2dd63e6f8cc6b544ca9d1f5534b7"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/NOTICE.md",
+      "size_bytes": 5964,
+      "sha256": "d301cfa7be577f114927cc92655ab1096dfe658f327c3ce8a7ad8fa55ff5db1c"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/SKILL.md",
+      "size_bytes": 12571,
+      "sha256": "315245d52d844c7c44c8c34623b88e9565dc3ab8b2e26298e3dc09e0bf9f50ca"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/agents/openai.yaml",
+      "size_bytes": 246,
+      "sha256": "b4220c981b12dbefffae8f16f2368bf35c1eea68c8a9126a5acf6e18ab55eaf3"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon-small.png",
+      "size_bytes": 5451,
+      "sha256": "25a12b4d7ea3b786347c5b2cda681091d61175fb853164a7b3e8108ed52a8be0"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon-small.svg",
+      "size_bytes": 1366,
+      "sha256": "82d7dbdd43c1229f31f2c5ca8809aaccb4b275041c6253a9b6b8c00d3107fad4"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon.png",
+      "size_bytes": 11252,
+      "sha256": "04ece9e3fdc462fba8c438fc556ef9e3d7ace073e25282061bd84628c5771914"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon.svg",
+      "size_bytes": 1366,
+      "sha256": "82d7dbdd43c1229f31f2c5ca8809aaccb4b275041c6253a9b6b8c00d3107fad4"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/holdout-review.json",
+      "size_bytes": 945,
+      "sha256": "131df8a5e7cb14a0fbae2b1dad35b2d8ac5cdf101ddc3cab17694be85ba60f91"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/holdout.json",
+      "size_bytes": 1531,
+      "sha256": "9b55dc43e0fa87ccc3bf9b0925fab229756b90fdcb95641bf8bf2cca7122dcce"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/train-review.json",
+      "size_bytes": 801,
+      "sha256": "21c9517252523212e4ff392e9430fba214de341fd52ed739571d92358bdb3098"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/train.json",
+      "size_bytes": 2944,
+      "sha256": "fad9c939ce853128ce75f1b4509353c05d1e5453ead3a197f915d409d3312688"
+    }
+  ]
+}
