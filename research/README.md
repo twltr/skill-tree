@@ -2,6 +2,7 @@
 
 [Collection guidelines](../README.md#what-earns-a-place-in-the-tree) ·
 [Skill studies](#what-the-studies-measured) ·
+[Review depth and context](review-depth.md) ·
 [Design direction](#how-code-teaches-the-next-change) ·
 [Local comparisons](#what-we-observed-in-this-tree) ·
 [How to challenge a change](#how-to-challenge-a-change)

@@ -12,13 +12,14 @@ the [README](README.md#five-types) and Skill Issue's
 
 ## Core skills
 
-Cross-cutting methods on the agent's surface: delegation, skill authoring,
+Cross-cutting methods on the agent's surface: self-correction, delegation, skill authoring,
 information economy, prose, explanatory figures and workspace context.
 Judgment is a project-owned core method listed under
 [project-owned skills](#project-owned-skills).
 
 | Skill | Purpose and provenance |
 |---|---|
+| <img src="skills/core/agent-failure-modes/assets/icon.svg" width="28" height="28" alt=""> [`agent-failure-modes`](skills/core/agent-failure-modes/SKILL.md) | **Core.** Keep the goal in view when evidence, feedback or scope changes. Decide what to fix, investigate, report or drop. Original method with [worked cases](skills/core/agent-failure-modes/references/cases.md) and [sources](skills/core/agent-failure-modes/NOTICE.md). Implicit invocation enabled. |
 | <img src="skills/core/diagram-design/assets/icon.svg" width="28" height="28" alt=""> [`diagram-design`](skills/core/diagram-design/SKILL.md) | **Core.** Explanatory diagrams for documents and standalone use. Adapted from Cathryn Lavery’s Diagram Design 2.6 (MIT) with the original Editorial SVG Diagrams method and benchmarks (MIT). [Provenance](skills/core/diagram-design/NOTICE.md). Implicit invocation enabled. |
 | <img src="skills/core/minmax-tokens/assets/icon.svg" width="28" height="28" alt=""> [`minmax-tokens`](skills/core/minmax-tokens/SKILL.md) | **Core.** Repository-owned guide to filtering tool output, reusing current evidence and checking when to widen a search. |
 | <img src="skills/core/puppeteer/assets/icon.svg" width="28" height="28" alt=""> [`puppeteer`](skills/core/puppeteer/SKILL.md) | **Core.** Repository-owned delegation method for bounded tasks, shared-resource ownership and verified integration. |

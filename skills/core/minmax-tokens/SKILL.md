@@ -7,72 +7,63 @@ metadata:
 
 # MinMax Tokens
 
-**Core skill.** Filter large results before they enter the conversation.
-Preserve requirements, safety constraints, contrary evidence, unresolved
-failures and final checks. Give the user the depth they requested.
+**Core skill.** Filter before large results enter context. Keep the goal,
+instructions, safety constraints, contrary evidence, failures, required
+verification and the detail the user requested.
 
-**Example.** A checkout test fails midway through a long CI log.
-Search the saved output first.
+> **Example 1 · A green last line**
+>
+> Checkout failed halfway through a long log. Cleanup succeeded. Report
+> checkout's own exit code and trace with exact line numbers. Check stderr
+> and missing statuses. A successful search or pipeline can hide failure.
 
 ```sh
-rg -n -C 4 'test_checkout|FAILED|ERROR|exit code' run.log
+rg -n -C 3 'FAILED|ERROR|exit code|test_checkout' run.log
 ```
-
-If pytest exited 1 and cleanup exited 0, report **pytest failed**. Cite the
-matching line for each failure and status. Exclude neighboring context from
-the citation. A search exit code says nothing about test success. Check the
-original run for a missing status or report it as unknown.
 
 ## Choose the first read
 
-Estimate how much the next call will return. Use known IDs, paths and
-line ranges. Read small files or whole functions directly when they fit.
-
-| Task | First step | What to check next |
+| Work | Start here | Widen for |
 |---|---|---|
-| Locate a definition | Search likely paths with `rg -n 'def settle' src` | Aliases, callers or configuration could change the answer. |
-| Inspect a large response | Select relevant fields as in the example below. | Check for missing fields, pagination and cases the filter excludes. |
-| Review a change | Use `git status --short`, then `git diff --stat` and `git diff --cached --stat` | Always read the relevant hunks and untracked files. Separate pre-existing edits. |
-| Check a versioned claim | Find the owning source and relevant passage. Retain the version or date and uncertainty. | Reopen the source if versions change or evidence conflicts. |
+| Code | Find the definition. Read a whole function or small file. | Callers, aliases, configuration and failure paths |
+| Git | Check status and both diff stats. Read relevant hunks and new files. | Renames, generated changes and earlier edits |
+| Tests | Run the required scope. Keep original results. Group failures by cause. | One trace per cause, severe outliers and incomplete output |
+| Data | Count, compare and deduplicate locally. Return totals, exceptions and IDs. | Missing fields, duplicates, gaps and remaining pages |
+| Web | Find the owner, passage, date and version. | Conflicting evidence or changes that affect the answer |
 
-For a saved response with an `items` array and Boolean `failed` fields,
-filter locally before returning any rows.
+A filtered or truncated search cannot prove general absence. Recover missing
+evidence or disclose the gap. If a write may have succeeded, check its receipt
+and resulting state. Never repeat it to get shorter output.
+
+## Check what filtering would hide
+
+> **Example 2 · Missing is different from passing**
+>
+> Of 1,000 jobs, 999 succeeded and one lacks a status. Selecting only
+> explicit failures returns nothing. This query keeps missing, null and
+> unexpected values on a page with Boolean `failed` fields.
 
 ```sh
-jq '.items[] | select(.failed == true) | {id, reason}' jobs.json
+jq '{count: (.items | length), next,
+     exceptions: [.items[] | select(.failed != false) | {id, failed, reason}]}' jobs.json
 ```
 
-Limit large outputs at the source. Compare, count or deduplicate there first.
-Keep the original accessible for follow-up. A summary after a raw dump cannot
-recover the context already spent.
+Check the schema, follow the cursor and reconcile unique IDs with the
+expected set. For many exceptions, group and count before returning examples.
 
-## Protect the evidence
+## Reuse evidence while it holds
 
-| Situation | Keep | Avoid |
+| Situation | Keep in context | Recover or recheck |
 |---|---|---|
-| Test suite | Required scope, actual exit code, stderr, failing IDs and a trace for each distinct cause | Running fewer required tests just to shorten the output |
-| Large log | Failure blocks with nearby context and a path to the original | Relying on the first or last lines, or masking the process status in a pipeline |
-| Truncated result | The known scope, relevant omissions and a way to fetch them | Treating a limited search as proof of absence |
-| A write may have succeeded | The original receipt, logs and resulting state | Repeating a side effect to recreate missing output |
+| After edits | Unaffected evidence and its revision | Changed inputs, dependencies, configuration and new files |
+| After context loss | Goal, authority, decisions, failures, open questions and source locations | Missing instructions and selected methods in full. Open references on demand. |
+| Delegation | One question, scope, revision, sources and expected result per worker | Independent judgments and each worker's applicable instructions |
 
-If the excerpt cannot support the claim, retrieve the missing evidence.
-Disclose unresolved gaps. An empty search covers only the paths
-and inputs actually examined.
+Use Puppeteer for useful independent work when available. Otherwise specify
+ownership and authority directly. Leave model choice to the host and delegation
+method.
 
-## Reuse work while it remains valid
-
-- **Changed inputs.** Recheck affected findings after edits, new files,
-  dependency or configuration changes. A passing run predating a relevant
-  change is stale. Reuse unrelated evidence.
-- **Instructions.** Read required methods in full. Reuse an unchanged method
-  already available in this context. Open optional references only when their
-  conditions apply. After context loss, recover the instructions you need.
-- **Handoffs.** When rereading would be costly, record the decision, source
-  location, revision and open question. Send a focused brief to each worker.
-  A separate agent may need its own copy of the instructions.
-- **Delegation.** Use a local operation to count, filter or compare records.
-  For independent investigations, use `puppeteer` when available. Otherwise
-  define the question, ownership, authority and expected evidence directly.
-  Assess total work across agents, including repeated reads and handoffs.
-  A cheaper call alone proves no overall saving. Leave model selection to
-  the delegation method and client settings.
+**Measuring savings?** Compare correctness, omissions and rework on identical
+inputs. Separate elapsed time, input, cached input and output. Cached tokens
+still occupy context. Count worker usage once when known. Leave missing costs
+unknown.

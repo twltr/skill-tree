@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title">
+<title id="title">Agent Failure Modes · a compass pointing back to the goal</title>
+<circle cx="32" cy="32" r="28" fill="#26364A" stroke="#F3F2EE" stroke-width="2"/>
+<circle cx="32" cy="32" r="23" fill="#F3F2EE"/>
+<path d="M16 48l9-23 14 14z" fill="#B58D3C" stroke="#26364A" stroke-width="2"/>
+<path d="M48 16L25 25l14 14z" fill="#318F95" stroke="#26364A" stroke-width="2"/>
+<circle cx="32" cy="32" r="4" fill="#F3F2EE" stroke="#26364A" stroke-width="2"/>
+</svg>

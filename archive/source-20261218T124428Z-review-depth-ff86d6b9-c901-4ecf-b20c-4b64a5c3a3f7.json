@@ -1,0 +1,47 @@
+{
+  "file_count": 7,
+  "archive_sha256": "73c7ead8b6de1915cd9d1c9bb2cf4a340352c78f58e495bc6aee3d8b408fd275",
+  "packages": [
+    "skills/core/minmax-tokens"
+  ],
+  "source_revision": "cdeccad50bdb27407dc10ec2b7e006c5edb96080",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Preserve context entry before a shorter direct comparison on paginated exceptions and logs.",
+  "files": [
+    {
+      "path": "skills/core/minmax-tokens/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/core/minmax-tokens/SKILL.md",
+      "size_bytes": 4384,
+      "sha256": "b5f056db61342c56701dcc631f58ce2e9d7792a3e22c559017e1966be5c62c66"
+    },
+    {
+      "path": "skills/core/minmax-tokens/agents/openai.yaml",
+      "size_bytes": 341,
+      "sha256": "e32d06e783ea4bbb7cf5483aa4076e9d2c48406eb659ac8f8f554723b00b3550"
+    },
+    {
+      "path": "skills/core/minmax-tokens/assets/icon-small.png",
+      "size_bytes": 5202,
+      "sha256": "5e87579b11139f32fa831e921e96068469dc1db0f22e31a60077b099efb7b184"
+    },
+    {
+      "path": "skills/core/minmax-tokens/assets/icon-small.svg",
+      "size_bytes": 1390,
+      "sha256": "8faba06b44785a27ed650bd0a522c19d5528d89a48117c2351eeb7efe2ecfb4e"
+    },
+    {
+      "path": "skills/core/minmax-tokens/assets/icon.png",
+      "size_bytes": 10918,
+      "sha256": "c07a41afe25f3f3019bec428da5d408c62c1552b66f8dcfec141bf605159d938"
+    },
+    {
+      "path": "skills/core/minmax-tokens/assets/icon.svg",
+      "size_bytes": 1581,
+      "sha256": "5ae8711d0172a406f85aa75f235ca8232c42adb8597b2d18a9a9eda5db381896"
+    }
+  ]
+}

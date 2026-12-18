@@ -1,0 +1,57 @@
+{
+  "file_count": 9,
+  "archive_sha256": "8952a932acb72babeafaf01a0e4a8c811c11297522465f1476ac61a47a3695ae",
+  "packages": [
+    "skills/core/agent-failure-modes"
+  ],
+  "source_revision": "b60a2e661e691800d9bf761aae19484754d024fb",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Keep the paired-trial package before clarifying the scope of the fictional import investigation.",
+  "files": [
+    {
+      "path": "skills/core/agent-failure-modes/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/core/agent-failure-modes/NOTICE.md",
+      "size_bytes": 1252,
+      "sha256": "a391a00329106f2346afa7f822bdeda914cea14d2bffb3469a5f5f9c37df0f16"
+    },
+    {
+      "path": "skills/core/agent-failure-modes/SKILL.md",
+      "size_bytes": 5130,
+      "sha256": "3c60d29ce13d16d58b68384627f559c32bfa96a626593447ba140079a1adabaa"
+    },
+    {
+      "path": "skills/core/agent-failure-modes/agents/openai.yaml",
+      "size_bytes": 361,
+      "sha256": "9c5ba7828f91ccd81ba1ae22cb3bae1cb604c844c5d81d17577e949ab0393541"
+    },
+    {
+      "path": "skills/core/agent-failure-modes/assets/icon-small.png",
+      "size_bytes": 9171,
+      "sha256": "1d34adaeabf40bbff6bf8d58de1893a17049e4e731219d3943866b3379aa76fc"
+    },
+    {
+      "path": "skills/core/agent-failure-modes/assets/icon-small.svg",
+      "size_bytes": 642,
+      "sha256": "2a06c71fc312bfb44040b943d9a53277cfc8bfb9524b64e7b7eb66fef5f7950a"
+    },
+    {
+      "path": "skills/core/agent-failure-modes/assets/icon.png",
+      "size_bytes": 18942,
+      "sha256": "ead6396a37e2b5c8794966ae5d5579a13f6053e49082c560fc596e1682c69906"
+    },
+    {
+      "path": "skills/core/agent-failure-modes/assets/icon.svg",
+      "size_bytes": 721,
+      "sha256": "c8443ddbc2082e43333c413e6fa1a1272c183e11f392b0924efa1f19c135f83c"
+    },
+    {
+      "path": "skills/core/agent-failure-modes/references/cases.md",
+      "size_bytes": 4551,
+      "sha256": "a9bebb7d7c10449b54bd24467e33bc77c94fa0918c7c733afc7302aa4d503655"
+    }
+  ]
+}
