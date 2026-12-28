@@ -1,0 +1,118 @@
+{
+  "file_count": 21,
+  "archive_sha256": "19b57da48b36b8c5dc0b285fa1b1c69b000ae8aa6d95d9a1e319ccbf5ff53c64",
+  "packages": [
+    "skills/software-engineering/software-engineering",
+    "skills/software-engineering/marshmallow-tests"
+  ],
+  "source_revision": "4eb4faf91905759a034b32dd1266ef1a24ce0034",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Preserve the first measured candidate before clarifying mixed changes and routing.",
+  "files": [
+    {
+      "path": "skills/software-engineering/software-engineering/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/NOTICE.md",
+      "size_bytes": 7496,
+      "sha256": "af1a30e823bd3dbedcf3efab650bf28dbb1b8f61f78e781d22d517ff28df0e86"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/SKILL.md",
+      "size_bytes": 17128,
+      "sha256": "d6121e727c6b3a2c005ce0b234d6338c717d1f02ed030392488eb19a050421a0"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/agents/openai.yaml",
+      "size_bytes": 246,
+      "sha256": "b4220c981b12dbefffae8f16f2368bf35c1eea68c8a9126a5acf6e18ab55eaf3"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon-small.png",
+      "size_bytes": 5451,
+      "sha256": "25a12b4d7ea3b786347c5b2cda681091d61175fb853164a7b3e8108ed52a8be0"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon-small.svg",
+      "size_bytes": 1366,
+      "sha256": "82d7dbdd43c1229f31f2c5ca8809aaccb4b275041c6253a9b6b8c00d3107fad4"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon.png",
+      "size_bytes": 11252,
+      "sha256": "04ece9e3fdc462fba8c438fc556ef9e3d7ace073e25282061bd84628c5771914"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon.svg",
+      "size_bytes": 1366,
+      "sha256": "82d7dbdd43c1229f31f2c5ca8809aaccb4b275041c6253a9b6b8c00d3107fad4"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/holdout-review.json",
+      "size_bytes": 945,
+      "sha256": "131df8a5e7cb14a0fbae2b1dad35b2d8ac5cdf101ddc3cab17694be85ba60f91"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/holdout.json",
+      "size_bytes": 1531,
+      "sha256": "9b55dc43e0fa87ccc3bf9b0925fab229756b90fdcb95641bf8bf2cca7122dcce"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/train-review.json",
+      "size_bytes": 801,
+      "sha256": "21c9517252523212e4ff392e9430fba214de341fd52ed739571d92358bdb3098"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/train.json",
+      "size_bytes": 2944,
+      "sha256": "fad9c939ce853128ce75f1b4509353c05d1e5453ead3a197f915d409d3312688"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/NOTICE.md",
+      "size_bytes": 2755,
+      "sha256": "19cc1fb4f7d2fa55f27b99252526fac0f2000e38a91790086826cdcbe8a434b6"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/SKILL.md",
+      "size_bytes": 7866,
+      "sha256": "a919d87d603d0d3d99b495349ad95685e7fd4fa1bfa1dffd424fb17bd28b4769"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/agents/openai.yaml",
+      "size_bytes": 237,
+      "sha256": "72e91084a6951f8eb2515144c199ca0bf25299de0b3beb5999afffb5e9feb5a8"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/assets/icon-small.png",
+      "size_bytes": 5779,
+      "sha256": "1ac06cae5ad9c5da854e2f22b183a015f111f9ec47f56075ec13218b0ba842de"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/assets/icon-small.svg",
+      "size_bytes": 3274,
+      "sha256": "00aec9f67d475a6f880124d3ac26e7f563418533aa9c9abd99459eb7d6c97d65"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/assets/icon.png",
+      "size_bytes": 13168,
+      "sha256": "e31ca63d7be440306626864f0863d410e65febce4f7fafda278507596992deea"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/assets/icon.svg",
+      "size_bytes": 3523,
+      "sha256": "36bede38e487f0bcb21d46559b6edebcc11470a9e5b6c8f6421f9b31bc1c3659"
+    },
+    {
+      "path": "skills/software-engineering/marshmallow-tests/references/test-volume.md",
+      "size_bytes": 997,
+      "sha256": "b80736b85f05c71fcc7f1da3284f5cdd2821af1d1c8300530493f346ff00aae6"
+    }
+  ]
+}
