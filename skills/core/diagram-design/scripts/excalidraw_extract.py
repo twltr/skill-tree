@@ -68,7 +68,7 @@ def _fail(message: str) -> NoReturn:
 
 
 # --------------------------------------------------------------------------
-# IR model — mirrors the draw.io / Mermaid extractors' digest shape
+# The intermediate representation matches the draw.io extractor's digest.
 # --------------------------------------------------------------------------
 
 
