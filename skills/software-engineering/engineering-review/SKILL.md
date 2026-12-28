@@ -63,9 +63,11 @@ rating request, use [independent opinions](references/council.md).
    contracts, comments and tests. Compare the accepted boundary example
    with actual results. Check a meaningful counterexample, including
    swallowed errors, misleading defaults and partial success. Could a broken
-   result pass the checks? Finish the scope even after finding a defect.
-   Assess test evidence here. Test design, pruning and fault injection are
-   separate work.
+   result pass the checks? Could a correct implementation fail them?
+   Flag tests that merely record an edit, even when green. Recommend
+   removal without an equivalent replacement. Identify any distinct
+   protection to keep. Finish the scope. Leave edits and fault injection
+   to separately authorized work.
 3. **Check affected surfaces.** Verify decisions, names, dependencies, public
    contracts, compatibility, trust boundaries and replacements where affected.
    Check current evidence for consequential technology or exposure changes.

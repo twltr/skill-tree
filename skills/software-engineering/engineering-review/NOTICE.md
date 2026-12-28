@@ -1,5 +1,7 @@
 # Source influences
 
+2026-12-28 · Review now checks whether a correct implementation could fail an assertion that only preserves an edit.
+
 This repository-owned review method implements the owner's requirements: independent
 authorship, separate implementation/documentation reviews, actual rendered UI,
 questions to the implementer and visible PR/issue dispositions.

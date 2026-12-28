@@ -1,0 +1,23 @@
+{
+  "A": {
+    "revision": "f0dc9f8ff84ac27f96b9c13ed95b8718dd98b4d9",
+    "cli": "codex-cli 0.180.0",
+    "description": "Use for software work in a code repository, including a quick fix, a failing test or build, debugging, implementation, refactoring, review of a diff or PR, a new feature, a migration, requirements, specs or code-owned docs. Inspect the affected behavior and choose the necessary methods automatically, even when none is named. Skip general programming explanations without a codebase.",
+    "hash": "24e30ed966b166b870ec45d0654d8ed8f22c441d7f51ef9189899c0559ee953e",
+    "skill_count": 41
+  },
+  "B": {
+    "revision": "4eb4faf91905759a034b32dd1266ef1a24ce0034",
+    "cli": "codex-cli 0.180.0",
+    "description": "Use for software work in a code repository, including quick UI edits, fixes, debugging, failing tests or builds, features, refactoring, migrations, PR or diff reviews, requirements, specs and code-owned docs. Choose methods before acting, including when deciding whether to write a test or how to prevent a regression. Skip general programming explanations without a codebase.",
+    "hash": "75a18f2f22857a131c5051dc89d451849fb0bebe7b759d2d94deebbd2d65dc6a",
+    "skill_count": 41
+  },
+  "C": {
+    "revision": "24659f76ae85d4c7845e28b28addeee03c4577ba",
+    "cli": "codex-cli 0.180.0",
+    "description": "Use for software work in a code repository, including quick UI edits, fixes, debugging, failing tests or builds, features, refactoring, migrations, PR or diff reviews, requirements, specs and code-owned docs. Choose methods before acting, including when deciding whether to write a test or how to prevent a regression. Skip general programming explanations without a codebase.",
+    "hash": "ef3cd4da5a2c282095ed2047319cfed92ff68afcda5de3081dd13da733739392",
+    "skill_count": 41
+  }
+}

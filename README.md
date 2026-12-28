@@ -167,7 +167,9 @@ other. Both may use the core skills Unslop and Diagram Design, which the
 agent applies from the middle.
 
 **Choosing a test method.** An implementer and a reviewer can both use
-Marshmallow Tests to choose the smallest set of cases that protects a rule.
+Marshmallow Tests to decide whether any permanent check is warranted.
+A label change can end with a rendered inspection. A stale account
+showing another person’s data warrants a check across the switch.
 To find out whether the suite catches a deliberately introduced fault, either
 role can use Mutation Testing. The domain selects each leaf independently.
 

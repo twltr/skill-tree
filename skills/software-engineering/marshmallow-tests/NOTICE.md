@@ -1,5 +1,7 @@
 # Source attribution
 
+2026-12-28 · The opening now separates lasting failures from proof of an edit, including equivalent replacement checks. Test-first feedback follows that decision.
+
 The primary source is the former global AGENTS.md and the explicit revision
 decisions. Its original architecture, test strategy, examples and work lifecycle
 remain the governing material. Selected techniques from Matt Pocock supplement
