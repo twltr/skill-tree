@@ -18,22 +18,28 @@ What current failure would matter to someone who never saw the old version?
 Decide before writing a failing case. A red result on yesterday’s code
 only proves the test can tell the versions apart.
 
-For a change to UI copy, position or style, never ban the old text, location
-or component, pin the replacement or JSX order, or recreate a retired menu
-or popup as a counterexample. Remove obsolete assertions without replacement
-when editing is authorized. Do not restate them as positive checks, snapshots,
-source scans, rendered assertions or tests at another level. Inspect the
-rendered result once. Report missing access if you cannot see it.
+For the presentation change itself, never ban the old text, position
+or component. Never pin the replacement wording, layout or JSX order.
+Never recreate a retired menu or popup as a counterexample. When authorized,
+remove obsolete assertions without replacement. Never restate the same
+claim through positive checks, snapshots, source scans, doctests,
+rendered assertions or another test level. Inspect the
+rendered result in the affected states. Report missing access.
+
+Separate mixed changes. Moving a switch and fixing its announced state
+warrants a test of the state. Leave its position out. A design decision
+written into a spec still does not justify a test that freezes the edit.
 
 > “Move the name into the heading and make sure it never moves back.”
 > Check the screen. Add no test. If switching accounts exposes the previous
 > person’s details, exercise the switch and check what becomes visible,
 > including while the new data loads. That failure survives any redesign.
 
-Preserve a lasting owner decision in the relevant spec when needed. Put a
-short reason beside the code if a future maintainer could miss it. Routine
-edits need neither. A blanket test-first instruction cannot establish test
-value. Resolve conflicting instructions at their source within your authority.
+Update the owning spec for a lasting product decision, creating one only
+when the decision needs a home. Explain a non-obvious reason briefly beside
+the code. Routine edits need neither. A blanket test-first rule cannot
+establish test value. Correct stale instructions at their source when
+authorized. Otherwise flag the conflict before the disputed step.
 
 Keep the smallest set that catches distinct failures and locates their cause.
 When a real bug escapes, find the distinction the suite missed. Prefer

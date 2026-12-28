@@ -21,13 +21,13 @@ or local explanation is enough. Correct stale guidance instead of accumulating
 exceptions. Stay within scope. This adds no separate phase, log, permanent
 memory or automatic edits to instructions.
 
-**Write less code, including tests.** Before adding, replacing or keeping a
-questionable test, read the decision at the start of `marshmallow-tests`,
-even on Direct work. Ask what could fail today. Never turn a UI edit or
-“make sure it never comes back” into a permanent test of the edit itself.
-Check the rendered result. Preserve lasting intent in the spec or a
-non-obvious reason beside the code when needed. Resolve conflicting
-local instructions at their source as described below.
+**Write less code, including tests.** For “make sure it never comes back”
+or a test-first rule, read the opening decision in `marshmallow-tests`
+before choosing evidence, even on Direct work. Do the same before adding
+or replacing any test or retaining a questionable one. A heading
+or file listing is insufficient. Never turn proof of an edit into a
+permanent test. Inspect UI changes on screen. Resolve conflicting
+instructions at their source as described below.
 
 **Example.** “Make this button blue.” Inspect the control and the project's
 design rules. Use the existing token, render the affected states and finish.
