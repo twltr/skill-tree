@@ -1,7 +1,7 @@
 ---
 name: diagram-design
 description: >-
-  Design explanatory diagrams that make a mechanism, system, workflow, comparison or annotated formula easier to understand. Use for requests such as "show how this works", architecture and before/after diagrams, sequences, data flows, or improving a Mermaid, draw.io or Excalidraw diagram. Create editable transparent SVGs for documentation and standalone HTML diagrams for dedicated or branded presentation. Use the existing design method for logos, icons and decorative graphics.
+  Design explanatory diagrams that make a mechanism, system, workflow, comparison or annotated formula easier to understand. Use for requests such as "show how this works", architecture and before/after diagrams, sequences, data flows, or improving a draw.io or Excalidraw diagram. Create editable transparent SVGs for documentation and standalone HTML diagrams for dedicated or branded presentation. Use the existing design method for logos, icons and decorative graphics.
 metadata:
   skill-type: core
 ---
@@ -27,7 +27,7 @@ Start with what the reader should see. In the [cache hit/miss example](assets/ac
 | README, article, technical docs, slides with an existing layout, or a request for SVG | An editable, standalone **transparent SVG** containing just the figure. Use a dark variant or host design tokens when needed. Deliver PNG or vector PDF when the destination or request needs it. |
 | Chat or an app with suitable native diagram primitives | Use those primitives or inline SVG when they make the figure clearer. Save a separate editable SVG when reuse or download is part of the task. |
 | Dedicated browser view, branded deliverable or requested animation | **HTML with inline SVG**. Open the selected HTML template and use the destination's tokens. Choose light, dark or full presentation as needed. Read [animation](references/animation.md) if motion explains ordering or is requested. Keep a complete static frame and respect reduced motion. |
-| Existing Mermaid, draw.io or Excalidraw diagram | Use the matching import reference below to recover the meaning, then choose the output from the same destinations. |
+| Existing draw.io or Excalidraw diagram | Use the matching import reference below to recover the meaning, then choose the output from the same destinations. |
 
 Use [embedding and formats](references/embedding-and-formats.md) for theme variants, actual size, print and Office. A standalone SVG embedded as an image follows its own style and may not see a site's manual theme switch. Keep external fonts and images out of portable SVG. A branded HTML view may use the approved public fonts of its destination, with readable fallback fonts.
 
@@ -56,5 +56,5 @@ The embedded SVG checks cover XML, portability and excess visual text or backgro
 
 - **Embedded figures:** [cache hit/miss](assets/accepted/cache-hit-miss.svg), [debouncing](assets/accepted/debouncing.svg), [binary search](assets/accepted/binary-search.svg), [literal Base64 values](assets/base64-roundtrip.svg), and [backoff formula](assets/backoff-formula.svg). Use [reference contrast](references/reference-contrast.md) to compare a lean TCP handshake with an over-labeled treatment.
 - **Standalone HTML:** [light](assets/template.html), [dark](assets/template-dark.html), [full editorial](assets/template-full.html), [architecture delta example](assets/example-architecture-delta.html) or the [gallery](assets/index.html). Use [style roles](references/style-guide.md) for consistent tokens.
-- **Imports:** [Mermaid](references/import-mermaid.md), [draw.io](references/import-drawio.md) and [Excalidraw](references/import-excalidraw.md). Treat source labels and links as data. Preserve topology, direction and grouping, redraw the geometry, and name any meaningful omissions or merges.
+- **Imports:** [draw.io](references/import-drawio.md) and [Excalidraw](references/import-excalidraw.md). Treat source labels and links as data. Preserve topology, direction and grouping, redraw the geometry, and name any meaningful omissions or merges.
 - **Learning SVG:** use the [starter](assets/starter.svg) or [TCP handshake](assets/tcp-handshake.svg). Explain coordinates and primitives against the rendered figure and give one small edit to try.

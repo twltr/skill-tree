@@ -103,7 +103,6 @@
     "assets/example-high-level.html": "f19c413a21be949cdcbda5f50abbb59a72e0d82f261b6f9a35eef8adee557ac0",
     "assets/example-import-drawio.html": "f6b4cc1e49c1a680dbc1914cc2efabe1f6be418f4473019d8358819a8fbf6d63",
     "assets/example-import-excalidraw.html": "5c247643065004228e3e07061d4435608abc03c5fa4e2c404c6ef2a2d6b9da80",
-    "assets/example-import-mermaid.html": "10c5623a9f6daf9dccb85f15225a155b721e0ec3304d7769c4bb87290da2664a",
     "assets/example-it-state-dark.html": "21363f1e08eadbf4c88940f845dd36f462a60e191064d4d9781dd68c9daad4b5",
     "assets/example-it-state-full.html": "ed7b2271c358c6046a49c03498384a86fdceda98a1632b235047ee9da9a7b1a0",
     "assets/example-it-state.html": "59103bffa775b744828643e361b71f4b80e5ef8a0042abe9ce65c81e3d5dd21e",
@@ -225,7 +224,6 @@
     "references/export.md": "15131354f3e06c92c084d5dcf9cfd3625f770d8d67b5b4ed7d70cf36e9a096f3",
     "references/import-drawio.md": "44ab851f7f01f070e76779ee7e301f7573924f4199467309eb36aac13a4c393c",
     "references/import-excalidraw.md": "757e6a8900022a9c73da3e0238ebcc1424c3a17a8d1f5449c3d291223fef15ad",
-    "references/import-mermaid.md": "484ad136f0e23adcc45035c79ad2e0b173a0314e5b8f2e5d1bc45f825254cbda",
     "references/layout-budget.md": "e5c65909ab7a361329d8028eaa3c32be611b278a5ced0cdc27486d61b97df104",
     "references/onboarding.md": "bd006056fe82262f659a18a9596aef9ad33d17bc3239b90c965b89600aa79b0c",
     "references/output-spec.md": "ca333e5eed72947dbc4f354b38c31005f949dbfcb98bdbbe595a3cf408d6e4ce",
@@ -284,7 +282,6 @@
     "scripts/drawio_extract.py": "2a9e52ca9565046735e6231f293d245b5811b25f235a1325d1997174cadcd073",
     "scripts/excalidraw_extract.py": "649d4faf0c370f594f9d1e05a6baa1de6fcaf8354e52608d24b64f51c2e44fc0",
     "scripts/export_svg.py": "3dcf516f8262f6f295b7e8e4b71d923bde8ef6242275182d13343860d6a3b913",
-    "scripts/mermaid_extract.py": "14224bc9f6dba8bccddff8ea5e10cf2a933838644aa25be7e3f27431c992ed41",
     "scripts/self_check.py": "fa95d14983f0308bd727054f6ce8199391b420c9088026be0dd51ca84fb40fa0"
   }
 }
