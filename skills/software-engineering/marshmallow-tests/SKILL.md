@@ -1,8 +1,8 @@
 ---
 name: marshmallow-tests
-description: Design tests around behavior and cut checks that add no protection. Use when choosing test units, levels, boundaries or regression cases, reviewing a suite, replacing brittle assertions or removing redundant tests and fixtures. Simply running existing checks needs no redesign.
+description: Decide whether a test should exist before writing, replacing or keeping it. Use for regression requests like “make sure this never comes back”, UI copy or layout changes that raise a test question, test-first rules, failing snapshots, suite design and pruning. Reject tests that only record an edit, protect distinct current failures and skip this method when just running existing checks.
 metadata:
-  short-description: "Leaf: Design meaningful tests and cut redundant checks"
+  short-description: "Leaf: Decide which tests to write, keep or delete"
   skill-type: leaf
   skill-tree: software-engineering
 ---
@@ -11,9 +11,31 @@ metadata:
 
 **Leaf skill** in Software Engineering.
 
-**What could break for someone if this check disappeared?** Ask that before
-adding a test and when reviewing an old one. Keep the smallest set that catches
-the failures that matter and tells a maintainer where to look. Cut the rest.
+## Should this test exist?
+
+**Never write or keep a permanent test just to prove an edit happened.**
+What current failure would matter to someone who never saw the old version?
+Decide before writing a failing case. A red result on yesterday’s code
+only proves the test can tell the versions apart.
+
+For a change to UI copy, position or style, never ban the old text, location
+or component, pin the replacement or JSX order, or recreate a retired menu
+or popup as a counterexample. Remove obsolete assertions without replacement
+when editing is authorized. Do not restate them as positive checks, snapshots,
+source scans, rendered assertions or tests at another level. Inspect the
+rendered result once. Report missing access if you cannot see it.
+
+> “Move the name into the heading and make sure it never moves back.”
+> Check the screen. Add no test. If switching accounts exposes the previous
+> person’s details, exercise the switch and check what becomes visible,
+> including while the new data loads. That failure survives any redesign.
+
+Preserve a lasting owner decision in the relevant spec when needed. Put a
+short reason beside the code if a future maintainer could miss it. Routine
+edits need neither. A blanket test-first instruction cannot establish test
+value. Resolve conflicting instructions at their source within your authority.
+
+Keep the smallest set that catches distinct failures and locates their cause.
 When a real bug escapes, find the distinction the suite missed. Prefer
 sharpening an existing example if it can protect both outcomes. A bug
 history need not become a growing list of near-identical tests.
@@ -100,8 +122,8 @@ refactor. For an audit or a design request, give the decisions without editing.
   workflows separate cases the runner can collect independently.
 - Share neutral setup close to its users. Keep business expectations visible
   in each case. Control clocks and ordering where they affect the outcome.
-- For a new behavior, start with one failing case and the smallest change that
-  satisfies it. Reassess the next risk against what that case already proves.
+- Only after a new test earns its place, start with a failing behavioral
+  case when useful. Reassess the next risk against what it already proves.
 
 Run the affected cases and necessary integration checks after edits. For each
 removed group, name the surviving evidence or explain why no replacement is
