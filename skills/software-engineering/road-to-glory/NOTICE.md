@@ -5,7 +5,8 @@ work lifecycle. The sources below contributed techniques for connecting
 requirements to verifiable work packages. The current adaptation coordinates
 roles, review and handoffs for substantial work. It leaves specification and
 technical documentation methods with their respective authors and separates
-persistent tracking from the main sequence.
+persistent tracking from the main sequence. The lead now reconciles each
+accepted package at its own boundary, including after a missed automatic close.
 The local reconciliation check preserves a reproducible failure and its rule
 when the temporary plan is retired. The planning revision distinguishes
 future constraints from active commitments and adds a bounded comparison

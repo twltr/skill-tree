@@ -1,6 +1,6 @@
 ---
 name: software-engineering
-description: Use for software work in a code repository, including quick UI edits, fixes, debugging, failing tests or builds, features, refactoring, migrations, PR or diff reviews, requirements, specs and code-owned docs. Choose methods before acting, including when deciding whether to write a test or how to prevent a regression. Skip general programming explanations without a codebase.
+description: Use for software work in a code repository, including quick UI edits, fixes, debugging, failing tests or builds, features, refactoring, migrations, PR or diff reviews, requirements, specs, code-owned docs and closing issues or updating plans after a merge. Choose methods before acting, including when deciding whether to write a test or how to prevent a regression. Skip general programming explanations without a codebase.
 metadata:
   skill-type: domain
   skill-tree: software-engineering
@@ -28,6 +28,11 @@ or replacing any test or retaining a questionable one. A heading
 or file listing is insufficient. Never turn proof of an edit into a
 permanent test. Inspect UI changes on screen. Resolve conflicting
 instructions at their source as described below.
+
+**Close each tracked outcome** as soon as it qualifies, including on Direct
+work and when resuming after a merge. Identify the issue and its acceptance
+criteria up front. The lead reconciles existing records within authority.
+Review alone stays read-only. [Finish tracked work](#finish-tracked-work).
 
 **Example.** “Make this button blue.” Inspect the control and the project's
 design rules. Use the existing token, render the affected states and finish.
@@ -69,7 +74,7 @@ questionnaire, mode command or separate classification document is needed.
 
 | Work | Choose automatically | Action |
 |---|---|---|
-| **Direct** | Clear, local, low impact, easily checked | Follow the established solution. Implement and verify the actual outcome. Finish without planning records or independent review unless required. |
+| **Direct** | Clear, local, low impact, easily checked | Follow the established solution. Implement and verify the actual outcome. Skip new plans and independent review unless required. Reconcile existing records. |
 | **Standard** | A bounded change needs a decision, a new rule or stronger evidence | Select the relevant specialists. Use independent review for substantial features, consequential risks or requested review. |
 | **Coordinated** | Dependent deliveries, shared decisions across owners, staged migration or a consequential cutover with a recovery sequence | The lead uses `road-to-glory`. Carry forward findings. A spec, large diff or interrupted session alone does not require this flow. |
 
@@ -222,5 +227,25 @@ Check the affected behavior and meaningful failure, including rendered UI
 when relevant. If evidence overturns an assumption, correct the affected
 rule, name, implementation, test or explanation at its owner within scope.
 Reuse valid checks. Report what changed, what was verified and any gap.
-Human acceptance is requested only when explicitly wanted. Remote writes
-and releases require their own authority.
+Remote writes and releases require their own authority.
+
+## Finish tracked work
+
+1. **Decide per issue.** Agent review suffices by default. Require
+   human review only when explicitly requested. Keep the issue's own checks
+   and delivery promises binding. Optional tests, a later release or a
+   separate device check do not delay an accepted implementation.
+2. **Act immediately.** Once the agreed scope is verified and integrated
+   into `main` or `master`, check the tracker. If still open, close it as
+   `completed`. Verify state and reason at the provider. Explicit owner approval can
+   accept locally verified work before integration. Label it local and
+   state what remains unpublished. A working tree on main alone proves
+   no integration.
+3. **Reconcile in the same pass.** Check off or retire matching checklist,
+   plan and roadmap entries and verify them, even after automatic closure.
+   Keep outstanding delivery or separate review once at its own follow-up.
+   Retire the parent when its own scope is done. If a write fails, report
+   the actual state and finish independent updates.
+4. **Distinguish new defects.** Track a confirmed follow-on bug in a linked
+   issue within authority. Reopen only for unfinished original scope. Never
+   keep a ticket open for a hypothetical bug.

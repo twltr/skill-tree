@@ -53,16 +53,22 @@ work and report the missing remote operation. Local work needs no extra tracker.
    the superseded owners. Pin historical plan links to the last accessible
    revision or preserve a concise decision summary in the issue.
 
-## When retiring execution records
+## Close each package
 
-If required evidence is missing, keep the affected work active. For example,
-after a UI change passes local tests but the target screen is inaccessible,
-record the missing rendered check, its environment and the access needed. A
-merge cannot supply that evidence.
+Check the agreed scope and the revision on `main` or `master`. A local
+result needs explicit owner acceptance for early closure. Label it local.
 
-When acceptance is complete, preserve lasting decisions and results with their
-owners. Under the default repository convention, remove the finished roadmap
-row and active plan, and add one concise `CHANGELOG.md` entry for the outcome
-and why it matters. Preserve specs, shared artifacts and anything another item
-still needs. Remove only obsolete temporary helpers within scope. Close an
-authorized issue after its acceptance conditions are met and confirm its state.
+> **Example · One release, several issues.** The adapters are accepted on
+> main. Close each adapter now. The rollout stays open once, with its device
+> check. If one adapter explicitly promises a device measurement, only that
+> adapter still needs that proof. Mark the other rows in the shared plan.
+
+Read the issue at the provider. If automatic closure missed it, close it as
+`completed` and confirm state and reason. Check the linked parent checklist,
+plan and roadmap against the confirmed outcome. Verify each affected entry.
+Keep shared plans while other work depends on them. If a write fails, report
+that discrepancy and continue unaffected work.
+
+Preserve decisions and results at their owners. Under the default repository
+convention, retire the finished roadmap row and active plan and add one
+concise `CHANGELOG.md` entry. Preserve specs and shared artifacts.

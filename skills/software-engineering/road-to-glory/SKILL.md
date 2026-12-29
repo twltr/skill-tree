@@ -119,8 +119,8 @@ and the decision that depends on it to the independent reviewer. Use the
 review method's depth selection and both structural checks for the affected
 implementation. Combine compatible checks on the same revision. Reuse valid
 findings across handoffs. Recheck a changed assumption or newly exposed path.
-If a measurement or approval is missing, keep that condition open. A second
-opinion cannot replace it.
+A missing required measurement or approval blocks only the outcome that
+promises it. A second opinion cannot replace that evidence.
 
 If independent review is unavailable, name the gap and leave that acceptance
 open. Include human review only on explicit request. Review grants no authority
@@ -143,8 +143,8 @@ reviewed against the result. Skip documentation work and review when unaffected.
 
 ## Complete
 
-Confirm the final change, including cleanup, is covered by the applicable
-checks and independent review. Preserve decisions and evidence before retiring
-finished work records. Keep unmet acceptance conditions open. Return the result,
-its verified scope, the current record and any remaining blocker with the
-next action.
+At each package boundary, including after merge or resumption, the lead
+applies [tracking and closure](references/tracking.md#close-each-package)
+without waiting for the whole rollout. Confirm the final change and cleanup
+are covered by the applicable checks and independent review. Return the
+verified scope, current records and any remaining blocker with its next action.
