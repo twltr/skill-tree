@@ -49,9 +49,3 @@ request that missed before now loads the domain in both runs.
 
 Rerun both sets with Skill Issue's `scripts/trigger_window.py` after changing
 the description.
-
-## 2026-12-27 · Local design guidance
-
-Added the rule for continuous backgrounds and paint-level transparency.
-The two original SVG comparisons use a fictional landscape and ribbons to
-illustrate the defects without distributing private reference material.

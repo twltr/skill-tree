@@ -52,12 +52,20 @@ Use `fill-rule="evenodd"` with overlapping subpaths. The intersection becomes tr
 " />
 ```
 
-Convert other primitives to paths first.
+Alternatively, use `<mask>` for non-path shapes.
 
 ### Intersect (keep only the overlap)
 
-Compute the Boolean intersection of the paths and export its contour.
-Check the overlap at the smallest intended size.
+Use `<clipPath>` with one shape clipping the other:
+
+```xml
+<defs>
+  <clipPath id="clip-circle">
+    <circle cx="14" cy="12" r="8" />
+  </clipPath>
+</defs>
+<circle cx="10" cy="12" r="8" clip-path="url(#clip-circle)" />
+```
 
 ### Exclude (XOR: only non-overlapping areas)
 

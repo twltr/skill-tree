@@ -70,7 +70,7 @@ export default {
 Groups are free (no rendering cost) but add DOM complexity. Use them when:
 
 - Applying a shared `transform` to multiple elements
-- Applying a shared `opacity`, `clip-path`, or `filter`
+- Applying a shared `opacity`, `clip-path`, `mask`, or `filter`
 - Logically grouping elements for readability
 - Adding event handlers to a collection of shapes
 

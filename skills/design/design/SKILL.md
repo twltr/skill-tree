@@ -16,26 +16,6 @@ logo, an animation or a button label — so separate design skills competed for
 the same requests and the wrong one often won. This domain is the single entry:
 it decides what is being made or judged and loads the one method that owns it.
 
-## Draw the edge in the artwork
-
-Never use a mask in a design, implementation, animation or handoff. Reject
-CSS masks, SVG `<mask>`, native layer masks and alpha masks in review. A
-gradient veil, covering strip, blur, shadow or clip that hides a seam has the
-same problem. The edge looks pasted on when the background changes.
-
-- **Backgrounds.** Draw one continuous scene behind the header, body, system
-  insets and navigation. Leave quieter shapes under text and controls. Give
-  a translucent control its own fill opacity and keep its label legible.
-  Compare [opaque bands and continuous scenery](assets/background-edges.svg).
-- **Illustrations and controls.** Finish each contour deliberately. For a
-  soft edge, reduce the original fill or stroke's own alpha to zero along
-  its form. Vary the endpoints with the artwork. Redraw or regenerate a
-  cropped silhouette. Compare [cutoffs and tapered tips](assets/contour-edges.svg).
-- **Check the source and the result.** At display size, try light, dark and
-  patterned grounds. The actual ground must show through without a colored
-  fringe, a rectangular boundary or a sudden cutoff. Inspect the paint and
-  layer tree too. A visually convincing mask still fails this rule.
-
 ## A request, routed
 
 **Request:** "the pricing page feels cheap and the 'Go' button is confusing"
