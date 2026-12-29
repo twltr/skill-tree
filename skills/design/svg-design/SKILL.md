@@ -38,6 +38,14 @@ owner; a small suitable edit can stay direct. The designer's own checks are not
 independent acceptance. Missing capability or rendered access leaves that check
 open; valid SVG alone does not establish a good design.
 
+## Edges and transparency
+
+Never use masks. Shape cutouts with paths. Paint a soft edge into the
+original fill or stroke by reducing its own opacity along the contour.
+Redraw truncated paths. Reject overlays, clips, shadows and background-colored
+strips used to disguise a seam. Check the same SVG on light, dark and
+patterned backgrounds at the intended size.
+
 ## Topic Routing
 
 | Task | Load reference |
@@ -45,7 +53,7 @@ open; valid SVG alone does not establish a good design.
 | Arc flag combinations, common path shapes | [references/path-patterns.md](references/path-patterns.md) |
 | Logo design, typography, negative space | [references/logo-techniques.md](references/logo-techniques.md) |
 | Icon design, grid systems, pixel alignment | [references/icon-design.md](references/icon-design.md) |
-| Gradients, masks, clips, filters, transforms (design decisions) | [references/advanced-techniques.md](references/advanced-techniques.md) |
+| Fills, transparent edges, filters and transforms | [references/advanced-techniques.md](references/advanced-techniques.md) |
 | Animation (CSS keyframes, stagger, GPU, easing, SVG-specific) | [references/animation.md](references/animation.md) |
 | Optimization, sprites, SVGO config | [references/optimization.md](references/optimization.md) |
 | Accessibility, browser pitfalls | [references/accessibility-and-pitfalls.md](references/accessibility-and-pitfalls.md) |

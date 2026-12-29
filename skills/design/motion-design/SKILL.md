@@ -293,6 +293,11 @@ the viewer has moved on. A dramatic hero reveal with few elements may stretch to
 4. **Use only the layers the task earns** — primary motion can stand alone; add
    supporting motion when it improves meaning without distracting.
 
+5. **Never use a mask.** Animate the element's own opacity, geometry or
+   stroke length. Keep backgrounds continuous behind controls. Reject
+   reveal masks, clipped wipes and covering gradients even when a library
+   provides them as presets.
+
 ### Design guidance
 1. Match duration to element type (see tables)
 2. Use directional easing (ease-out entrance, ease-in exit)

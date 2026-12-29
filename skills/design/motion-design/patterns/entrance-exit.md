@@ -28,9 +28,11 @@ Direction: below=arrival, right=forward, left=back, above=dropdown/authority.
 
 Best for: modals, dialogs, notifications, popovers, tooltips.
 
-### 3. Reveal Entrance (Clip/Mask)
-- clip-path or mask + opacity; 300-500ms, ease-out
-- Directions: top-to-bottom (dramatic), L-to-R (reading order), center-out (focus), edge-in (contained)
+### 3. Reveal an element
+- Animate the element's own opacity or draw its stroke with dash offset.
+  Use an ease-out over 300–500 ms when the content warrants it.
+- Keep the final shape intact and show it immediately with reduced motion.
+  Never hide content behind a mask, clip or moving cover.
 
 ### 4. Assembled Entrance (Multi-Part)
 - Parts arrive from different positions; stagger 50-100ms; total 300-600ms

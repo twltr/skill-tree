@@ -7,14 +7,28 @@
 - Always provide a flat-color fallback version of gradient logos.
 - Use `gradientUnits="userSpaceOnUse"` when applying the same gradient across multiple shapes to get a unified gradient rather than per-shape gradients.
 
-## Clip-path vs Mask
+## Let a shape become transparent
 
-| Feature | clip-path | mask |
-|---------|-----------|------|
-| Transparency | Binary (in or out) | Gradient (luminance-based) |
-| Performance | Faster | Slower |
-| Use case | Hard edges, shape cutouts | Fade effects, soft edges |
-| Defined with | Shapes/paths | Any elements (including gradients) |
+Keep the pigment and vary its alpha. This taper belongs to the sleeve itself.
+The visible background can change without altering the SVG.
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 64" color="#bc985a">
+  <defs>
+    <linearGradient id="sleeve" gradientUnits="userSpaceOnUse"
+                    x1="58" y1="21" x2="109" y2="49">
+      <stop offset="0" stop-color="currentColor"/>
+      <stop offset="0.45" stop-color="currentColor" stop-opacity=".76"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sleeve)" d="M5 36Q32 0 67 15T118 46Q87 62 57 42T5 36Z"/>
+</svg>
+```
+
+Choose the direction and length for each fold. An intentional hard outline
+can stay solid. Redraw a cut-off contour first. Never put a mask, covering
+rectangle or page-colored gradient over the illustration.
 
 ## When to Use Filters in Logos
 

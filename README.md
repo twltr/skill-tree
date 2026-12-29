@@ -266,11 +266,12 @@ The three domains have different selection mechanisms.
 - **Good Writing** routes to explicit-only writing specialists. It loaded on 19
   of 20 writing requests and 12 of 12 unseen ones, with no false positives
   ([its notice](skills/writing/good-writing/NOTICE.md)).
-- **Design** is live as a selecting domain over Frontend Design, Design System,
+- **Design** selects Frontend Design, Design System, Chevron Spacing,
   Motion Design, GSAP, SVG Design, UX Copy, Design Handoff and the Design Review
   parent; five of these were adapted from Anthropic's design plugin (Apache-2.0).
-  Without the plugin it loaded on 20 of 20 design requests and 12 of 12 unseen
-  ones, with no false positives, against 12 of 20 for the previous implicit
+  Before Chevron Spacing was added, the router without the plugin loaded on
+  20 of 20 design requests and 12 of 12 unseen ones, with no false positives,
+  against 12 of 20 for the previous implicit
   skills; the evidence is in [its notice](skills/design/design/NOTICE.md).
   Diagram Design is core.
 - **Writing and Software Engineering** share no edges: code-owned documentation

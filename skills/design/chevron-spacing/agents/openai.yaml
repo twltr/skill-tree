@@ -1,0 +1,7 @@
+interface:
+  display_name: "Chevron Spacing"
+  short_description: "Leaf: Keep dropdown arrows clear of text and edges"
+  icon_large: "./assets/icon.png"
+  icon_small: "./assets/icon-small.png"
+policy:
+  allow_implicit_invocation: false

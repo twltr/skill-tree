@@ -42,32 +42,7 @@ The simplest way. Overlapping subpaths within a single `<path>` automatically cr
 " fill="currentColor" />
 ```
 
-### Using clip-path
-
-Cut one shape out of another:
-
-```xml
-<defs>
-  <clipPath id="cut-hole">
-    <path d="M 0 0 h 24 v 24 h -24 Z M 8 8 h 8 v 8 h -8 Z" fill-rule="evenodd" />
-  </clipPath>
-</defs>
-<circle cx="12" cy="12" r="10" clip-path="url(#cut-hole)" fill="currentColor" />
-```
-
-### Using mask with white/black
-
-White areas of a mask are visible, black areas are hidden:
-
-```xml
-<defs>
-  <mask id="knockout">
-    <rect width="24" height="24" fill="white" />
-    <rect x="8" y="8" width="8" height="8" fill="black" />
-  </mask>
-</defs>
-<circle cx="12" cy="12" r="10" mask="url(#knockout)" fill="currentColor" />
-```
+Convert primitives to paths before combining them. Keep holes in the compound path. Never make a knockout with a mask.
 
 ## Combining Geometric Shapes
 

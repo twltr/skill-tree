@@ -37,3 +37,7 @@ The cross-reference for surrounding page design no longer tells this leaf to use
 a sibling skill; it hands that work back with the graphic's constraints, as a
 leaf in the Design tree loads no other skill. The boundary sentences naming
 Frontend Design and Editorial SVG Diagrams are unchanged.
+
+## 2026-12-27 · Local design guidance
+
+Replaced mask recipes with transparent paint, compound contours and Boolean path operations.

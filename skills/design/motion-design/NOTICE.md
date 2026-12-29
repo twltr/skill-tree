@@ -39,3 +39,7 @@ records an adapted package, not a byte-preserved snapshot or an animation trial.
   2.3.3 and the 120Hz frame budget. The description was reworded to drop
   "emotionally-driven", add springs and reduced motion, and use current library
   names.
+
+## 2026-12-27 · Local design guidance
+
+Replaced masked reveals with direct changes to the animated element.
