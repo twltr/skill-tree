@@ -7,6 +7,9 @@ Anthropic's design plugin (provenance in each child's `NOTICE.md`).
 
 ## Trigger evidence
 
+The measurements below predate the Chevron Spacing route and the explicit
+dropdown cues added on 2026-12-27. They describe the original router.
+
 Measured on 2026-11-10 with `claude -p` (model `claude-opus-5-5`, Claude Code
 2.1.311) in a small web fixture repository; a hit is the skill loading within the
 first four tool calls. The domain was installed as a temporary user-level skill;
@@ -24,7 +27,9 @@ Misses cluster where design meets implementation in a repository ("clean up the
 design tokens", "gsap timeline animation"): Software Engineering loads instead,
 which the description now pairs explicitly. A German UX-copy request missed in
 every run. The held-out false positive loaded Editorial SVG Diagrams first and
-Design second. ## Re-measurement without the Design plugin (2026-11-10)
+Design second.
+
+## Re-measurement without the Design plugin (2026-11-10)
 
 Same model, harness and fixture, with the plugin uninstalled and the domain
 installed at user level as in daily use; two runs per query.

@@ -1,0 +1,62 @@
+{
+  "file_count": 10,
+  "archive_sha256": "7fbe6381db162b979c2b8a09c5904aba327db13989e0e4653a08a3392edc59f3",
+  "packages": [
+    "skills/design/design"
+  ],
+  "source_revision": "f0dc9f8ff84ac27f96b9c13ed95b8718dd98b4d9",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Preserve the Design router before adding a method for dropdown and disclosure chevrons.",
+  "files": [
+    {
+      "path": "skills/design/design/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/design/design/NOTICE.md",
+      "size_bytes": 2377,
+      "sha256": "2be4e3c9041ceae3078f8a3e794b449e101b8ddc60b269ef51c0cd33c3cd12d6"
+    },
+    {
+      "path": "skills/design/design/SKILL.md",
+      "size_bytes": 3073,
+      "sha256": "62a3c2db77bb66c83739e44501de5fb14ed5778eea642e30a4a1204a833e9f29"
+    },
+    {
+      "path": "skills/design/design/agents/openai.yaml",
+      "size_bytes": 233,
+      "sha256": "c3f1b3f5f2a6ecf35ea68cfc16f54f49bd8911fc7f699b39b67c2e661ca612de"
+    },
+    {
+      "path": "skills/design/design/assets/icon-small.png",
+      "size_bytes": 3485,
+      "sha256": "f1663c2bbbce0ee7f98eae944b99b66d0f67dc0d22b4f3b365de47ea1102b0c9"
+    },
+    {
+      "path": "skills/design/design/assets/icon-small.svg",
+      "size_bytes": 728,
+      "sha256": "a8ff67a7d9175fb704913908e88357096cd3c5901362410ef2365b2eb31e0673"
+    },
+    {
+      "path": "skills/design/design/assets/icon.png",
+      "size_bytes": 5756,
+      "sha256": "beb531e9a2fcf2917036bc9ba1d4a998ae0d32cf5835e820c438a2530cd88492"
+    },
+    {
+      "path": "skills/design/design/assets/icon.svg",
+      "size_bytes": 728,
+      "sha256": "a8ff67a7d9175fb704913908e88357096cd3c5901362410ef2365b2eb31e0673"
+    },
+    {
+      "path": "skills/design/design/trigger-evals/holdout.json",
+      "size_bytes": 917,
+      "sha256": "7b6e25e42d059c3c3dcfa8f4af54d7dc776831a2050743bf9f1cf3d62ffd33ee"
+    },
+    {
+      "path": "skills/design/design/trigger-evals/train.json",
+      "size_bytes": 2102,
+      "sha256": "8304e887e32f0ce890cb028ce7e6cd42ce772ece95ad317c1046f70715943e3e"
+    }
+  ]
+}

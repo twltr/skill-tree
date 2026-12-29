@@ -1,5 +1,9 @@
 # Sources and evidence
 
+2026-12-29 · The domain now owns per-issue acceptance and reconciliation across all work sizes, including a fresh tracker read after integration to avoid repeating an automatic close.
+
+2026-12-28 · The entry now routes the decision to retain a test before implementation and addresses stale blanket test instructions.
+
 Software Engineering is a repository-owned context router created on 2026-11-10.
 It replaced the separate implicit triggers of Engineering Practices, Golden
 Comments and Vertical Slices. The first version loaded them by role.

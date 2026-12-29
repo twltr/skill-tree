@@ -1,6 +1,6 @@
 ---
 name: design
-description: Entry point for design decisions — how an interface looks, reads and moves; use it before acting, and alongside software engineering when the design is built in code. Covers layout and visual direction, themes and design tokens, logos and icons, animations and transitions, UX copy such as button labels, error messages and empty states, developer handoff specs, and design critique or accessibility review, even when the user only says "make this prettier", "this looks off" or "what should this button say". Not for system or architecture figures, presentations or slide decks, or code changes that raise no design question — tooling such as linters and the Prettier formatter is engineering work.
+description: Entry point for design decisions — how an interface looks, reads and moves; use it before acting, and alongside software engineering when the design is built in code. Covers layout and visual direction, themes and design tokens, logos and icons, dropdowns, select arrows and chevron spacing, animations and transitions, UX copy such as button labels, error messages and empty states, developer handoff specs, and design critique or accessibility review, even when the user only says "make this prettier", "this looks off" or "what should this button say". Not for system or architecture figures, presentations or slide decks, or code changes that raise no design question — tooling such as linters and the Prettier formatter is engineering work.
 metadata:
   skill-type: domain
   skill-tree: design
@@ -30,6 +30,7 @@ of "Go".
 | What is being made or judged | Load |
 |---|---|
 | Website or app interface, layout, visual direction, theming | `frontend-design` |
+| Building or reviewing any dropdown, select, combobox or control with a trailing chevron, even inside a larger form | Also load `chevron-spacing` before styling the control and when checking its rendered inset |
 | Design tokens, component library, naming and consistency | `design-system` |
 | Logo, icon set, brand mark, decorative web graphic | `svg-design` |
 | Animation, transition, micro-interaction, timing | `motion-design`; add `gsap` when it is built with GSAP |
@@ -37,7 +38,9 @@ of "Go".
 | Spec sheet for engineers from a finished design | `design-handoff` |
 | Feedback on a design, or an accessibility audit | `design-review` |
 
-Choose by the result, not the file type: an SVG logo is `svg-design`, an SVG
+If a control appears later in a design, apply its row then. For chevrons,
+pass the actual component, its styles and layout direction. Check the returned
+spacing rule in the rendered control. An SVG logo is `svg-design`, an SVG
 that explains a system is a diagram for Diagram Design. A request with
 several parts loads one method per part.
 

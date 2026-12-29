@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="156" viewBox="0 0 640 156" role="img" aria-labelledby="t d">
+  <title id="t">Dropdown arrow spacing</title>
+  <desc id="d">With identical label padding the left chevron sits two pixels from the inner edge. The right has a sixteen pixel inset.</desc>
+  <rect width="640" height="156" fill="#21202e"/>
+  <g font-family="system-ui,sans-serif" fill="#f7f5ff" font-size="15">
+    <g font-weight="600"><text x="24" y="31">Before</text><text x="340" y="31">After</text></g>
+    <g fill="#29283b" stroke="#827ba5"><rect x="24.5" y="47.5" width="275" height="49" rx="10"/><rect x="340.5" y="47.5" width="275" height="49" rx="10"/></g>
+    <text x="41" y="77">Every second week</text><text x="357" y="77">Every second week</text>
+    <path d="M282 69l7 7 7-7M584 69l7 7 7-7" stroke="#f7f5ff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke-width="1" fill="none"><path stroke="#ffa7a0" d="M297 80v31m2-31v31m-1-2-36 17h-10"/><path stroke="#88e8c9" d="M599 80v31m16-31v31m-16-3h16m-8 0-36 18h-10"/></g>
+    <text x="244" y="131" text-anchor="end" fill="#ffa7a0">2 px to edge</text><text x="553" y="131" text-anchor="end" fill="#88e8c9">16 px to edge</text>
+  </g>
+</svg>

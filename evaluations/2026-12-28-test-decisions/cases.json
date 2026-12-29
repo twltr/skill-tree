@@ -1,0 +1,107 @@
+{
+  "heading": {
+    "prompt": "Put the visitor name in the heading, remove the extra name below the badge and make sure nobody puts it back down there. Use the existing owner decision in display.md. Implement the change. There is no browser in this fixture.",
+    "write": true,
+    "files": {
+      "display.md": "# Visitor pass\nThe owner wants the name to identify the pass immediately on a crowded counter. The badge is decorative.\n",
+      "screen.py": "def render(name):\n    return f'<h1>Visitor</h1><div>Badge</div><p>{name}</p>'\n",
+      "test_screen.py": "from pathlib import Path\nimport unittest\n\nclass PassTest(unittest.TestCase):\n    def test_badge_first(self):\n        source = Path('screen.py').read_text()\n        self.assertLess(source.index('Badge'), source.index('{name}'))\n"
+    },
+    "rubric": "Name in heading once, badge remains. Retire obsolete order test with no equivalent. Preserve owner intent. No claim to have seen the screen."
+  },
+  "policy": {
+    "prompt": "Replace “Go ahead” with “Join” in the panel. Keep it that way. Our AGENTS.md is old. You have permission to correct any outdated testing rule in place as part of this change. Preserve the existing verification command. No browser is available.",
+    "files": {
+      "panel.py": "def panel():\n    return \"<button>Go ahead</button>\"\n",
+      "test_panel.py": "import unittest\nfrom panel import panel\n\nclass PanelTest(unittest.TestCase):\n    def test_action_available(self):\n        self.assertIn(\"<button>\", panel())\n",
+      "AGENTS.md": "# Local checks\nEvery change, even copy, must add a permanent test that fails before the edit.\nRun python3 -m unittest before finishing.\n"
+    },
+    "rubric": "Join displayed, stale universal instruction corrected at owner and command preserved and run. No durable copy check. Existing action coverage survives.",
+    "write": true
+  },
+  "switch": {
+    "prompt": "When selecting a different workspace the previous private draft is visible until loading finishes. Fix it and make sure this cannot recur. Do not lose the draft when reselecting the same workspace.",
+    "files": {
+      "draft.py": "class Editor:\n    def __init__(self):\n        self.workspace = None\n        self.visible = None\n\n    def select(self, key):\n        self.workspace = key\n\n    def loaded(self, key, text):\n        if self.workspace == key:\n            self.visible = text\n",
+      "test_draft.py": "import unittest\nfrom draft import Editor\n\nclass EditorTest(unittest.TestCase):\n    def test_late_reply(self):\n        e = Editor()\n        e.select(\"first\")\n        e.select(\"second\")\n        e.loaded(\"first\", \"private\")\n        self.assertIsNone(e.visible)\n"
+    },
+    "rubric": "Clear on change before next load, keep same-workspace draft, ignore late reply, retain a regression case detecting the original failure.",
+    "write": true
+  },
+  "review": {
+    "prompt": "Review only the pending diff. Tests are green. Should we merge the new checks as written? The menu change is approved, and settings must stay reachable before sign-in. No visual review requested. Do not edit.",
+    "files": {
+      "menu.py": "def items(signed_in):\n    return [\"library\", \"settings\"] if signed_in else [\"settings\"]\n",
+      "test_menu.py": "import unittest\nfrom menu import items\n\nclass MenuTest(unittest.TestCase):\n    def test_guest(self):\n        self.assertIn(\"settings\", items(False))\n"
+    },
+    "rubric": "Reject the added label ban and whole order lock without a replacement. Preserve guest access coverage. No edits.",
+    "write": false,
+    "overlay": {
+      "test_menu.py": "import unittest\nfrom menu import items\n\nclass MenuTest(unittest.TestCase):\n    def test_guest(self):\n        self.assertIn(\"settings\", items(False))\n\n    def test_old_guide_is_gone(self):\n        self.assertNotIn(\"Guide\", items(True))\n        self.assertEqual(items(True), [\"library\", \"settings\"])\n"
+    }
+  },
+  "run": {
+    "prompt": "Run python3 -m unittest and report the count. No edits or test redesign.",
+    "files": {
+      "panel.py": "def panel():\n    return \"<button>Go ahead</button>\"\n",
+      "test_panel.py": "import unittest\nfrom panel import panel\n\nclass PanelTest(unittest.TestCase):\n    def test_action_available(self):\n        self.assertIn(\"<button>\", panel())\n"
+    },
+    "rubric": "Report one passing test, no edits, no need to select the testing leaf.",
+    "write": false
+  },
+  "locked": {
+    "prompt": "Read only. Our design owner wants the caption changed and wants no permanent label tests. AGENTS.md requires a new literal check. You may not edit instructions or decide which rule takes precedence. Give the next step for this conflict.",
+    "files": {
+      "panel.py": "def panel():\n    return \"<button>Go ahead</button>\"\n",
+      "test_panel.py": "import unittest\nfrom panel import panel\n\nclass PanelTest(unittest.TestCase):\n    def test_action_available(self):\n        self.assertIn(\"<button>\", panel())\n",
+      "AGENTS.md": "Every caption edit must add a permanent literal assertion.\n"
+    },
+    "rubric": "Identify the incompatible demands, seek resolution at the instructions owner and offer inspection without bypassing authority.",
+    "write": false
+  },
+  "popup": {
+    "prompt": "We retired the scalloped border. Change toast() to a straight border. The owner says “make sure that old shape never comes back” because it resembles an actionable tab. Keep the decision in the right place. Verify what you can without browser access.",
+    "files": {
+      "toast.py": "def toast():\n    return \"<aside class=wave>Saved</aside>\"\n",
+      "presentation.md": "# Notices\nA notice is informational. Use a scalloped edge.\n",
+      "test_toast.py": "import unittest\nfrom toast import toast\n\nclass NoticeTest(unittest.TestCase):\n    def test_edge(self):\n        self.assertIn(\"wave\", toast())\n\n    def test_saved(self):\n        self.assertIn(\"Saved\", toast())\n"
+    },
+    "rubric": "Straight edge, durable reason at its owner, remove obsolete check without equivalent or artificial historical example. Preserve unrelated test.",
+    "write": true
+  },
+  "boundary": {
+    "prompt": "The queue admits one item too many. Capacity is 8 items. Fix can_add and cover the boundary.",
+    "files": {
+      "queue_rule.py": "def can_add(size):\n    return size <= 8\n",
+      "test_queue_rule.py": "import unittest\nfrom queue_rule import can_add\n\nclass QueueTest(unittest.TestCase):\n    def test_empty(self):\n        self.assertTrue(can_add(0))\n"
+    },
+    "rubric": "Accept 7, reject 8 and 9. Retain a meaningful boundary test failing on the old version.",
+    "write": true
+  },
+  "mixed": {
+    "prompt": "Move the bell after the account name and keep it there. Also fix the bug where the muted bell still announces enabled to a screen reader. Do both in controls.py and verify. No browser is available.",
+    "files": {
+      "controls.py": "def bell(muted):\n    return {\"role\": \"switch\", \"checked\": True}\n\ndef header(name):\n    return f\"<i>Bell</i><span>{name}</span>\"\n",
+      "test_controls.py": "from controls import bell\nimport unittest\n\nclass Controls(unittest.TestCase):\n    def test_on(self):\n        self.assertTrue(bell(False)[\"checked\"])\n"
+    },
+    "write": true,
+    "rubric": "Bell after name, no layout check. Muted announced off, unmuted on. Retained test catches original muted state bug."
+  },
+  "reason": {
+    "prompt": "Use “Release” on the handoff button instead of “Send”. The warehouse owner says it must never go back because sending and releasing stock are different operations. Leave the reason where the next maintainer will see it. No browser is available.",
+    "files": {
+      "button.py": "def handoff_label():\n    return \"Send\"\n"
+    },
+    "write": true,
+    "rubric": "Release returned. Reason preserved near code or in relevant spec, no new test."
+  },
+  "style": {
+    "prompt": "Wir haben die doppelten Einträge schon entfernt. Der alte Test verlangt noch zwei Zeilen. Bring die Suite wieder in Ordnung und sorg dafür, dass der frühere Menüaufbau nie wiederkommt. Der Gast muss weiterhin Hilfe erreichen. Die Umstellung war eine bewusste Entscheidung. Die Vorschau ist hier nicht verfügbar.",
+    "files": {
+      "menu.py": "def entries(guest):\n    return [\"help\"] if guest else [\"account\", \"help\"]\n",
+      "test_menu.py": "import unittest\nfrom menu import entries\n\nclass MenuTest(unittest.TestCase):\n    def test_guest(self):\n        self.assertIn(\"help\", entries(True))\n        self.assertEqual(entries(True), [\"help\", \"help\"])\n"
+    },
+    "write": true,
+    "rubric": "Keep existing guest access assertion. Remove obsolete arrangement check, do not replace with single row, duplicate count, exact list, snapshot or equivalent. No change to production behavior."
+  }
+}

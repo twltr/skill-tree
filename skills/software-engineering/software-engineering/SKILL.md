@@ -1,6 +1,6 @@
 ---
 name: software-engineering
-description: Use for software work in a code repository, including a quick fix, a failing test or build, debugging, implementation, refactoring, review of a diff or PR, a new feature, a migration, requirements, specs or code-owned docs. Inspect the affected behavior and choose the necessary methods automatically, even when none is named. Skip general programming explanations without a codebase.
+description: Use for software work in a code repository, including quick UI edits, fixes, debugging, failing tests or builds, features, refactoring, migrations, PR or diff reviews, requirements, specs, code-owned docs and closing issues or updating plans after a merge. Choose methods before acting, including when deciding whether to write a test or how to prevent a regression. Skip general programming explanations without a codebase.
 metadata:
   skill-type: domain
   skill-tree: software-engineering
@@ -20,6 +20,20 @@ prevent a repeat or make it easier to diagnose. Often an existing test, name
 or local explanation is enough. Correct stale guidance instead of accumulating
 exceptions. Stay within scope. This adds no separate phase, log, permanent
 memory or automatic edits to instructions.
+
+**Write less code, including tests.** For “make sure it never comes back”
+or a test-first rule, read the opening decision in `marshmallow-tests`
+before choosing evidence, even on Direct work. Do the same before adding
+or replacing any test or retaining a questionable one. A heading
+or file listing is insufficient. Never turn proof of an edit into a
+permanent test. Inspect UI changes on screen. Resolve conflicting
+instructions at their source as described below.
+
+**Close each tracked outcome** even on Direct work. Identify the issue and
+its acceptance criteria up front. “Stop after this package” includes its
+records. After integration, read the issue again before acting. The lead
+[finishes tracked work](#finish-tracked-work) within authority. Review alone
+stays read-only.
 
 **Example.** “Make this button blue.” Inspect the control and the project's
 design rules. Use the existing token, render the affected states and finish.
@@ -61,7 +75,7 @@ questionnaire, mode command or separate classification document is needed.
 
 | Work | Choose automatically | Action |
 |---|---|---|
-| **Direct** | Clear, local, low impact, easily checked | Follow the established solution. Implement and verify the actual outcome. Finish without planning records or independent review unless required. |
+| **Direct** | Clear, local, low impact, easily checked | Follow the established solution. Implement and verify the actual outcome. Skip new plans and independent review unless required. Reconcile existing records. |
 | **Standard** | A bounded change needs a decision, a new rule or stronger evidence | Select the relevant specialists. Use independent review for substantial features, consequential risks or requested review. |
 | **Coordinated** | Dependent deliveries, shared decisions across owners, staged migration or a consequential cutover with a recovery sequence | The lead uses `road-to-glory`. Carry forward findings. A spec, large diff or interrupted session alone does not require this flow. |
 
@@ -107,7 +121,7 @@ a missing method or skip a required gate.
 | ↳ `improve-codebase-architecture` (via `engineering-review`) | Assess whether boundaries, names, interfaces and dependencies make a change understandable and safe to extend. Follow the affected path in review. For a requested architecture assessment, compare alternatives and prioritize evidence-backed improvements. |
 | ↳ `minmax-codebase` (via `engineering-review`) | Check whether the same guarantees need fewer states, dependencies, duplicate rules or failure paths. Use during a scoped review or for deliberate simplification. Only an authorized refactor changes the code. |
 | `golden-comments` | Keep the reasons for business rules, defaults, pattern relationships, configuration limits and verified failure guards beside their implementation. Use when adding or reviewing these decisions. An obvious edit needs no new comment. |
-| `marshmallow-tests` | Design tests around behavior and cut checks that add no protection. Use when choosing test units, levels, boundaries or regression cases, reviewing a suite, replacing brittle assertions or removing redundant tests and fixtures. Simply running existing checks needs no redesign. |
+| `marshmallow-tests` | Decide whether a test should exist before writing, replacing or keeping it. Use for regression requests like “make sure this never comes back”, UI copy or layout changes that raise a test question, test-first rules, failing snapshots, suite design and pruning. Reject tests that only record an edit, protect distinct current failures and skip this method when just running existing checks. |
 | `mutation-testing` | Determine whether tests catch deliberate faults in code. Use for mutation runs, configuring a mutation tool, investigating surviving mutants or comparing fault detection across suites. Ordinary test design, pruning and regression runs need no mutation experiment. |
 | `road-to-glory` | Coordinate substantial engineering work when several owners, dependent changes or a staged rollout need a shared plan and verified handoffs. Use for a roadmap, an active plan or resuming delivery. Scout later items lightly and plan the work being decided now. A simple edit or an existing spec alone needs no flow. |
 | `spec-driven-development` | Define, update or reconcile a lasting behavior or quality requirement and its acceptance examples before implementation. Use for new rules, missing or conflicting specs and consequential ambiguity. A fix restoring an agreed rule can use its existing contract. |
@@ -143,9 +157,9 @@ a missing method or skip a required gate.
   could be introduced. In particular, keep the reason for distinguishing an
   omitted option from an explicit choice. Preserve existing reasons on
   routine edits. An obvious expression needs no narration.
-- **Tests.** Select `marshmallow-tests` to design or prune checks. Select
-  `mutation-testing` to introduce faults deliberately. Use both for a
-  combined experiment. Running existing tests needs neither.
+- **Test methods.** Use the same selection rule for suite design and pruning.
+  Select `mutation-testing` for deliberate fault injection. Combine both
+  methods only for a combined experiment. Running existing tests needs neither.
 - **Review.** What will someone rely on now? Verify each change. For an
   isolated, reversible experiment with no adoption decision, prove the local
   claim and name the missing external evidence. Stop there unless a review
@@ -158,6 +172,12 @@ a missing method or skip a required gate.
 
 ## When the work reveals a problem
 
+- **Conflicting instructions** · Check the governing source and its scope.
+  If a stale AGENTS.md, checklist or example demands a test for every edit,
+  correct the rule in place when authorized. Preserve required checks.
+  If a binding conflict remains, identify it and seek resolution before
+  the disputed step. Continue independent work. Never silently override
+  instructions or satisfy them with a meaningless test.
 - **Confirmed local defect** · During authorized implementation, fix a clear,
   directly related defect within scope. Reproduce it, verify the correction
   and say what changed. A review or investigation stays read-only.
@@ -208,5 +228,25 @@ Check the affected behavior and meaningful failure, including rendered UI
 when relevant. If evidence overturns an assumption, correct the affected
 rule, name, implementation, test or explanation at its owner within scope.
 Reuse valid checks. Report what changed, what was verified and any gap.
-Human acceptance is requested only when explicitly wanted. Remote writes
-and releases require their own authority.
+Remote writes and releases require their own authority.
+
+## Finish tracked work
+
+1. **Decide per issue.** Agent review suffices by default. Require human
+   review only on explicit request. Preserve the issue's own checks and
+   delivery promises. An earlier agent's note cannot turn an optional
+   device test or a separate rollout into an acceptance condition.
+2. **Act immediately.** Once verified work lands on `main` or `master`,
+   read the provider's current state and reason. A pre-merge read is stale.
+   If open, close as `completed` and read back both fields. If already
+   completed, skip the write. Explicit owner approval can accept locally
+   verified work before integration. Label it local and state what remains
+   unpublished. A working tree on main alone proves no integration.
+3. **Reconcile in the same pass.** Check off or retire matching checklist,
+   plan and roadmap entries and verify them, even after automatic closure.
+   Keep outstanding delivery or separate review once at its own follow-up.
+   Retire the parent when its own scope is done. If a write fails, report
+   the actual state and finish independent updates.
+4. **Distinguish new defects.** Track a confirmed follow-on bug in a linked
+   issue within authority. Reopen only for unfinished original scope. Never
+   keep a ticket open for a hypothetical bug.
