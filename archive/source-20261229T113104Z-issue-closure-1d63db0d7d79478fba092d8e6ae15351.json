@@ -1,0 +1,118 @@
+{
+  "file_count": 21,
+  "archive_sha256": "f9e2c2534da8ec733e8f368d0b6d3e9dca4ac67407981e558ae3b30a21f15524",
+  "packages": [
+    "skills/software-engineering/software-engineering",
+    "skills/software-engineering/road-to-glory"
+  ],
+  "source_revision": "92ba02bcb73dffad096d477b5a680ba9a3e4e573",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Preserve the domain and coordinated workflow before clarifying per-issue acceptance and closure.",
+  "files": [
+    {
+      "path": "skills/software-engineering/road-to-glory/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/road-to-glory/NOTICE.md",
+      "size_bytes": 2162,
+      "sha256": "a1934d62aa71c020ac10d44a2f664792a6200db234dbfbac5504cdb01fb73713"
+    },
+    {
+      "path": "skills/software-engineering/road-to-glory/SKILL.md",
+      "size_bytes": 8056,
+      "sha256": "0fa9e21e399be9f2d67a868467b7643f579a330a253672341b620e74eaa40858"
+    },
+    {
+      "path": "skills/software-engineering/road-to-glory/agents/openai.yaml",
+      "size_bytes": 239,
+      "sha256": "58532f89abd10f44fffc6ff604825dade16c7cd63cc6266c9047a6415c25e031"
+    },
+    {
+      "path": "skills/software-engineering/road-to-glory/assets/icon-small.png",
+      "size_bytes": 6121,
+      "sha256": "69743084570e68a301d19d0649feee0d024804e9b7eab1ad0d0a85e5be824632"
+    },
+    {
+      "path": "skills/software-engineering/road-to-glory/assets/icon-small.svg",
+      "size_bytes": 1699,
+      "sha256": "a53a44308b2b7c57fff5da5e6237b60f6b7fa02f14510f38059177f5938406a5"
+    },
+    {
+      "path": "skills/software-engineering/road-to-glory/assets/icon.png",
+      "size_bytes": 14186,
+      "sha256": "c051e31b8a61a3684468c845f0eae073255a23df33e12a71ae4f3c552cf66134"
+    },
+    {
+      "path": "skills/software-engineering/road-to-glory/assets/icon.svg",
+      "size_bytes": 2224,
+      "sha256": "aca25154a103caa5ada69f46bd8ef905b84a8b0d825d0701623b1bb134eec6ec"
+    },
+    {
+      "path": "skills/software-engineering/road-to-glory/references/tracking.md",
+      "size_bytes": 3956,
+      "sha256": "7c659061e3aa324f14ed27e8eec4586b87a60a5c9d65af8c77c95f73233a6629"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/NOTICE.md",
+      "size_bytes": 7496,
+      "sha256": "af1a30e823bd3dbedcf3efab650bf28dbb1b8f61f78e781d22d517ff28df0e86"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/SKILL.md",
+      "size_bytes": 17107,
+      "sha256": "0fcaca6fd032008615557e2b2010363622d334703ac7d388936aeb02b16ebcea"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/agents/openai.yaml",
+      "size_bytes": 246,
+      "sha256": "b4220c981b12dbefffae8f16f2368bf35c1eea68c8a9126a5acf6e18ab55eaf3"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon-small.png",
+      "size_bytes": 5451,
+      "sha256": "25a12b4d7ea3b786347c5b2cda681091d61175fb853164a7b3e8108ed52a8be0"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon-small.svg",
+      "size_bytes": 1366,
+      "sha256": "82d7dbdd43c1229f31f2c5ca8809aaccb4b275041c6253a9b6b8c00d3107fad4"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon.png",
+      "size_bytes": 11252,
+      "sha256": "04ece9e3fdc462fba8c438fc556ef9e3d7ace073e25282061bd84628c5771914"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/assets/icon.svg",
+      "size_bytes": 1366,
+      "sha256": "82d7dbdd43c1229f31f2c5ca8809aaccb4b275041c6253a9b6b8c00d3107fad4"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/holdout-review.json",
+      "size_bytes": 945,
+      "sha256": "131df8a5e7cb14a0fbae2b1dad35b2d8ac5cdf101ddc3cab17694be85ba60f91"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/holdout.json",
+      "size_bytes": 1531,
+      "sha256": "9b55dc43e0fa87ccc3bf9b0925fab229756b90fdcb95641bf8bf2cca7122dcce"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/train-review.json",
+      "size_bytes": 801,
+      "sha256": "21c9517252523212e4ff392e9430fba214de341fd52ed739571d92358bdb3098"
+    },
+    {
+      "path": "skills/software-engineering/software-engineering/trigger-evals/train.json",
+      "size_bytes": 2944,
+      "sha256": "fad9c939ce853128ce75f1b4509353c05d1e5453ead3a197f915d409d3312688"
+    }
+  ]
+}
