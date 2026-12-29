@@ -29,10 +29,11 @@ or file listing is insufficient. Never turn proof of an edit into a
 permanent test. Inspect UI changes on screen. Resolve conflicting
 instructions at their source as described below.
 
-**Close each tracked outcome** as soon as it qualifies, including on Direct
-work and when resuming after a merge. Identify the issue and its acceptance
-criteria up front. The lead reconciles existing records within authority.
-Review alone stays read-only. [Finish tracked work](#finish-tracked-work).
+**Close each tracked outcome** even on Direct work. Identify the issue and
+its acceptance criteria up front. “Stop after this package” includes its
+records. After integration, read the issue again before acting. The lead
+[finishes tracked work](#finish-tracked-work) within authority. Review alone
+stays read-only.
 
 **Example.** “Make this button blue.” Inspect the control and the project's
 design rules. Use the existing token, render the affected states and finish.
@@ -231,16 +232,16 @@ Remote writes and releases require their own authority.
 
 ## Finish tracked work
 
-1. **Decide per issue.** Agent review suffices by default. Require
-   human review only when explicitly requested. Keep the issue's own checks
-   and delivery promises binding. Optional tests, a later release or a
-   separate device check do not delay an accepted implementation.
-2. **Act immediately.** Once the agreed scope is verified and integrated
-   into `main` or `master`, check the tracker. If still open, close it as
-   `completed`. Verify state and reason at the provider. Explicit owner approval can
-   accept locally verified work before integration. Label it local and
-   state what remains unpublished. A working tree on main alone proves
-   no integration.
+1. **Decide per issue.** Agent review suffices by default. Require human
+   review only on explicit request. Preserve the issue's own checks and
+   delivery promises. An earlier agent's note cannot turn an optional
+   device test or a separate rollout into an acceptance condition.
+2. **Act immediately.** Once verified work lands on `main` or `master`,
+   read the provider's current state and reason. A pre-merge read is stale.
+   If open, close as `completed` and read back both fields. If already
+   completed, skip the write. Explicit owner approval can accept locally
+   verified work before integration. Label it local and state what remains
+   unpublished. A working tree on main alone proves no integration.
 3. **Reconcile in the same pass.** Check off or retire matching checklist,
    plan and roadmap entries and verify them, even after automatic closure.
    Keep outstanding delivery or separate review once at its own follow-up.
