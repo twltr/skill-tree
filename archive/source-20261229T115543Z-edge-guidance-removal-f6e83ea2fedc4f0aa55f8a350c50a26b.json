@@ -1,0 +1,284 @@
+{
+  "file_count": 54,
+  "archive_sha256": "8f2be38a2ba2a5f22d83552cccb89a3c101e420ba211338fa5d808bf3491d950",
+  "packages": [
+    "skills/design/design",
+    "skills/design/motion-design",
+    "skills/design/svg-design"
+  ],
+  "source_revision": "aedec3fe27374be84b6cd4c047ffbaafa096d8f1",
+  "source_includes_existing_worktree_changes": false,
+  "reason": "Preserve the three release drafts before retiring the blanket edge treatment rule.",
+  "files": [
+    {
+      "path": "skills/design/design/LICENSE",
+      "size_bytes": 1062,
+      "sha256": "620584c2cc9883f37e9ac947ed2d528e9a7c6c911be47d87c8d157bc66621682"
+    },
+    {
+      "path": "skills/design/design/NOTICE.md",
+      "size_bytes": 2782,
+      "sha256": "b1bd7162681f7085bb401a3246aa2922b5b7c88d744baba2865fcdd86139b3e7"
+    },
+    {
+      "path": "skills/design/design/SKILL.md",
+      "size_bytes": 4713,
+      "sha256": "d2f3a2535b1f9bbcec7e7ad95827328d1ac8b38f900a6988ae5321e68ca3e6e1"
+    },
+    {
+      "path": "skills/design/design/agents/openai.yaml",
+      "size_bytes": 233,
+      "sha256": "c3f1b3f5f2a6ecf35ea68cfc16f54f49bd8911fc7f699b39b67c2e661ca612de"
+    },
+    {
+      "path": "skills/design/design/assets/background-edges.svg",
+      "size_bytes": 1765,
+      "sha256": "9141cee65846cc2f17e23a51e4b99b7a55fdad358759de2e80d56b80e9da1204"
+    },
+    {
+      "path": "skills/design/design/assets/contour-edges.svg",
+      "size_bytes": 2108,
+      "sha256": "bf8041c83caf3ea22b2a88342089f09b4637d357864b7de446f5fe6689a8c930"
+    },
+    {
+      "path": "skills/design/design/assets/icon-small.png",
+      "size_bytes": 3485,
+      "sha256": "f1663c2bbbce0ee7f98eae944b99b66d0f67dc0d22b4f3b365de47ea1102b0c9"
+    },
+    {
+      "path": "skills/design/design/assets/icon-small.svg",
+      "size_bytes": 728,
+      "sha256": "a8ff67a7d9175fb704913908e88357096cd3c5901362410ef2365b2eb31e0673"
+    },
+    {
+      "path": "skills/design/design/assets/icon.png",
+      "size_bytes": 5756,
+      "sha256": "beb531e9a2fcf2917036bc9ba1d4a998ae0d32cf5835e820c438a2530cd88492"
+    },
+    {
+      "path": "skills/design/design/assets/icon.svg",
+      "size_bytes": 728,
+      "sha256": "a8ff67a7d9175fb704913908e88357096cd3c5901362410ef2365b2eb31e0673"
+    },
+    {
+      "path": "skills/design/design/trigger-evals/holdout.json",
+      "size_bytes": 917,
+      "sha256": "7b6e25e42d059c3c3dcfa8f4af54d7dc776831a2050743bf9f1cf3d62ffd33ee"
+    },
+    {
+      "path": "skills/design/design/trigger-evals/train.json",
+      "size_bytes": 2102,
+      "sha256": "8304e887e32f0ce890cb028ce7e6cd42ce772ece95ad317c1046f70715943e3e"
+    },
+    {
+      "path": "skills/design/motion-design/LICENSE",
+      "size_bytes": 1068,
+      "sha256": "9fc2e8685daa09e28d54b6afa8a38f168417c5735a3cd676c80c159785e93a80"
+    },
+    {
+      "path": "skills/design/motion-design/NOTICE.md",
+      "size_bytes": 2795,
+      "sha256": "f8fa7163de7989b2d06c5ebedb6ed2a5f49467fe185a013293c2b72ae7f90b55"
+    },
+    {
+      "path": "skills/design/motion-design/SKILL.md",
+      "size_bytes": 15315,
+      "sha256": "e21e9c42e00332241c18be48ade2c8a762105bc9efeecd805c4d11256c414202"
+    },
+    {
+      "path": "skills/design/motion-design/agents/openai.yaml",
+      "size_bytes": 238,
+      "sha256": "d7c413a51150740037d79b8a9063fc4d5f8d36aa006e244c74342f8580e34ee9"
+    },
+    {
+      "path": "skills/design/motion-design/assets/icon-small.png",
+      "size_bytes": 5826,
+      "sha256": "434801f01689f31f902e9f930ce9d8008a7da9fdbd58974124445f71c1fed2c0"
+    },
+    {
+      "path": "skills/design/motion-design/assets/icon-small.svg",
+      "size_bytes": 765,
+      "sha256": "8dec4f7884d6cb3c54b90fa7e9f545b3250b1cdda4133f1c4bdfb4eceb26acc1"
+    },
+    {
+      "path": "skills/design/motion-design/assets/icon.png",
+      "size_bytes": 12280,
+      "sha256": "5ca822937d0429a873ed48d06116db632f2b7400e2083df2afb4771d4a066856"
+    },
+    {
+      "path": "skills/design/motion-design/assets/icon.svg",
+      "size_bytes": 765,
+      "sha256": "8dec4f7884d6cb3c54b90fa7e9f545b3250b1cdda4133f1c4bdfb4eceb26acc1"
+    },
+    {
+      "path": "skills/design/motion-design/director/choreography.md",
+      "size_bytes": 3035,
+      "sha256": "c81257b56160b9b2f3d99f78d4b8172b425c22d9ca73be06d3ffaa7305a34deb"
+    },
+    {
+      "path": "skills/design/motion-design/director/context-adaptation.md",
+      "size_bytes": 4153,
+      "sha256": "c27e7caa5ac3d67b3759c73d4ae04c96fb4c72a90612fcdec0bee49ca0c53a3e"
+    },
+    {
+      "path": "skills/design/motion-design/director/core-philosophy.md",
+      "size_bytes": 2567,
+      "sha256": "ed87f5fa5c2263ff62baf9892b5f8ef79b257c245cd017d1b0bb4a2c4f24f8ba"
+    },
+    {
+      "path": "skills/design/motion-design/director/decision-framework.md",
+      "size_bytes": 3344,
+      "sha256": "92d214acb8fccb99ba140a12aa30a6caa0ff85658b56f344f4df057047ec73c8"
+    },
+    {
+      "path": "skills/design/motion-design/director/disney-principles.md",
+      "size_bytes": 3518,
+      "sha256": "e7d5469b77c282365434e2582325b8b016fb7e84666b56a78dc41d4764821824"
+    },
+    {
+      "path": "skills/design/motion-design/director/emotion-mapping.md",
+      "size_bytes": 2877,
+      "sha256": "a279e55a3f52a9f5830d38dc54679c652d9a5c26f0dd360700c16e23766d468b"
+    },
+    {
+      "path": "skills/design/motion-design/director/motion-personality.md",
+      "size_bytes": 3313,
+      "sha256": "f6a457cdf32dfbaa09e406117a4a614339df5d5675c2531e15d0490921903a6a"
+    },
+    {
+      "path": "skills/design/motion-design/director/narrative-structure.md",
+      "size_bytes": 2642,
+      "sha256": "b509c371b0fa3420a2fffe32b757be30e236b116b16748f45948049353e2933d"
+    },
+    {
+      "path": "skills/design/motion-design/patterns/ambient-continuous.md",
+      "size_bytes": 2823,
+      "sha256": "f9cfa00d3325dceadcb9ffd77dcb5dcbc51d34121f3b1f162979939006056773"
+    },
+    {
+      "path": "skills/design/motion-design/patterns/entrance-exit.md",
+      "size_bytes": 2929,
+      "sha256": "5187a432676b256b672f8f177bbafb863e1997c2a5a51ae457da01c4d1d5bb81"
+    },
+    {
+      "path": "skills/design/motion-design/patterns/multi-element.md",
+      "size_bytes": 2362,
+      "sha256": "46c8da91843c593deb763a4a7fa32849bdaeb7a7ecd4d559e3b21bcc976f2c46"
+    },
+    {
+      "path": "skills/design/motion-design/patterns/state-feedback.md",
+      "size_bytes": 3851,
+      "sha256": "0e3cc47603d5c26c11a8645a667a74f4f1cd3eeab59d9ec511479ea9622057bb"
+    },
+    {
+      "path": "skills/design/motion-design/reference/property-selection.md",
+      "size_bytes": 2922,
+      "sha256": "053d830795fc824fed27618fbd18084207af6aeed55b73c0a6e1d5665de894ae"
+    },
+    {
+      "path": "skills/design/motion-design/reference/quality-checklist.md",
+      "size_bytes": 2509,
+      "sha256": "dfd5bcb866e5d1a0a4e8cb2b2ff8b09cfc9b0e9500ff3e3ca33f9dda88d18938"
+    },
+    {
+      "path": "skills/design/motion-design/reference/timing-easing-tables.md",
+      "size_bytes": 3777,
+      "sha256": "723f7b22367975ac77c77f7712c6d2a6e246c32a056cb671647e920ee84b2e51"
+    },
+    {
+      "path": "skills/design/motion-design/reference/troubleshooting.md",
+      "size_bytes": 3131,
+      "sha256": "c1b043a2a993173dac9019cf78cc048dcdef67bf9a50be9318f664b6dcafb5e9"
+    },
+    {
+      "path": "skills/design/svg-design/LICENSE.txt",
+      "size_bytes": 1065,
+      "sha256": "54bf7a20b6a595db6650534cb24afc238ef0e26a607fdf7872fd54825ee19da4"
+    },
+    {
+      "path": "skills/design/svg-design/NOTICE.md",
+      "size_bytes": 2468,
+      "sha256": "df22323bb3ac215571bc5a87b280042e39af57ce4694db059adbde06280f900f"
+    },
+    {
+      "path": "skills/design/svg-design/SKILL.md",
+      "size_bytes": 11382,
+      "sha256": "fdaf3d7870307b8508b2ec256fc135064f6213ca891efbc0cb0e8945c2a4aa91"
+    },
+    {
+      "path": "skills/design/svg-design/agents/openai.yaml",
+      "size_bytes": 239,
+      "sha256": "4e3374d38f0a43ef2dacd077d12bede5a632644f08b8192464931b9a4cb26d1c"
+    },
+    {
+      "path": "skills/design/svg-design/assets/icon-small.png",
+      "size_bytes": 2753,
+      "sha256": "a0bb0e4e4a49f386c07a87d2dadce31f9b3a0d3c55b9f1eddedf2eab37b020f4"
+    },
+    {
+      "path": "skills/design/svg-design/assets/icon-small.svg",
+      "size_bytes": 814,
+      "sha256": "366b147ef96da993b00709d40bf2a6fc56f78c88cd41b9ef3590f7cbdcc4529d"
+    },
+    {
+      "path": "skills/design/svg-design/assets/icon.png",
+      "size_bytes": 5829,
+      "sha256": "3ff76be748efec8388e2fade5c0bb7367a307102b95600b0c444ec1b89264fdc"
+    },
+    {
+      "path": "skills/design/svg-design/assets/icon.svg",
+      "size_bytes": 814,
+      "sha256": "366b147ef96da993b00709d40bf2a6fc56f78c88cd41b9ef3590f7cbdcc4529d"
+    },
+    {
+      "path": "skills/design/svg-design/assets/preview.html",
+      "size_bytes": 7156,
+      "sha256": "fff20df8fa253e3d8a3893cc3cecbe2b837e79bbe51ce232f750950b6261dd41"
+    },
+    {
+      "path": "skills/design/svg-design/references/accessibility-and-pitfalls.md",
+      "size_bytes": 3091,
+      "sha256": "6bf6fa56b309f4350da1087f836fb79fb4b9ca9dea191437e9c8ba0ed4170706"
+    },
+    {
+      "path": "skills/design/svg-design/references/advanced-techniques.md",
+      "size_bytes": 2546,
+      "sha256": "134054bc7072a02ce37a06b10fafd0c8fe60530cac016cb31f9ebfdd2b6037d2"
+    },
+    {
+      "path": "skills/design/svg-design/references/animation.md",
+      "size_bytes": 6137,
+      "sha256": "737651f9670c13b9c26576136654c1c0222acb6903d14e8c360a12f1a7924332"
+    },
+    {
+      "path": "skills/design/svg-design/references/editing-workflow.md",
+      "size_bytes": 6960,
+      "sha256": "e163fde5e566a2120af05a227e5635d0068d3574264921883e1190b38f7619ce"
+    },
+    {
+      "path": "skills/design/svg-design/references/icon-design.md",
+      "size_bytes": 5398,
+      "sha256": "0459ebf842c0f85664edbf4b954f0c114532c87e2e14acef253f42085658a552"
+    },
+    {
+      "path": "skills/design/svg-design/references/logo-techniques.md",
+      "size_bytes": 12982,
+      "sha256": "0f6674d4579f52f7177d1e565a5671a552617add6550f523f0393e921f704bb9"
+    },
+    {
+      "path": "skills/design/svg-design/references/optimization.md",
+      "size_bytes": 2409,
+      "sha256": "737f76531e953ff8f58c65337aa54c0f05de95e80f6b8e3f94a70df4b4772802"
+    },
+    {
+      "path": "skills/design/svg-design/references/path-patterns.md",
+      "size_bytes": 1305,
+      "sha256": "314528f6a4bbea6c1efd45701fd2a5bd4021d76b2b8382965b73e1b678622802"
+    },
+    {
+      "path": "skills/design/svg-design/source-manifest.json",
+      "size_bytes": 1521,
+      "sha256": "60ac563edadb774b58319df8494e8ab16e94209072d39d9bf4c5edeb841cbd0b"
+    }
+  ]
+}
